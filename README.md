@@ -376,6 +376,5 @@ Contributions are welcome!
 ## License & Acknowledgements
 
 - **License:** Distributed under the [MIT License](LICENSE).
-- **Contributors:** Built by `@sisiyotakele`, `@sonte`, `@Biruk`, and `@bitanya` (verified from repository commit history).
 - **Mapping & Routing:** Powered by [Leaflet](https://leafletjs.com/) and [OSRM](https://project-osrm.org/).
 
