@@ -30,12 +30,13 @@
 </p>
 
 <p>
+  <a href="https://seregela-passenger.vercel.app">Passenger App</a> •
+  <a href="https://seregela-staff-app.vercel.app">Staff & Driver Portal</a> •
+  <a href="https://seregela-1.onrender.com/api-docs">API Docs (Swagger)</a> •
   <a href="#getting-started">Quick Start</a> •
   <a href="docs/API_CONTRACT.md">API Reference</a> •
   <a href="docs/SDD.md">Architecture (SDD)</a> •
-  <a href="docs/SRS.md">Requirements (SRS)</a> •
-  <a href="docs/deployment-guide.md">Deployment Guide</a> •
-  <a href="docs/user-manual.md">User Manual</a>
+  <a href="docs/deployment-guide.md">Deployment Guide</a>
 </p>
 
 </div>
@@ -100,14 +101,12 @@ Urban bus commuters frequently deal with unpredictable arrival times, opaque rou
 
 ## Live Demo & Product Access
 
-> **Deployment Status:** SEREGELA is not currently hosted on a public live URL. Run the full stack locally using [Getting Started](#getting-started) or deploy it to a cloud VM / container platform using the [Deployment Guide](docs/deployment-guide.md).
-
-| Service | Local URL | Notes |
-| :--- | :--- | :--- |
-| **Passenger App** | `http://localhost:5175` | Supports authenticated commuters and Guest mode |
-| **Staff & Driver Portal** | `http://localhost:5173` | Admin Dashboard (`/dashboard`) & Driver Cockpit (`/driver`) |
-| **Backend REST & WS** | `http://localhost:4000` | Swagger UI at `http://localhost:4000/api-docs` |
-| **AI Prediction API** | `http://localhost:8000` | FastAPI docs at `http://localhost:8000/docs` |
+| Service | Live URL | Local URL | Notes |
+| :--- | :--- | :--- | :--- |
+| **Passenger App** | [seregela-passenger.vercel.app](https://seregela-passenger.vercel.app) | `http://localhost:5175` | Map-first commuter app (Auth & Guest mode) |
+| **Staff & Driver Portal** | [seregela-staff-app.vercel.app](https://seregela-staff-app.vercel.app) | `http://localhost:5173` | Admin Dashboard (`/dashboard`) & Driver Cockpit (`/driver`) |
+| **Backend REST & WS** | [seregela-1.onrender.com](https://seregela-1.onrender.com/health) | `http://localhost:4000` | Swagger UI at [seregela-1.onrender.com/api-docs](https://seregela-1.onrender.com/api-docs) |
+| **AI Prediction API** | Internal Render Service | `http://localhost:8000` | FastAPI ML service (proxied via `/api/v1/ai-integration`) |
 
 *Authentication uses JWT Bearer tokens (`15m` access token, `7d` refresh token). Do not commit real credentials or secrets.*
 
@@ -128,7 +127,7 @@ Urban bus commuters frequently deal with unpredictable arrival times, opaque rou
 - **Automated Model Retraining Pipeline:** Extending `apps/ai-service/train_models.py` and `/train` for scheduled retraining on live `TripGpsLog` telemetry.
 
 ### Planned Features
-- [ ] **Public Cloud Demo Deployment:** Hosted staging environment with demo links.
+- [x] **Public Cloud Demo Deployment:** Live Passenger & Staff apps on Vercel and Backend API on Render.
 - [ ] **Amharic Localization (i18n):** Full English / Amharic UI toggle across Passenger and Driver apps.
 - [ ] **Email / SMS Gateway Integration:** Production delivery for password reset tokens and rider alerts.
 
@@ -352,7 +351,7 @@ npm --workspace=@sbts/staff-app run build
 - [x] SEREGELA white-label branding and redesigned Passenger & Driver UIs
 - [x] Complete technical docs (`SRS.md`, `SDD.md`, `API_CONTRACT.md`, `deployment-guide.md`, `user-manual.md`, `database-er-diagram.png`)
 - [x] Hero demonstration GIF, high-resolution screenshots, and MIT `LICENSE`
-- [ ] Deploy live staging environment and publish demo URLs
+- [x] Deploy live environment on Vercel & Render and publish demo URLs
 - [ ] Enable automated Jest & pytest execution in CI pipeline
 
 ---
