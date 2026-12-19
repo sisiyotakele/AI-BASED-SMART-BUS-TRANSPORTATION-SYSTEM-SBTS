@@ -679,7 +679,7 @@ export function CreateTerminal() {
                         <button
                             type="submit"
                             disabled={createMutation.isPending || updateMutation.isPending}
-                            className="px-6 py-2.5 text-sm font-bold text-white bg-[#12B2E4] hover:bg-cyan-500 rounded-xl transition-colors flex items-center gap-2 shadow-md shadow-cyan-500/20 disabled:opacity-70"
+                            className="px-6 py-2.5 text-sm font-bold text-white bg-[#0AA8E8] hover:bg-cyan-500 rounded-xl transition-colors flex items-center gap-2 shadow-md shadow-cyan-500/20 disabled:opacity-70"
                         >
                             {(createMutation.isPending || updateMutation.isPending) && (
                                 <Loader2 className="w-4 h-4 animate-spin" />

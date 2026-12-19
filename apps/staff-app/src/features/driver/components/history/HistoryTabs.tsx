@@ -66,12 +66,12 @@ export const HistoryTabs: React.FC<HistoryTabsProps> = ({
           onClick={() => onTabChange(tab.id)}
           className={`px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap flex items-center gap-1.5 sm:gap-2 ${
             activeTab === tab.id
-              ? "text-[#12B2E4] border-b-2 border-[#12B2E4]"
+              ? "text-[#0AA8E8] border-b-2 border-[#0AA8E8]"
               : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
           }`}
         >
           {tab.isLoading ? (
-            <FaSpinner className="animate-spin text-[#12B2E4]" size={12} />
+            <FaSpinner className="animate-spin text-[#0AA8E8]" size={12} />
           ) : (
             tab.icon
           )}
@@ -79,7 +79,7 @@ export const HistoryTabs: React.FC<HistoryTabsProps> = ({
           <span className={`ml-1 px-1.5 py-0.5 text-[10px] rounded-full ${
             tab.isLoading 
               ? 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400' 
-              : 'bg-[#2B4B9E] text-white'
+              : 'bg-[#0A2259] text-white'
           }`}>
             {tab.isLoading ? '...' : tab.count}
           </span>

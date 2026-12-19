@@ -26,7 +26,7 @@ const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
         className={`
           absolute inset-0 rounded-full transition-all duration-300 ease-in-out
           ${checked 
-            ? "bg-[#12B2E4]" 
+            ? "bg-[#0AA8E8]" 
             : "bg-gray-300 dark:bg-gray-600"
           }
           ${disabled ? "opacity-50 cursor-not-allowed" : ""}

@@ -14,14 +14,14 @@ import { Notification } from '../../pages/NotificationPage';
 
 interface NotificationItemProps {
   notification: Notification;
-  onMarkAsRead: (id: number) => void;
+  onMarkAsRead: (id: string) => void;
 }
 
 const getIcon = (type: string) => {
   switch (type) {
     case "Route Updates":
     case "Trip Updates":
-      return <FaRoute className="text-[#12B2E4]" />;
+      return <FaRoute className="text-[#0AA8E8]" />;
     case "Traffic Alerts":
       return <FaExclamationTriangle className="text-amber-500 dark:text-amber-400" />;
     case "Emergency Messages":
@@ -97,7 +97,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
       className={`flex gap-3 py-3 sm:py-4 px-2 sm:px-3 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 ${
         notification.read ? "opacity-75" : ""
       } border-b border-gray-100 dark:border-gray-700 last:border-b-0 ${
-        notification.read ? "border-l-2 border-l-transparent" : "border-l-2 border-l-[#12B2E4]"
+        notification.read ? "border-l-2 border-l-transparent" : "border-l-2 border-l-[#0AA8E8]"
       }`}
     >
       <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 ${getIconBg(notification.type)} text-sm sm:text-base`}>
@@ -109,7 +109,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
             {getTypeLabel(notification.type)}
           </span>
           {!notification.read && (
-            <span className="w-2 h-2 bg-[#12B2E4] rounded-full flex-shrink-0"></span>
+            <span className="w-2 h-2 bg-[#0AA8E8] rounded-full flex-shrink-0"></span>
           )}
         </div>
         <p className="text-sm sm:text-base text-gray-800 dark:text-gray-200 mt-0.5">
@@ -117,7 +117,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
         </p>
         <span className="text-[10px] sm:text-xs text-gray-400 dark:text-gray-500 mt-0.5 block flex items-center gap-1">
           <FaClock className="text-[10px]" />
-          {formatTime(notification.time)}
+          {formatTime(notification.createdAt)}
         </span>
       </div>
       {notification.read && (

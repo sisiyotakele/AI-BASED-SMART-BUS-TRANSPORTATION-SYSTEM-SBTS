@@ -77,7 +77,7 @@ export const HandoverModal: React.FC<HandoverModalProps> = ({
               onChange={(e) => setNextDriver(e.target.value)}
               placeholder="Enter next driver's name"
               disabled={loading}
-              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 
@@ -89,7 +89,7 @@ export const HandoverModal: React.FC<HandoverModalProps> = ({
               value={vehicleCondition}
               onChange={(e) => setVehicleCondition(e.target.value)}
               disabled={loading}
-              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {conditions.map((condition) => (
                 <option key={condition} value={condition}>
@@ -109,7 +109,7 @@ export const HandoverModal: React.FC<HandoverModalProps> = ({
               placeholder="Any important information for the next driver..."
               rows={3}
               disabled={loading}
-              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow resize-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 

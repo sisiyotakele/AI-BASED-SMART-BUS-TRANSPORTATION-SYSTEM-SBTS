@@ -12,20 +12,16 @@ export const DashboardPage: React.FC = () => {
   return (
     <PassengerLayout mapMode>
       {/*
-        Flex row filling the full height below the sticky header.
-        Desktop: collapsible sidebar | map (takes all remaining space)
-        Mobile: map fills screen, FABs + bottom sheet overlay
+        Map-first viewport:
+        • Desktop: full-bleed LiveMapView with floating collapsible left side panel
+        • Mobile: compact top map viewport + stacked trip planner / stop finder panel
       */}
-      <div className="flex flex-row h-full w-full min-w-0 min-h-0 overflow-hidden">
-
-        {/* ── COLLAPSIBLE LEFT SIDEBAR (desktop) / FABs + sheet (mobile) ── */}
-        <CollapsibleSidePanel />
-
-        {/* ── FULL-SCREEN MAP ── */}
-        <div className="flex-1 relative min-w-0 min-h-0 h-full overflow-hidden flex flex-col">
+      <div className="relative flex-1 w-full h-full min-w-0 min-h-0 flex flex-col md:block bg-[#F5F7FA] overflow-y-auto md:overflow-hidden pb-16 md:pb-0">
+        <div className="relative h-80 md:h-auto md:absolute md:inset-0 overflow-hidden shrink-0">
           <LiveMapView />
         </div>
 
+        <CollapsibleSidePanel />
       </div>
     </PassengerLayout>
   );

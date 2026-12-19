@@ -20,9 +20,9 @@ export const HistoryStats: React.FC<HistoryStatsProps> = ({
       value: totalTrips,
       subtext: '+15% from last month',
       icon: <FaBus />,
-      color: 'border-l-[#12B2E4]',
-      bgColor: 'bg-[#12B2E4]/10',
-      textColor: 'text-[#12B2E4]',
+      color: 'border-l-[#0AA8E8]',
+      bgColor: 'bg-[#0AA8E8]/10',
+      textColor: 'text-[#0AA8E8]',
     },
     {
       label: 'Completed',
@@ -38,9 +38,9 @@ export const HistoryStats: React.FC<HistoryStatsProps> = ({
       value: `${totalDistance.toFixed(1)} km`,
       subtext: 'Across all trips',
       icon: <FaRoute />,
-      color: 'border-l-[#2B4B9E]',
-      bgColor: 'bg-[#2B4B9E]/10 dark:bg-[#2B4B9E]/20',
-      textColor: 'text-[#2B4B9E] dark:text-[#12B2E4]',
+      color: 'border-l-[#0A2259]',
+      bgColor: 'bg-[#0A2259]/10 dark:bg-[#0A2259]/20',
+      textColor: 'text-[#0A2259] dark:text-[#0AA8E8]',
     },
   ];
 

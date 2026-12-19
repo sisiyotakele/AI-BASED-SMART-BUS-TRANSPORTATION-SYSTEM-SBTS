@@ -87,7 +87,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           <div>
             <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Passenger Profile</h3>
             {isGuest && (
-              <span className="text-[10px] font-bold text-[#12B2E4] bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full inline-block mt-0.5">
+              <span className="text-[10px] font-bold text-[#0AA8E8] bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full inline-block mt-0.5">
                 Guest Mode Active
               </span>
             )}
@@ -112,7 +112,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                   <span>{name ? name.split(" ").map((n) => n[0]).join("") : "P"}</span>
                 )}
               </div>
-              <label className="absolute bottom-0 right-0 p-1.5 text-white rounded-full shadow-md cursor-pointer transition-transform hover:scale-105" style={{ backgroundColor: "#2B4B9E" }}>
+              <label className="absolute bottom-0 right-0 p-1.5 text-white rounded-full shadow-md cursor-pointer transition-transform hover:scale-105" style={{ backgroundColor: "#0A2259" }}>
                 <Camera className="w-3.5 h-3.5" />
                 <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
               </label>
@@ -122,37 +122,37 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5" style={{ color: "#2B4B9E" }} /> Full Name
+              <User className="w-3.5 h-3.5" style={{ color: "#0A2259" }} /> Full Name
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full text-xs font-semibold rounded-xl px-3 py-2 border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2B4B9E]/20"
+              className="w-full text-xs font-semibold rounded-xl px-3 py-2 border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A2259]/20"
             />
           </div>
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5" style={{ color: "#2B4B9E" }} /> Phone Number
+              <Phone className="w-3.5 h-3.5" style={{ color: "#0A2259" }} /> Phone Number
             </label>
             <input
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full text-xs font-semibold rounded-xl px-3 py-2 border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2B4B9E]/20"
+              className="w-full text-xs font-semibold rounded-xl px-3 py-2 border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A2259]/20"
             />
           </div>
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5" style={{ color: "#2B4B9E" }} /> Email Address
+              <Mail className="w-3.5 h-3.5" style={{ color: "#0A2259" }} /> Email Address
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full text-xs font-semibold rounded-xl px-3 py-2 border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2B4B9E]/20"
+              className="w-full text-xs font-semibold rounded-xl px-3 py-2 border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A2259]/20"
             />
           </div>
 
@@ -176,7 +176,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 type="submit"
                 disabled={isSaving}
                 className="text-white text-xs font-bold px-5 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-xs hover:opacity-90 disabled:opacity-50"
-                style={{ backgroundColor: "#2B4B9E" }}
+                style={{ backgroundColor: "#0A2259" }}
               >
                 {isSaving ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -199,15 +199,15 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                   onLogout?.();
                 }}
                 className="w-full py-2.5 text-white text-xs font-extrabold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:opacity-90"
-                style={{ backgroundColor: "#2B4B9E" }}
+                style={{ backgroundColor: "#0A2259" }}
               >
                 <LogOut className="w-4 h-4" />
                 <span>Log Out</span>
               </button>
             ) : (
-              <div className="bg-indigo-50/70 border border-[#2B4B9E]/20 rounded-xl p-3 flex items-center justify-between gap-2">
+              <div className="bg-indigo-50/70 border border-[#0A2259]/20 rounded-xl p-3 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <ShieldAlert className="w-4 h-4" style={{ color: "#2B4B9E" }} />
+                  <ShieldAlert className="w-4 h-4" style={{ color: "#0A2259" }} />
                   <span className="text-xs font-semibold text-slate-700">Not logged in</span>
                 </div>
                 <button
@@ -217,7 +217,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     navigate("/login");
                   }}
                   className="text-xs font-bold px-3 py-1.5 rounded-lg text-white transition-all cursor-pointer flex items-center gap-1"
-                  style={{ backgroundColor: "#2B4B9E" }}
+                  style={{ backgroundColor: "#0A2259" }}
                 >
                   <LogIn className="w-3 h-3" />
                   <span>Log In</span>

@@ -142,7 +142,7 @@ export function AIPredictions() {
                 <div className="flex flex-1 items-center justify-end gap-3 w-full xl:w-auto overflow-x-auto">
                     <button
                         onClick={() => setIsTrainingModalOpen(true)}
-                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#2B4B9E] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
+                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#0A2259] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
                     >
                         <Brain className="w-4 h-4" />
                         <span>Config AI Training</span>
@@ -203,7 +203,7 @@ export function AIPredictions() {
                     
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
-                            <thead className="bg-[#2B4B9E] text-white">
+                            <thead className="bg-[#0A2259] text-white">
                                 <tr className="h-[70px]">
                                     <th className="px-6 text-sm font-medium text-white tracking-wide uppercase text-left">Version</th>
                                     <th className="px-6 text-sm font-medium text-white tracking-wide uppercase text-left">Accuracy</th>

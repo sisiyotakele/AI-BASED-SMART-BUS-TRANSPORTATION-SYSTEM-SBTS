@@ -32,6 +32,8 @@ import {
   deleteRouteVersion,
   activateRouteVersion,
   deactivateRouteVersion,
+  planRoutes,
+  planRoutesByAddress,
 } from './routes-stops.controller';
 
 const router = Router();
@@ -750,5 +752,9 @@ router.patch(
   validateParams(z.object({ versionId: z.string().uuid() })),
   deactivateRouteVersion
 );
+
+// Public Passenger Route Planning Endpoints
+router.post('/routes/plan', planRoutes);
+router.post('/routes/plan-by-address', planRoutesByAddress);
 
 export default router;

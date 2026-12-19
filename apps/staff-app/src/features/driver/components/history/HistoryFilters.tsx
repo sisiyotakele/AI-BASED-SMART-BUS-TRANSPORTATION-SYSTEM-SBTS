@@ -68,7 +68,7 @@ export const HistoryFilters: React.FC<HistoryFiltersProps> = ({
         <select
           value={status}
           onChange={(e) => onStatusChange(e.target.value)}
-          className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+          className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
         >
           {statusOptions.map((opt) => (
             <option key={opt}>{opt}</option>
@@ -80,7 +80,7 @@ export const HistoryFilters: React.FC<HistoryFiltersProps> = ({
           <select
             value={route}
             onChange={(e) => onRouteChange(e.target.value)}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
           >
             <option>All Routes</option>
             {routes.map((r) => (
@@ -94,7 +94,7 @@ export const HistoryFilters: React.FC<HistoryFiltersProps> = ({
           <select
             value={type}
             onChange={(e) => onTypeChange(e.target.value)}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
           >
             <option>All Types</option>
             {incidentTypes.map((t) => (
@@ -108,7 +108,7 @@ export const HistoryFilters: React.FC<HistoryFiltersProps> = ({
           <select
             value={priority}
             onChange={(e) => onPriorityChange(e.target.value)}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
           >
             <option>All Priorities</option>
             {priorities.map((p) => (
@@ -122,7 +122,7 @@ export const HistoryFilters: React.FC<HistoryFiltersProps> = ({
           <select
             value={condition}
             onChange={(e) => onConditionChange(e.target.value)}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
           >
             <option>All Conditions</option>
             {conditions.map((c) => (
@@ -138,14 +138,14 @@ export const HistoryFilters: React.FC<HistoryFiltersProps> = ({
             type="date"
             value={startDate}
             onChange={(e) => onStartDateChange(e.target.value)}
-            className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+            className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
           />
           <span className="text-xs sm:text-sm text-gray-400 dark:text-gray-500">to</span>
           <input
             type="date"
             value={endDate}
             onChange={(e) => onEndDateChange(e.target.value)}
-            className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+            className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
           />
         </div>
 

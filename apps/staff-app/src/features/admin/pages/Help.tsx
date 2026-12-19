@@ -38,12 +38,12 @@ export function Help() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-                <div className="bg-gradient-to-br from-[#2B4B9E] to-cyan-700 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div className="bg-gradient-to-br from-[#0A2259] to-cyan-700 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
                     <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl"></div>
                     <LifeBuoy className="w-8 h-8 mb-4 text-cyan-100" />
                     <h3 className="text-lg font-bold mb-1">Technical Support</h3>
                     <p className="text-sm text-cyan-100 mb-4 opacity-90">Having system issues? Reach out to our 24/7 IT desk.</p>
-                    <a href="mailto:support@shegerbus.et" className="inline-flex items-center text-sm font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-md transition-colors px-4 py-2 rounded-lg">
+                    <a href="mailto:support@transitplatform.io" className="inline-flex items-center text-sm font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-md transition-colors px-4 py-2 rounded-lg">
                         <Mail className="w-4 h-4 mr-2" />
                         Contact IT Support
                     </a>

@@ -22,7 +22,7 @@ export const HeaderIconButton: React.FC<HeaderIconButtonProps> = ({
         onClick={onClick}
         aria-label={label}
         title={label}
-        className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 hover:text-[#12B2E4] transition-all shadow-sm flex items-center justify-center touch-manipulation"
+        className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 hover:text-[#0AA8E8] transition-all shadow-sm flex items-center justify-center touch-manipulation"
       >
         <span className="w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center">{icon}</span>
         {badge && (

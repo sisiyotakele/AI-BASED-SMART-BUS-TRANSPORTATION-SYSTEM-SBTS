@@ -157,7 +157,7 @@ export function BusRouteAssignmentModal({ isOpen, onClose, onSubmit, editData }:
             <div className="bg-white dark:bg-navy-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col border border-slate-200 dark:border-navy-700 overflow-hidden">
 
                 {/* Styled Header */}
-                <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-[#2B4B9E] to-[#1E3678] text-white shrink-0 shadow-sm">
+                <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-[#0A2259] to-[#1E3678] text-white shrink-0 shadow-sm">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/20 shadow-inner shrink-0">
                             <Bus className="w-5 h-5 text-cyan-300" />

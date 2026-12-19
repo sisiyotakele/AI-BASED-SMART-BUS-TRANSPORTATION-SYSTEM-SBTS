@@ -43,7 +43,7 @@ export const MapControls: React.FC<MapControlsProps> = ({ following, onRecenter 
     <div className="absolute right-4 bottom-24 flex flex-col gap-2 z-[1000]">
       <button onClick={zoomIn} className={btnClass}><FaPlus size={14} /></button>
       <button onClick={zoomOut} className={btnClass}><FaMinus size={14} /></button>
-      <button onClick={onRecenter} className={`${btnClass} ${following ? 'text-[#12B2E4]' : 'text-gray-400'}`}><FaCrosshairs size={14} /></button>
+      <button onClick={onRecenter} className={`${btnClass} ${following ? 'text-[#0AA8E8]' : 'text-gray-400'}`}><FaCrosshairs size={14} /></button>
       <button onClick={getLocation} className={btnClass}><FaLocationArrow size={14} /></button>
       <button onClick={toggleFullscreen} className={btnClass}>{isFullscreen ? <FaCompress size={14} /> : <FaExpand size={14} />}</button>
     </div>

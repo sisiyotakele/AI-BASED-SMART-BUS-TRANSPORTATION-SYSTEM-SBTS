@@ -60,7 +60,7 @@ export const RouteDetailPopover: React.FC<RouteDetailPopoverProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1.5">
               {option.isMergedRoute ? (
-                <span className="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-xs sm:text-sm font-extrabold flex items-center gap-1.5" style={{ color: "#12B2E4" }}>
+                <span className="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-xs sm:text-sm font-extrabold flex items-center gap-1.5" style={{ color: "#0AA8E8" }}>
                   <GitMerge className="w-4 h-4" /> Multi-Leg Transfer
                 </span>
               ) : (
@@ -87,7 +87,7 @@ export const RouteDetailPopover: React.FC<RouteDetailPopoverProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
             <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-center sm:text-left">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 block mb-1">Fare</span>
-              <span className="font-black text-base sm:text-lg" style={{ color: "#2B4B9E" }}>{option.fare}</span>
+              <span className="font-black text-base sm:text-lg" style={{ color: "#0A2259" }}>{option.fare}</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-center sm:text-left">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 block mb-1">Est. Trip Time</span>
@@ -108,13 +108,13 @@ export const RouteDetailPopover: React.FC<RouteDetailPopoverProps> = ({
           {/* Departure & Arrival Info Banner */}
           <div className="p-5 rounded-2xl bg-sky-50/70 border border-sky-100 text-xs sm:text-sm space-y-2.5">
             <div className="flex items-center gap-2.5 font-extrabold text-slate-900 text-sm sm:text-base">
-              <MapPin className="w-5 h-5 shrink-0" style={{ color: "#2B4B9E" }} />
+              <MapPin className="w-5 h-5 shrink-0" style={{ color: "#0A2259" }} />
               <span>Boarding Station:</span>
-              <span style={{ color: "#2B4B9E" }}>{option.nearestStation.name}</span>
+              <span style={{ color: "#0A2259" }}>{option.nearestStation.name}</span>
             </div>
             <div className="flex items-center justify-between text-slate-700 font-medium pl-7">
               <span>Station Distance: {option.nearestStation.distanceMeters}m away</span>
-              <span className="font-bold" style={{ color: "#2B4B9E" }}>~{option.nearestStation.walkTimeMinutes} min walk</span>
+              <span className="font-bold" style={{ color: "#0A2259" }}>~{option.nearestStation.walkTimeMinutes} min walk</span>
             </div>
             <div className="border-t border-sky-200/60 pt-2.5 flex items-center justify-between font-semibold text-slate-800 pl-7">
               <span>Destination:</span>
@@ -129,7 +129,7 @@ export const RouteDetailPopover: React.FC<RouteDetailPopoverProps> = ({
                 <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-600">
                   Transfer Itinerary ({option.legs.length} Bus Legs)
                 </h4>
-                <span className="text-xs font-extrabold text-white px-3 py-1 rounded-full" style={{ backgroundColor: "#12B2E4" }}>
+                <span className="text-xs font-extrabold text-white px-3 py-1 rounded-full" style={{ backgroundColor: "#0AA8E8" }}>
                   {option.transfersCount} Transfer Point
                 </span>
               </div>
@@ -139,19 +139,19 @@ export const RouteDetailPopover: React.FC<RouteDetailPopoverProps> = ({
                   <div key={leg.legIndex} className="space-y-3">
                     {index > 0 && (
                       <div className="px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2.5">
-                        <Footprints className="w-4 h-4 shrink-0" style={{ color: "#12B2E4" }} />
+                        <Footprints className="w-4 h-4 shrink-0" style={{ color: "#0AA8E8" }} />
                         <span>Transfer at <strong>{leg.fromStation}</strong> (~{leg.transferWaitMinutes || 4} min wait)</span>
                       </div>
                     )}
                     <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 text-xs sm:text-sm space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5 font-extrabold text-slate-900">
-                          <span className="w-7 h-7 rounded-full text-white text-xs flex items-center justify-center font-black" style={{ backgroundColor: "#2B4B9E" }}>
+                          <span className="w-7 h-7 rounded-full text-white text-xs flex items-center justify-center font-black" style={{ backgroundColor: "#0A2259" }}>
                             {leg.legIndex}
                           </span>
                           <span className="text-base font-extrabold">{leg.busNumber}</span>
                         </div>
-                        <span className="font-black text-base" style={{ color: "#2B4B9E" }}>{leg.fare}</span>
+                        <span className="font-black text-base" style={{ color: "#0A2259" }}>{leg.fare}</span>
                       </div>
 
                       <div className="flex items-center gap-2.5 text-slate-800 font-bold pl-9 text-sm">
@@ -177,7 +177,7 @@ export const RouteDetailPopover: React.FC<RouteDetailPopoverProps> = ({
               type="button"
               onClick={handleTrackLive}
               className="w-full sm:w-1/2 py-3.5 text-white rounded-xl font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer hover:opacity-90"
-              style={{ backgroundColor: "#2B4B9E" }}
+              style={{ backgroundColor: "#0A2259" }}
             >
               <Navigation className="w-4 h-4 text-sky-200" />
               <span>Track Route Live</span>

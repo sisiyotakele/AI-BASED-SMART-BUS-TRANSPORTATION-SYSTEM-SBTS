@@ -21,8 +21,8 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-// DIRECT IMPORT: Place sheger-logo.jpg inside src/assets/
-import shegerLogo from "../assets/sheger-logo.jpg";
+import brandLogo from "../assets/seregela-logo.png";
+import { brand } from "@/lib/brand";
 
 const HISTORY_ITEMS: Array<{ id: string; date: string; from: string; to: string; busNumber: string; fare: string; status: string }> = [];
 const NOTIFICATION_ITEMS: Array<{ id: string; title: string; message: string; time: string; type: "warning" | "info"; unread: boolean }> = [];
@@ -121,17 +121,17 @@ UserProfileProps) => {
   return (
     <header className="sticky top-0 z-40 bg-slate-900/90 dark:bg-[#0d1322]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 py-3 flex items-center justify-between text-slate-800 dark:text-white transition-colors duration-200">
       
-      {/* 1. App Title with Sheger Logo */}
+      {/* 1. App Title with Brand Logo */}
       <div className="flex items-center gap-2.5 sm:gap-3">
         <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden bg-slate-800 border border-slate-700/60 shadow-md shrink-0 flex items-center justify-center font-bold text-indigo-400">
           <img 
-            src={shegerLogo} 
-            alt="Sheger Bus Logo" 
+            src={brandLogo} 
+            alt={brand.name} 
             className="w-full h-full object-cover"
           />
         </div>
         <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none">
-          Sheger Bus
+          {brand.name}
         </h1>
       </div>
 

@@ -5,7 +5,8 @@ import { authApi, getApiDiagnosticError, normalizeUserProfile, type ApiDiagnosti
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth/AuthContext";
 import busImg from "../../assets/bus.jpg";
-import shegerLogo from "../../assets/sheger-logo.jpg";
+import brandLogo from "../../assets/seregela-logo.png";
+import { brand } from "@/lib/brand";
 
 export const RegisterPage = () => {
   const navigate = useNavigate();
@@ -71,22 +72,22 @@ export const RegisterPage = () => {
         <Link to="/" className="relative z-10 flex items-center gap-3 hover:opacity-90 transition-opacity" title="Back to Landing Page">
           <div className="w-10 h-10 rounded-full bg-white p-0.5 border border-sky-400/40 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
             <img 
-              src={shegerLogo} 
-              alt="Sheger Bus Logo" 
+              src={brandLogo} 
+              alt={brand.name} 
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <span className="font-extrabold text-lg tracking-wider text-white">SHEGER BUS</span>
+          <span className="font-extrabold text-lg tracking-wider text-white">{brand.shortName}</span>
         </Link>
 
         {/* 4. HERO BODY & FEATURE CARDS */}
         <div className="relative z-10 my-auto py-8 space-y-8">
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              Join Sheger Bus System
+              Join {brand.name}
             </h1>
             <p className="text-sm sm:text-base text-slate-200 font-medium mt-2 max-w-md">
-              Create an account to book trips, view live routes, and commute smartly across Addis Ababa.
+              Create an account to book trips, view live routes, and commute smartly.
             </p>
           </div>
 
@@ -130,10 +131,10 @@ export const RegisterPage = () => {
           {/* Mobile-only top branding */}
           <div className="flex lg:hidden items-center gap-3 mb-5 pb-4 border-b border-slate-100">
             <div className="w-9 h-9 rounded-full bg-white p-0.5 border border-slate-200 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
-              <img src={shegerLogo} alt="Sheger Bus Logo" className="w-full h-full object-cover rounded-full" />
+              <img src={brandLogo} alt={brand.name} className="w-full h-full object-cover rounded-full" />
             </div>
             <div>
-              <span className="font-extrabold text-sm text-slate-900 tracking-wide">SHEGER BUS</span>
+              <span className="font-extrabold text-sm text-slate-900 tracking-wide">{brand.shortName}</span>
               <p className="text-[10px] text-slate-400 -mt-0.5">Smart Transit System</p>
             </div>
             <Link to="/" className="ml-auto text-[11px] font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1">
@@ -259,7 +260,7 @@ export const RegisterPage = () => {
               type="submit"
               disabled={loading}
               className="w-full py-3 text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer disabled:opacity-50 hover:opacity-90"
-              style={{ backgroundColor: "#2B4B9E" }}
+              style={{ backgroundColor: "#0A2259" }}
             >
               {loading ? "Creating Account..." : "Sign Up"}
             </button>

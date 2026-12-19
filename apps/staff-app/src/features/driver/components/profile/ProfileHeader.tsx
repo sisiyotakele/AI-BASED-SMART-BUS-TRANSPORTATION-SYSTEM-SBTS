@@ -47,7 +47,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         <div className="flex items-start flex-1 gap-5">
           {/* Avatar */}
           <div className="relative shrink-0">
-            <div className="flex items-center justify-center w-20 h-20 text-3xl text-white bg-gradient-to-br from-blue-500 to-purple-600 rounded-full ring-4 ring-[#12B2E4]/30 overflow-hidden">
+            <div className="flex items-center justify-center w-20 h-20 text-3xl text-white bg-gradient-to-br from-blue-500 to-purple-600 rounded-full ring-4 ring-[#0AA8E8]/30 overflow-hidden">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
@@ -120,7 +120,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           onClick={onEditToggle}
           className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-sm font-semibold text-white rounded-lg transition-all hover:shadow-lg active:scale-[0.98] touch-manipulation"
           style={{
-            backgroundColor: editing ? "#ef4444" : "#12B2E4",
+            backgroundColor: editing ? "#ef4444" : "#0AA8E8",
           }}
         >
           {editing ? (

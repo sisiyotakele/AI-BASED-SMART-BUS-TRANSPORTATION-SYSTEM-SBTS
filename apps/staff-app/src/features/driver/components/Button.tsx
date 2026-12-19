@@ -35,14 +35,14 @@ const Button: React.FC<ButtonProps> = ({
   icon,
 }) => {
   const variants = {
-    primary: "bg-[#12B2E4] hover:bg-[#0e9ed4] text-white border border-transparent",
+    primary: "bg-[#0AA8E8] hover:bg-[#0e9ed4] text-white border border-transparent",
     secondary: "bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 border border-transparent",
-    outline: "bg-white dark:bg-gray-800 hover:bg-[#12B2E4]/5 dark:hover:bg-[#12B2E4]/10 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 hover:border-[#12B2E4]",
+    outline: "bg-white dark:bg-gray-800 hover:bg-[#0AA8E8]/5 dark:hover:bg-[#0AA8E8]/10 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 hover:border-[#0AA8E8]",
     outlineDanger: "bg-white dark:bg-gray-800 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800",
     ghost: "bg-transparent hover:text-gray-800 dark:hover:text-white text-gray-600 dark:text-gray-400 border border-transparent",
     danger: "bg-red-500 hover:bg-red-600 text-white border border-transparent",
     success: "bg-green-500 hover:bg-green-600 text-white border border-transparent",
-    accent: "bg-[#2B4B9E] hover:bg-[#1f3a7a] text-white border border-transparent",
+    accent: "bg-[#0A2259] hover:bg-[#1f3a7a] text-white border border-transparent",
     warning: "bg-amber-500 hover:bg-amber-600 text-white border border-transparent",
   };
 

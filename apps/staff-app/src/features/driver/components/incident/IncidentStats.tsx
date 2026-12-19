@@ -15,9 +15,9 @@ export const IncidentStats: React.FC<IncidentStatsProps> = ({ incidents }) => {
   const resolved = incidents.filter(i => i.status === "Resolved").length;
 
   const stats = [
-    { label: 'Total', value: total, icon: <FaExclamationTriangle />, color: 'text-[#12B2E4]', bg: 'bg-[#12B2E4]/10' },
-    { label: 'Reported', value: reported, icon: <FaClock />, color: 'text-[#12B2E4]', bg: 'bg-[#12B2E4]/10' },
-    { label: 'In Progress', value: inProgress, icon: <FaClock />, color: 'text-[#2B4B9E]', bg: 'bg-[#2B4B9E]/10' },
+    { label: 'Total', value: total, icon: <FaExclamationTriangle />, color: 'text-[#0AA8E8]', bg: 'bg-[#0AA8E8]/10' },
+    { label: 'Reported', value: reported, icon: <FaClock />, color: 'text-[#0AA8E8]', bg: 'bg-[#0AA8E8]/10' },
+    { label: 'In Progress', value: inProgress, icon: <FaClock />, color: 'text-[#0A2259]', bg: 'bg-[#0A2259]/10' },
     { label: 'Resolved', value: resolved, icon: <FaCheckCircle />, color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-900/30' },
   ];
 

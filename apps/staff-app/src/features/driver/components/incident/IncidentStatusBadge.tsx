@@ -9,13 +9,13 @@ interface IncidentStatusBadgeProps {
 
 const STATUS_CONFIG = {
   "Reported": {
-    color: "text-[#12B2E4]",
-    bg: "bg-[#12B2E4]/10",
+    color: "text-[#0AA8E8]",
+    bg: "bg-[#0AA8E8]/10",
     icon: <FaClock size={12} />,
   },
   "In Progress": {
-    color: "text-[#2B4B9E]",
-    bg: "bg-[#2B4B9E]/10",
+    color: "text-[#0A2259]",
+    bg: "bg-[#0A2259]/10",
     icon: <FaWrench size={12} />,
   },
   "Resolved": {

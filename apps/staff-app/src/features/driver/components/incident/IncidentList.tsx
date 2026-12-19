@@ -37,7 +37,7 @@ export const IncidentList: React.FC<IncidentListProps> = ({
   if (incidents.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
-        <div className="w-20 h-20 mx-auto bg-[#12B2E4]/10 rounded-full flex items-center justify-center text-[#12B2E4] text-4xl mb-4">
+        <div className="w-20 h-20 mx-auto bg-[#0AA8E8]/10 rounded-full flex items-center justify-center text-[#0AA8E8] text-4xl mb-4">
           <span>🚨</span>
         </div>
         <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300">No incidents reported yet</h3>
@@ -48,11 +48,11 @@ export const IncidentList: React.FC<IncidentListProps> = ({
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-      <div className="px-4 sm:px-6 py-4 bg-gradient-to-r from-[#12B2E4]/10 to-[#2B4B9E]/10 border-b border-gray-100 dark:border-gray-700">
+      <div className="px-4 sm:px-6 py-4 bg-gradient-to-r from-[#0AA8E8]/10 to-[#0A2259]/10 border-b border-gray-100 dark:border-gray-700">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <span>📊</span> All Incidents
-            <span className="ml-2 px-2 py-0.5 bg-[#2B4B9E] text-white rounded-full text-xs">
+            <span className="ml-2 px-2 py-0.5 bg-[#0A2259] text-white rounded-full text-xs">
               {totalItems}
             </span>
           </h4>
@@ -99,7 +99,7 @@ export const IncidentList: React.FC<IncidentListProps> = ({
                 <td className="py-3 px-3 sm:px-4">
                   <button
                     onClick={() => onView(incident)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#12B2E4] hover:text-[#0e9ed4] hover:bg-[#12B2E4]/5 rounded-lg transition-colors touch-manipulation"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0AA8E8] hover:text-[#0e9ed4] hover:bg-[#0AA8E8]/5 rounded-lg transition-colors touch-manipulation"
                   >
                     <FaEye size={11} />
                     View

@@ -360,7 +360,7 @@ const RouteMapPage: React.FC = () => {
     <div className="h-screen w-full bg-gray-50 overflow-hidden relative flex flex-col">
 
       {/* ─── FULL WIDTH HEADER ────────────────────────────────── */}
-      <div className="shrink-0 z-[1001] bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#2B4B9E] px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between text-white">
+      <div className="shrink-0 z-[1001] bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#0A2259] px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between text-white">
         <div className="flex items-center gap-3">
           <button onClick={goBack} className="bg-white/10 hover:bg-white/20 border border-white/16 rounded-xl px-3 py-1.5 text-sm font-medium flex items-center gap-2 transition-colors">
             <FaArrowLeft size={14} />
@@ -384,7 +384,7 @@ const RouteMapPage: React.FC = () => {
               🚌 {busPlate}
             </span>
           </div>
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] flex items-center justify-center font-bold text-sm border-2 border-white/30">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] flex items-center justify-center font-bold text-sm border-2 border-white/30">
             {driverInitials}
           </div>
         </div>
@@ -403,7 +403,7 @@ const RouteMapPage: React.FC = () => {
             {/* CURRENT TRIP */}
             <div className="mb-5">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-1 h-5 rounded-full bg-[#12B2E4]" />
+                <div className="w-1 h-5 rounded-full bg-[#0AA8E8]" />
                 <h3 className="font-semibold text-[15px]">Current Trip</h3>
               </div>
               <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
@@ -412,7 +412,7 @@ const RouteMapPage: React.FC = () => {
                 <div className="flex gap-3 mt-3">
                   <div className="flex-1 bg-white rounded-lg p-2.5 border border-gray-100">
                     <div className="text-[10px] text-gray-400 uppercase tracking-wider">ETA</div>
-                    <div className="font-bold text-[15px] text-[#12B2E4]">{etaDisplay}</div>
+                    <div className="font-bold text-[15px] text-[#0AA8E8]">{etaDisplay}</div>
                   </div>
                   <div className="flex-1 bg-white rounded-lg p-2.5 border border-gray-100">
                     <div className="text-[10px] text-gray-400 uppercase tracking-wider">Started</div>
@@ -422,10 +422,10 @@ const RouteMapPage: React.FC = () => {
                 <div className="mt-3">
                   <div className="flex justify-between text-xs text-gray-500 mb-1">
                     <span>Progress</span>
-                    <span className="font-semibold text-[#12B2E4]">{Math.round(progress)}%</span>
+                    <span className="font-semibold text-[#0AA8E8]">{Math.round(progress)}%</span>
                   </div>
                   <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div className="absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-[#12B2E4] to-[#2B4B9E] transition-all duration-700" style={{ width: `${Math.min(progress, 100)}%` }} />
+                    <div className="absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-[#0AA8E8] to-[#0A2259] transition-all duration-700" style={{ width: `${Math.min(progress, 100)}%` }} />
                   </div>
                 </div>
               </div>
@@ -479,12 +479,12 @@ const RouteMapPage: React.FC = () => {
                           .catch(() => setNextDriverInfo(null)).finally(() => setLoadingNextDriver(false));
                       }
                     }
-                  }} className="flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#12B2E4]/40 hover:shadow-md transition-all">
+                  }} className="flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#0AA8E8]/40 hover:shadow-md transition-all">
                     <span className="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0" style={{ background: action.bg, color: action.tint }}>{action.icon}</span>
                     <span className="text-[11px] font-semibold text-gray-700 text-left">{action.label}</span>
                   </button>
                 ))}
-                <button onClick={() => setShowHandoverListModal(true)} className="flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#12B2E4]/40 hover:shadow-md transition-all col-span-2">
+                <button onClick={() => setShowHandoverListModal(true)} className="flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-[#0AA8E8]/40 hover:shadow-md transition-all col-span-2">
                   <span className="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0" style={{ background: QUICK_ACTIONS[4].bg, color: QUICK_ACTIONS[4].tint }}>{QUICK_ACTIONS[4].icon}</span>
                   <span className="text-[11px] font-semibold text-gray-700">{QUICK_ACTIONS[4].label}</span>
                   {hasPendingHandover && <span className="ml-auto w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0">{handovers.filter(h => h.status?.toLowerCase() === 'pending').length}</span>}
@@ -498,7 +498,7 @@ const RouteMapPage: React.FC = () => {
         <button
           onClick={toggleSidebar}
           aria-label={sidebarOpen ? 'Hide trip panel' : 'Show trip panel'}
-          className="absolute top-4 z-[1000] w-8 h-8 rounded-lg bg-white shadow-md border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 hover:text-[#12B2E4] transition-all"
+          className="absolute top-4 z-[1000] w-8 h-8 rounded-lg bg-white shadow-md border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 hover:text-[#0AA8E8] transition-all"
           style={{ left: sidebarOpen ? SIDEBAR_WIDTH - 16 : 8 }}
         >
           {sidebarOpen ? <FaChevronLeft size={12} /> : <FaChevronRight size={12} />}
@@ -509,7 +509,7 @@ const RouteMapPage: React.FC = () => {
           <Suspense fallback={
             <div className="h-full w-full flex items-center justify-center bg-gray-100">
               <div className="text-center">
-                <FaSpinner className="animate-spin text-[#12B2E4] text-4xl mx-auto" />
+                <FaSpinner className="animate-spin text-[#0AA8E8] text-4xl mx-auto" />
                 <p className="mt-3 text-sm text-gray-500">Loading map...</p>
               </div>
             </div>
@@ -532,7 +532,7 @@ const RouteMapPage: React.FC = () => {
             ) : (
               <div className="h-full w-full flex items-center justify-center bg-gray-100">
                 <div className="text-center">
-                  <FaSpinner className="animate-spin text-[#12B2E4] text-4xl mx-auto" />
+                  <FaSpinner className="animate-spin text-[#0AA8E8] text-4xl mx-auto" />
                   <p className="mt-3 text-sm text-gray-500">Loading map...</p>
                 </div>
               </div>
@@ -542,13 +542,13 @@ const RouteMapPage: React.FC = () => {
           {/* ─── Map Type Selector ──────────────────────────────── */}
           <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-1.5">
             {mapTypeButtons.map(({ type, label, icon }) => (
-              <button key={type} onClick={() => setMapType(type)} className={`w-9 h-9 rounded-lg text-sm font-medium transition-all flex items-center justify-center ${mapType === type ? 'bg-[#12B2E4] text-white shadow-lg shadow-[#12B2E4]/30' : 'bg-white/95 backdrop-blur-md border border-white/60 text-gray-600 hover:bg-white'}`} title={label}>{icon}</button>
+              <button key={type} onClick={() => setMapType(type)} className={`w-9 h-9 rounded-lg text-sm font-medium transition-all flex items-center justify-center ${mapType === type ? 'bg-[#0AA8E8] text-white shadow-lg shadow-[#0AA8E8]/30' : 'bg-white/95 backdrop-blur-md border border-white/60 text-gray-600 hover:bg-white'}`} title={label}>{icon}</button>
             ))}
           </div>
 
           {/* ─── Speed Indicator ────────────────────────────────── */}
           <div className="absolute left-4 bottom-24 z-[1000] bg-white/95 backdrop-blur-md border border-white/60 rounded-xl px-4 py-2 shadow-lg flex items-center gap-3">
-            <span className="text-lg font-bold text-[#12B2E4]">{speed}</span>
+            <span className="text-lg font-bold text-[#0AA8E8]">{speed}</span>
             <span className="text-xs text-gray-400">km/h</span>
           </div>
 
@@ -556,14 +556,14 @@ const RouteMapPage: React.FC = () => {
           <div className="absolute bottom-0 left-0 right-0 z-[1000] bg-white/95 backdrop-blur-md border-t border-gray-200 p-3">
             <div className="flex justify-between text-xs text-gray-500 mb-1">
               <span>Progress</span>
-              <span className="font-semibold text-[#12B2E4]">{Math.round(progress)}%</span>
+              <span className="font-semibold text-[#0AA8E8]">{Math.round(progress)}%</span>
             </div>
             <div className="relative h-1.5 bg-gray-200 rounded-full overflow-hidden">
-              <div className="absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-[#12B2E4] to-[#2B4B9E] transition-all duration-700" style={{ width: `${Math.min(progress, 100)}%` }} />
+              <div className="absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-[#0AA8E8] to-[#0A2259] transition-all duration-700" style={{ width: `${Math.min(progress, 100)}%` }} />
             </div>
             <div className="grid grid-cols-4 gap-2 text-xs mt-2">
               <div><p className="text-gray-400">Next Stop</p><p className="font-semibold truncate">{trip.nextStop}</p></div>
-              <div><p className="text-gray-400">ETA</p><p className="font-semibold text-[#12B2E4]">{trip.etaFormatted}</p></div>
+              <div><p className="text-gray-400">ETA</p><p className="font-semibold text-[#0AA8E8]">{trip.etaFormatted}</p></div>
               <div><p className="text-gray-400">Distance</p><p className="font-semibold">{trip.remainingKm.toFixed(1)} km</p></div>
               <div><p className="text-gray-400">Traffic</p><p className={`font-semibold flex items-center gap-1 ${tStyle.text}`}><span className={`w-1.5 h-1.5 rounded-full ${tStyle.dot}`} />{trafficStatus.charAt(0).toUpperCase() + trafficStatus.slice(1)}</p></div>
             </div>
@@ -578,7 +578,7 @@ const RouteMapPage: React.FC = () => {
       {showIncidentModal && (
         <div className="fixed inset-0 z-[2000] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm px-4">
           <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh]">
-            <div className="bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] p-6 text-white relative">
+            <div className="bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] p-6 text-white relative">
               <button onClick={() => { setShowIncidentModal(false); setIncidentType(''); setIncidentDescription(''); setIncidentError(''); }} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-xl">×</button>
               <h3 className="text-2xl font-bold">Report Incident</h3>
               <p className="text-white/80 text-sm">Provide accurate details for dispatch.</p>
@@ -586,24 +586,24 @@ const RouteMapPage: React.FC = () => {
             <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
               {!hasActiveTrip && <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-700 text-sm">⚠️ Please start a trip before reporting an incident.</div>}
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Incident Type <span className="text-red-500">*</span></label>
-                <select value={incidentType} onChange={(e) => setIncidentType(e.target.value)} disabled={!hasActiveTrip || submittingIncident} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none">
+                <select value={incidentType} onChange={(e) => setIncidentType(e.target.value)} disabled={!hasActiveTrip || submittingIncident} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none">
                   <option value="">Select incident type</option>
                   {INCIDENT_REASONS.map(r => <option key={r} value={r}>{r}</option>)}
                 </select>
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Severity</label>
-                <select value={incidentSeverity} onChange={(e) => setIncidentSeverity(e.target.value as any)} disabled={!hasActiveTrip || submittingIncident} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none">
+                <select value={incidentSeverity} onChange={(e) => setIncidentSeverity(e.target.value as any)} disabled={!hasActiveTrip || submittingIncident} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none">
                   <option value="low">🟢 Low</option><option value="medium">🟡 Medium</option><option value="high">🟠 High</option><option value="critical">🔴 Critical</option>
                 </select>
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Description <span className="text-red-500">*</span></label>
-                <textarea value={incidentDescription} onChange={(e) => setIncidentDescription(e.target.value)} placeholder="Describe what happened…" rows={4} disabled={!hasActiveTrip || submittingIncident} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none resize-none" />
+                <textarea value={incidentDescription} onChange={(e) => setIncidentDescription(e.target.value)} placeholder="Describe what happened…" rows={4} disabled={!hasActiveTrip || submittingIncident} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none resize-none" />
               </div>
               {incidentError && <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">{incidentError}</div>}
             </div>
             <div className="p-6 pt-0 flex gap-3">
               <button onClick={() => { setShowIncidentModal(false); setIncidentType(''); setIncidentDescription(''); setIncidentError(''); }} className="flex-1 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50 rounded-xl">Cancel</button>
-              <button onClick={submitIncident} disabled={!hasActiveTrip || submittingIncident} className="flex-1 py-3 text-sm font-semibold text-white bg-[#2B4B9E] hover:bg-[#12B2E4] rounded-xl flex items-center justify-center gap-2">
+              <button onClick={submitIncident} disabled={!hasActiveTrip || submittingIncident} className="flex-1 py-3 text-sm font-semibold text-white bg-[#0A2259] hover:bg-[#0AA8E8] rounded-xl flex items-center justify-center gap-2">
                 {submittingIncident ? '⏳ Submitting...' : 'Submit Report'}
               </button>
             </div>
@@ -615,7 +615,7 @@ const RouteMapPage: React.FC = () => {
       {showMaintenanceModal && (
         <div className="fixed inset-0 z-[2000] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm px-4">
           <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh]">
-            <div className="bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] p-6 text-white relative">
+            <div className="bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] p-6 text-white relative">
               <button onClick={() => { setShowMaintenanceModal(false); setMaintenanceType(''); setMaintenanceDescription(''); setMaintenanceError(''); }} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-xl">×</button>
               <h3 className="text-2xl font-bold">Request Maintenance</h3>
               <p className="text-white/80 text-sm">Submit a defect report for your vehicle.</p>
@@ -623,24 +623,24 @@ const RouteMapPage: React.FC = () => {
             <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
               {!hasActiveTrip && <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-700 text-sm">⚠️ Please start a trip before requesting maintenance.</div>}
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Maintenance Type <span className="text-red-500">*</span></label>
-                <select value={maintenanceType} onChange={(e) => setMaintenanceType(e.target.value)} disabled={!hasActiveTrip || submittingMaintenance} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none">
+                <select value={maintenanceType} onChange={(e) => setMaintenanceType(e.target.value)} disabled={!hasActiveTrip || submittingMaintenance} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none">
                   <option value="">Select maintenance type</option>
                   {MAINTENANCE_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Priority</label>
-                <select value={maintenancePriority} onChange={(e) => setMaintenancePriority(e.target.value)} disabled={!hasActiveTrip || submittingMaintenance} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none">
+                <select value={maintenancePriority} onChange={(e) => setMaintenancePriority(e.target.value)} disabled={!hasActiveTrip || submittingMaintenance} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none">
                   <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="urgent">Urgent</option>
                 </select>
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Description <span className="text-red-500">*</span></label>
-                <textarea value={maintenanceDescription} onChange={(e) => setMaintenanceDescription(e.target.value)} placeholder="Describe the issue…" rows={3} disabled={!hasActiveTrip || submittingMaintenance} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none resize-none" />
+                <textarea value={maintenanceDescription} onChange={(e) => setMaintenanceDescription(e.target.value)} placeholder="Describe the issue…" rows={3} disabled={!hasActiveTrip || submittingMaintenance} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none resize-none" />
               </div>
               {maintenanceError && <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">{maintenanceError}</div>}
             </div>
             <div className="p-6 pt-0 flex gap-3">
               <button onClick={() => { setShowMaintenanceModal(false); setMaintenanceType(''); setMaintenanceDescription(''); setMaintenanceError(''); }} className="flex-1 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50 rounded-xl">Cancel</button>
-              <button onClick={submitMaintenance} disabled={!hasActiveTrip || submittingMaintenance} className="flex-1 py-3 text-sm font-semibold text-white bg-[#2B4B9E] hover:bg-[#12B2E4] rounded-xl flex items-center justify-center gap-2">
+              <button onClick={submitMaintenance} disabled={!hasActiveTrip || submittingMaintenance} className="flex-1 py-3 text-sm font-semibold text-white bg-[#0A2259] hover:bg-[#0AA8E8] rounded-xl flex items-center justify-center gap-2">
                 {submittingMaintenance ? '⏳ Submitting...' : 'Submit Request'}
               </button>
             </div>
@@ -652,7 +652,7 @@ const RouteMapPage: React.FC = () => {
       {showDispatchModal && (
         <div className="fixed inset-0 z-[2000] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm px-4">
           <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
-            <div className="bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] p-6 text-white relative">
+            <div className="bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] p-6 text-white relative">
               <button onClick={() => setShowDispatchModal(false)} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-xl">×</button>
               <h3 className="text-2xl font-bold">Contact Dispatch</h3>
               <p className="text-white/80 text-sm">Reach the control room right away</p>
@@ -681,7 +681,7 @@ const RouteMapPage: React.FC = () => {
       {showShiftHandoverModal && (
         <div className="fixed inset-0 z-[2000] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm px-4">
           <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh]">
-            <div className="bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] p-6 text-white relative">
+            <div className="bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] p-6 text-white relative">
               <button onClick={() => { setShowShiftHandoverModal(false); setHandoverNotes(''); setHandoverVehicleCondition('good'); setHandoverError(''); setNextDriverInfo(null); }} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-xl">×</button>
               <h3 className="text-2xl font-bold">Shift Handover</h3>
               <p className="text-white/80 text-sm">Transfer vehicle keys to the next driver.</p>
@@ -695,18 +695,18 @@ const RouteMapPage: React.FC = () => {
                   <div className="w-full border border-amber-300 rounded-xl px-4 py-3 text-sm text-amber-700 bg-amber-50">No next driver assigned. Contact admin.</div>}
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Vehicle Condition</label>
-                <select value={handoverVehicleCondition} onChange={(e) => setHandoverVehicleCondition(e.target.value)} disabled={!hasActiveTrip || submittingHandover} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none">
+                <select value={handoverVehicleCondition} onChange={(e) => setHandoverVehicleCondition(e.target.value)} disabled={!hasActiveTrip || submittingHandover} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none">
                   {VEHICLE_CONDITIONS.map(c => <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>)}
                 </select>
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Handover Notes</label>
-                <textarea value={handoverNotes} onChange={(e) => setHandoverNotes(e.target.value)} placeholder="Any important information…" rows={3} disabled={!hasActiveTrip || submittingHandover} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#12B2E4] outline-none resize-none" />
+                <textarea value={handoverNotes} onChange={(e) => setHandoverNotes(e.target.value)} placeholder="Any important information…" rows={3} disabled={!hasActiveTrip || submittingHandover} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0AA8E8] outline-none resize-none" />
               </div>
               {handoverError && <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">{handoverError}</div>}
             </div>
             <div className="p-6 pt-0 flex gap-3">
               <button onClick={() => { setShowShiftHandoverModal(false); setHandoverNotes(''); setHandoverVehicleCondition('good'); setHandoverError(''); setNextDriverInfo(null); }} className="flex-1 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50 rounded-xl">Cancel</button>
-              <button onClick={submitShiftHandover} disabled={!hasActiveTrip || submittingHandover} className="flex-1 py-3 text-sm font-semibold text-white bg-[#2B4B9E] hover:bg-[#12B2E4] rounded-xl flex items-center justify-center gap-2">
+              <button onClick={submitShiftHandover} disabled={!hasActiveTrip || submittingHandover} className="flex-1 py-3 text-sm font-semibold text-white bg-[#0A2259] hover:bg-[#0AA8E8] rounded-xl flex items-center justify-center gap-2">
                 {submittingHandover ? '⏳ Submitting...' : 'Complete Handover'}
               </button>
             </div>

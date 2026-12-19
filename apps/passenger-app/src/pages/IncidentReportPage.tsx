@@ -70,7 +70,7 @@ export const IncidentReportPage: React.FC = () => {
               Report an Issue
             </h1>
             <p className="text-sm sm:text-base text-slate-600 mt-1 font-medium">
-              Help us improve Sheger Bus by reporting delays, safety concerns, or overcrowding.
+              Help us improve transit service by reporting delays, safety concerns, or overcrowding.
             </p>
           </div>
           <button
@@ -109,12 +109,12 @@ export const IncidentReportPage: React.FC = () => {
                         onClick={() => setIncidentType("bus_delayed")}
                         className={`p-4 rounded-xl border-2 text-left transition-all ${
                           incidentType === "bus_delayed" 
-                          ? "border-[#2B4B9E] bg-blue-50/50 flex items-center gap-3" 
+                          ? "border-[#0A2259] bg-blue-50/50 flex items-center gap-3" 
                           : "border-slate-100 bg-white hover:border-slate-200 flex items-center gap-3 text-slate-500"
                         }`}
                       >
-                        <Clock className={`w-5 h-5 ${incidentType === "bus_delayed" ? "text-[#2B4B9E]" : ""}`} />
-                        <span className={`font-bold ${incidentType === "bus_delayed" ? "text-[#2B4B9E]" : ""}`}>Bus hasn't arrived</span>
+                        <Clock className={`w-5 h-5 ${incidentType === "bus_delayed" ? "text-[#0A2259]" : ""}`} />
+                        <span className={`font-bold ${incidentType === "bus_delayed" ? "text-[#0A2259]" : ""}`}>Bus hasn't arrived</span>
                       </button>
 
                       <button
@@ -168,7 +168,7 @@ export const IncidentReportPage: React.FC = () => {
                       placeholder="e.g. Route 12 or Mexico Stop"
                       value={routeInfo}
                       onChange={(e) => setRouteInfo(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl px-4 py-3 text-slate-800 focus:outline-[#2B4B9E] transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl px-4 py-3 text-slate-800 focus:outline-[#0A2259] transition-all"
                     />
                   </div>
 
@@ -181,7 +181,7 @@ export const IncidentReportPage: React.FC = () => {
                       placeholder="Please provide details about what happened..."
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl px-4 py-3 text-slate-800 focus:outline-[#2B4B9E] transition-all resize-none"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl px-4 py-3 text-slate-800 focus:outline-[#0A2259] transition-all resize-none"
                     />
                   </div>
 
@@ -200,7 +200,7 @@ export const IncidentReportPage: React.FC = () => {
                     type="submit"
                     disabled={isSubmitting || !description.trim()}
                     className="w-full sm:w-auto text-white text-sm sm:text-base font-extrabold px-8 py-3.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 hover:shadow-lg"
-                    style={{ backgroundColor: "#2B4B9E" }}
+                    style={{ backgroundColor: "#0A2259" }}
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2"><Clock className="w-5 h-5 animate-spin" /> Submitting...</span>

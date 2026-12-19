@@ -437,3 +437,183 @@ export async function overwriteVersionStops(versionId: string, data: { routeStop
     return createdStops;
   });
 }
+
+function matchesQuery(text: string | null | undefined, query: string): boolean {
+  if (!text || !query) return false;
+  return text.toLowerCase().includes(query.trim().toLowerCase());
+}
+
+export async function planRoutes(origin: string, destination: string) {
+  const originQ = (origin || '').trim();
+  const destQ = (destination || '').trim();
+  if (!originQ || !destQ) return [];
+
+  const routes = await prisma.route.findMany({
+    where: { deletedAt: null, status: 'active' },
+    include: {
+      startTerminal: true,
+      endTerminal: true,
+      versions: {
+        where: { deletedAt: null, isActive: true },
+        include: {
+          routeStops: {
+            where: { deletedAt: null },
+            orderBy: { sequenceNumber: 'asc' },
+            include: { stop: true },
+          },
+        },
+      },
+      busRouteAssignments: {
+        where: { deletedAt: null, isActive: true },
+        include: { bus: true },
+        take: 1,
+      },
+      prices: {
+        where: { deletedAt: null },
+      },
+    },
+  });
+
+  const stopMatches = (rs: any, q: string) =>
+    matchesQuery(rs.stop?.stopName, q) ||
+    matchesQuery(rs.stop?.stopCode, q) ||
+    matchesQuery(rs.stop?.address, q);
+
+  const results: any[] = [];
+
+  for (const r of routes) {
+    const version = r.versions[0];
+    const stops = version?.routeStops || [];
+    if (stops.length === 0) continue;
+
+    let originIdx = stops.findIndex((rs) => stopMatches(rs, originQ));
+    let destIdx = stops.findIndex((rs) => stopMatches(rs, destQ));
+
+    // Fallback to terminal / route name match
+    if (originIdx === -1 && matchesQuery(r.startTerminal?.terminalName, originQ)) {
+      originIdx = 0;
+    }
+    if (destIdx === -1 && matchesQuery(r.endTerminal?.terminalName, destQ)) {
+      destIdx = stops.length - 1;
+    }
+
+    if (originIdx !== -1 && destIdx !== -1 && originIdx !== destIdx) {
+      const fromIdx = Math.min(originIdx, destIdx);
+      const toIdx = Math.max(originIdx, destIdx);
+      const fromStop = stops[fromIdx].stop;
+      const toStop = stops[toIdx].stop;
+      const duration = Math.max(
+        10,
+        Math.abs((stops[toIdx].estimatedMinutes ?? toIdx * 8) - (stops[fromIdx].estimatedMinutes ?? fromIdx * 8))
+      );
+      const matchedPrice = r.prices.find(
+        (p) => p.fromStopId === fromStop.id && p.toStopId === toStop.id
+      ) || r.prices[0];
+      const fareVal = matchedPrice ? Number(matchedPrice.basePrice) : 15;
+      const assignedBus = r.busRouteAssignments[0]?.bus;
+
+      results.push({
+        id: r.id,
+        isMergedRoute: false,
+        transfersCount: 0,
+        busNumber: assignedBus?.plateNumber || r.routeName,
+        busType: assignedBus?.model || 'Transit Express',
+        nearestStation: {
+          id: fromStop.id,
+          name: fromStop.stopName,
+          distanceMeters: 180,
+          walkTimeMinutes: 3,
+          coords: {
+            lat: Number(fromStop.latitude ?? 9.0205),
+            lng: Number(fromStop.longitude ?? 38.7689),
+          },
+        },
+        busEtaMinutes: 4,
+        totalTripMinutes: duration + 4,
+        fare: `${fareVal} ETB`,
+        crowdLevel: 'Medium',
+        routeVia: `${fromStop.stopName} → ${toStop.stopName}`,
+        viaDescription: stops
+          .slice(fromIdx, toIdx + 1)
+          .map((s) => s.stop.stopName)
+          .join(' • '),
+      });
+    }
+  }
+
+  // 1-transfer merged routes if no direct route found
+  if (results.length === 0) {
+    for (const r1 of routes) {
+      const s1 = r1.versions[0]?.routeStops || [];
+      const oIdx = s1.findIndex((rs) => stopMatches(rs, originQ));
+      if (oIdx === -1) continue;
+
+      for (const r2 of routes) {
+        if (r1.id === r2.id) continue;
+        const s2 = r2.versions[0]?.routeStops || [];
+        const dIdx = s2.findIndex((rs) => stopMatches(rs, destQ));
+        if (dIdx === -1) continue;
+
+        const transferStop = s1.find((rs1) => s2.some((rs2) => rs2.stopId === rs1.stopId));
+        if (!transferStop) continue;
+
+        const leg1Bus = r1.busRouteAssignments[0]?.bus;
+        const leg2Bus = r2.busRouteAssignments[0]?.bus;
+        const originStop = s1[oIdx].stop;
+        const destStop = s2[dIdx].stop;
+        const f1 = r1.prices[0] ? Number(r1.prices[0].basePrice) : 15;
+        const f2 = r2.prices[0] ? Number(r2.prices[0].basePrice) : 15;
+
+        results.push({
+          id: `${r1.id}_${r2.id}`,
+          isMergedRoute: true,
+          transfersCount: 1,
+          busNumber: `${leg1Bus?.plateNumber || r1.routeName} + ${leg2Bus?.plateNumber || r2.routeName}`,
+          busType: 'Transfer Route',
+          nearestStation: {
+            id: originStop.id,
+            name: originStop.stopName,
+            distanceMeters: 200,
+            walkTimeMinutes: 3,
+            coords: {
+              lat: Number(originStop.latitude ?? 9.0205),
+              lng: Number(originStop.longitude ?? 38.7689),
+            },
+          },
+          busEtaMinutes: 5,
+          totalTripMinutes: 38,
+          fare: `${f1 + f2} ETB`,
+          crowdLevel: 'Medium',
+          routeVia: `${originStop.stopName} → ${transferStop.stop.stopName} → ${destStop.stopName}`,
+          viaDescription: `Transfer at ${transferStop.stop.stopName}`,
+          legs: [
+            {
+              legIndex: 1,
+              fromStation: originStop.stopName,
+              toStation: transferStop.stop.stopName,
+              busNumber: leg1Bus?.plateNumber || r1.routeName,
+              busType: leg1Bus?.model || 'Transit Express',
+              departureEtaMinutes: 5,
+              durationMinutes: 16,
+              fare: `${f1} ETB`,
+              transferWaitMinutes: 4,
+            },
+            {
+              legIndex: 2,
+              fromStation: transferStop.stop.stopName,
+              toStation: destStop.stopName,
+              busNumber: leg2Bus?.plateNumber || r2.routeName,
+              busType: leg2Bus?.model || 'Transit Express',
+              departureEtaMinutes: 25,
+              durationMinutes: 18,
+              fare: `${f2} ETB`,
+            },
+          ],
+        });
+        break;
+      }
+    }
+  }
+
+  return results;
+}

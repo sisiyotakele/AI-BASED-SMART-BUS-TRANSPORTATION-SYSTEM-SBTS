@@ -153,7 +153,7 @@ const Header: React.FC<HeaderProps> = ({ notifications }) => {
         </div>
 
         <div
-          className={`relative text-base sm:text-xl cursor-pointer transition-transform hover:scale-110 hover:text-[#12B2E4] ${unreadCount > 0 ? "text-[#12B2E4]" : "text-gray-600 dark:text-gray-400"
+          className={`relative text-base sm:text-xl cursor-pointer transition-transform hover:scale-110 hover:text-[#0AA8E8] ${unreadCount > 0 ? "text-[#0AA8E8]" : "text-gray-600 dark:text-gray-400"
             }`}
           onClick={() => navigateTo("/driver/notifications")}
         >
@@ -166,7 +166,7 @@ const Header: React.FC<HeaderProps> = ({ notifications }) => {
         </div>
 
         <FaCog
-          className="text-base sm:text-xl cursor-pointer text-gray-600 dark:text-gray-400 hover:text-[#12B2E4] transition-transform hover:scale-110"
+          className="text-base sm:text-xl cursor-pointer text-gray-600 dark:text-gray-400 hover:text-[#0AA8E8] transition-transform hover:scale-110"
           onClick={() => navigateTo("/driver/settings")}
         />
 
@@ -175,7 +175,7 @@ const Header: React.FC<HeaderProps> = ({ notifications }) => {
             className="flex items-center gap-1 sm:gap-2 cursor-pointer"
             onClick={() => setProfileOpen(!profileOpen)}
           >
-            <FaUserCircle className="text-xl sm:text-2xl text-gray-500 dark:text-gray-400 hover:text-[#12B2E4] transition-colors" />
+            <FaUserCircle className="text-xl sm:text-2xl text-gray-500 dark:text-gray-400 hover:text-[#0AA8E8] transition-colors" />
             <div className="hidden sm:flex flex-col leading-tight">
               <strong className="text-xs sm:text-sm text-gray-800 dark:text-white">{driverName}</strong>
               <small className="text-[10px] sm:text-xs text-gray-400 dark:text-gray-500">Driver</small>
@@ -190,7 +190,7 @@ const Header: React.FC<HeaderProps> = ({ notifications }) => {
 
               <button
                 onClick={() => navigateTo("/driver/profile")}
-                className="w-full py-2 sm:py-2.5 mb-1.5 sm:mb-2 bg-[#12B2E4] hover:bg-[#0e9ed4] text-white font-semibold rounded-lg transition-all hover:translate-y-[-1px] shadow-sm hover:shadow text-xs sm:text-sm touch-manipulation"
+                className="w-full py-2 sm:py-2.5 mb-1.5 sm:mb-2 bg-[#0AA8E8] hover:bg-[#0e9ed4] text-white font-semibold rounded-lg transition-all hover:translate-y-[-1px] shadow-sm hover:shadow text-xs sm:text-sm touch-manipulation"
               >
                 View Profile
               </button>

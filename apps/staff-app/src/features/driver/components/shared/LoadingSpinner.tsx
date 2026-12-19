@@ -20,7 +20,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   return (
     <div className="flex flex-col items-center justify-center py-8">
       <div
-        className={`${sizes[size]} rounded-full border-gray-200 dark:border-gray-700 border-t-[#12B2E4] animate-spin`}
+        className={`${sizes[size]} rounded-full border-gray-200 dark:border-gray-700 border-t-[#0AA8E8] animate-spin`}
       />
       {message && (
         <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">{message}</p>

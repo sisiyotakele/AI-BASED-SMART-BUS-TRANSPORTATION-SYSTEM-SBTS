@@ -66,7 +66,7 @@ export const MaintenanceModal: React.FC<MaintenanceModalProps> = ({
               value={type}
               onChange={(e) => setType(e.target.value)}
               disabled={loading}
-              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <option value="">Select maintenance type</option>
               {types.map((t) => (
@@ -83,7 +83,7 @@ export const MaintenanceModal: React.FC<MaintenanceModalProps> = ({
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
               disabled={loading}
-              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {priorities.map((p) => (
                 <option key={p} value={p}>
@@ -103,7 +103,7 @@ export const MaintenanceModal: React.FC<MaintenanceModalProps> = ({
               placeholder="Describe the maintenance issue..."
               rows={3}
               disabled={loading}
-              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow resize-none disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 

@@ -821,7 +821,7 @@ export const RouteSearchPage: React.FC = () => {
               ? "text-white shadow-sm"
               : "text-slate-600 hover:text-slate-900"
           }`}
-          style={activeTab === "plan" ? { backgroundColor: "#2B4B9E" } : undefined}
+          style={activeTab === "plan" ? { backgroundColor: "#0A2259" } : undefined}
         >
           <Navigation className="w-5 h-5" />
           Plan a Trip
@@ -833,7 +833,7 @@ export const RouteSearchPage: React.FC = () => {
               ? "text-white shadow-sm"
               : "text-slate-600 hover:text-slate-900"
           }`}
-          style={activeTab === "stops" ? { backgroundColor: "#2B4B9E" } : undefined}
+          style={activeTab === "stops" ? { backgroundColor: "#0A2259" } : undefined}
         >
           <MapPin className="w-4 h-4" />
           Find Bus Stops
@@ -849,10 +849,10 @@ export const RouteSearchPage: React.FC = () => {
           <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 shadow-xs min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <h2 className="text-lg sm:text-2xl font-black text-slate-900 flex items-start gap-2.5 leading-tight">
-                <Navigation className="w-6 h-6" style={{ color: "#2B4B9E" }} />
+                <Navigation className="w-6 h-6" style={{ color: "#0A2259" }} />
                 Trip Planner & Transit Routes
               </h2>
-              <span className="self-start bg-indigo-50 border text-[11px] sm:text-sm font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5" style={{ color: "#2B4B9E", borderColor: "#2B4B9E33" }}>
+              <span className="self-start bg-indigo-50 border text-[11px] sm:text-sm font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5" style={{ color: "#0A2259", borderColor: "#0A225933" }}>
                 <GitMerge className="w-4 h-4" />
                 Direct & Transfer Options
               </span>
@@ -870,7 +870,7 @@ export const RouteSearchPage: React.FC = () => {
                       onClick={handleDetectLocation}
                       disabled={isLocating}
                       className="text-xs font-bold hover:underline flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                      style={{ color: "#2B4B9E" }}
+                      style={{ color: "#0A2259" }}
                     >
                       {isLocating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Locate className="w-3.5 h-3.5" />}
                       {isLocating ? "Detecting..." : "Use My Location"}
@@ -882,9 +882,9 @@ export const RouteSearchPage: React.FC = () => {
                       placeholder="Origin (e.g. Akaki, Mexico, Bole)..."
                       value={origin}
                       onChange={(e) => setOrigin(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl pl-10 pr-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2B4B9E]/20 transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl pl-10 pr-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A2259]/20 transition-all"
                     />
-                    <Locate className="w-4 h-4 absolute left-3 top-3" style={{ color: "#2B4B9E" }} />
+                    <Locate className="w-4 h-4 absolute left-3 top-3" style={{ color: "#0A2259" }} />
                   </div>
                 </div>
 
@@ -898,7 +898,7 @@ export const RouteSearchPage: React.FC = () => {
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
                       required
-                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl pl-10 pr-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2B4B9E]/20 transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 text-sm font-semibold rounded-xl pl-10 pr-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A2259]/20 transition-all"
                     />
                     <MapPin className="w-4 h-4 text-rose-500 absolute left-3 top-3" />
                   </div>
@@ -910,7 +910,7 @@ export const RouteSearchPage: React.FC = () => {
                     type="submit"
                     disabled={isSearching || !destination}
                     className="flex-1 sm:flex-none text-white text-sm font-extrabold px-5 py-2.5 rounded-xl transition-all shadow-sm items-center justify-center gap-2 cursor-pointer disabled:opacity-40 hover:opacity-90 whitespace-nowrap"
-                    style={{ backgroundColor: "#2B4B9E" }}
+                    style={{ backgroundColor: "#0A2259" }}
                   >
                     {isSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                     {isSearching ? "Searching..." : "Find Routes"}
@@ -930,7 +930,7 @@ export const RouteSearchPage: React.FC = () => {
 
               {locationStatus && (
                 <p className="text-xs text-slate-600 flex items-center gap-2 font-medium">
-                  <Info className="w-4 h-4 shrink-0" style={{ color: "#2B4B9E" }} />
+                  <Info className="w-4 h-4 shrink-0" style={{ color: "#0A2259" }} />
                   {locationStatus}
                 </p>
               )}
@@ -938,7 +938,7 @@ export const RouteSearchPage: React.FC = () => {
               {/* EXAMPLE PLACE NAMES — compact, below the search row */}
               <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-extrabold text-slate-500 flex items-center gap-1.5 shrink-0">
-                  <Info className="w-3.5 h-3.5" style={{ color: "#2B4B9E" }} />
+                  <Info className="w-3.5 h-3.5" style={{ color: "#0A2259" }} />
                   Try:
                 </span>
                 <button
@@ -964,12 +964,12 @@ export const RouteSearchPage: React.FC = () => {
           {searchResults && (
             <div className="space-y-4">
               {searchResults.routes.length > 0 ? (
-                <div className="bg-blue-50/80 border rounded-2xl px-5 py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "#2B4B9E33" }}>
-                  <div className="flex items-center gap-2.5 text-sm sm:text-base font-black" style={{ color: "#2B4B9E" }}>
-                    <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: "#2B4B9E" }} />
+                <div className="bg-blue-50/80 border rounded-2xl px-5 py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "#0A225933" }}>
+                  <div className="flex items-center gap-2.5 text-sm sm:text-base font-black" style={{ color: "#0A2259" }}>
+                    <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: "#0A2259" }} />
                     <span> routes to {destination}</span>
                   </div>
-                  <span className="text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full text-white shrink-0 self-start sm:self-auto" style={{ backgroundColor: "#2B4B9E" }}>
+                  <span className="text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full text-white shrink-0 self-start sm:self-auto" style={{ backgroundColor: "#0A2259" }}>
                     {searchResults.routes.length} Route Options
                   </span>
                 </div>
@@ -1007,7 +1007,7 @@ export const RouteSearchPage: React.FC = () => {
           {/* Empty state before search */}
           {!searchResults && (
             <div className="flex flex-col items-center justify-center py-16 text-center text-slate-400 gap-4 bg-slate-50/60 rounded-2xl border border-slate-200/70 border-dashed p-6">
-              <Navigation className="w-12 h-12" style={{ color: "#2B4B9E88" }} />
+              <Navigation className="w-12 h-12" style={{ color: "#0A225988" }} />
               <p className="text-base sm:text-lg font-extrabold text-slate-700">Enter your origin and destination or click one of the example places above</p>
               <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-md">Direct routes will show first — transfers only appear when no direct bus is available.</p>
             </div>
@@ -1104,7 +1104,7 @@ export const RouteSearchPage: React.FC = () => {
           <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
             <div className="min-w-0">
               <h2 className="text-lg sm:text-2xl font-black text-slate-900 flex items-start gap-2.5 leading-tight">
-                <MapPin className="w-6 h-6" style={{ color: "#2B4B9E" }} />
+                <MapPin className="w-6 h-6" style={{ color: "#0A2259" }} />
                 Nearby Bus Stops & Real-Time ETAs
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
@@ -1118,7 +1118,7 @@ export const RouteSearchPage: React.FC = () => {
                 value={stopQuery}
                 onChange={(e) => setStopQuery(e.target.value)}
                 placeholder="Search stop or route..."
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base outline-none focus:border-[#2B4B9E] focus:bg-white transition-all font-semibold"
+                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base outline-none focus:border-[#0A2259] focus:bg-white transition-all font-semibold"
               />
             </div>
           </div>
@@ -1127,7 +1127,7 @@ export const RouteSearchPage: React.FC = () => {
           {locationGranted === null && (
             <div className="bg-sky-50 border border-sky-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <Locate className="w-6 h-6 animate-bounce shrink-0" style={{ color: "#2B4B9E" }} />
+                <Locate className="w-6 h-6 animate-bounce shrink-0" style={{ color: "#0A2259" }} />
                 <p className="text-sm sm:text-base font-extrabold text-slate-800">
                   Enable GPS to sort nearby stops by real walking distance.
                 </p>
@@ -1135,7 +1135,7 @@ export const RouteSearchPage: React.FC = () => {
               <button
                 onClick={() => navigator.geolocation.getCurrentPosition(() => setLocationGranted(true), () => setLocationGranted(false))}
                 className="px-5 py-3 text-white text-sm font-extrabold rounded-xl transition-all cursor-pointer whitespace-nowrap"
-                style={{ backgroundColor: "#2B4B9E" }}
+                style={{ backgroundColor: "#0A2259" }}
               >
                 Enable Location
               </button>
@@ -1148,7 +1148,7 @@ export const RouteSearchPage: React.FC = () => {
             <div className="space-y-4">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center justify-between">
                 <span>Nearby Stations ({filteredStops.length})</span>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white" style={{ backgroundColor: "#12B2E4" }}>GPS Sorted</span>
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white" style={{ backgroundColor: "#0AA8E8" }}>GPS Sorted</span>
               </h3>
               <div className="space-y-3 max-h-[60vh] sm:max-h-130 overflow-y-auto pr-1">
                 {filteredStops.length === 0 ? (
@@ -1164,13 +1164,13 @@ export const RouteSearchPage: React.FC = () => {
                         onClick={() => handleStopSelection(stop)}
                         className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
                           isSelected
-                            ? "border-[#2B4B9E] bg-blue-50/60 shadow-xs ring-2 ring-[#2B4B9E]/20"
-                            : "border-slate-200 bg-white hover:border-[#12B2E4]"
+                            ? "border-[#0A2259] bg-blue-50/60 shadow-xs ring-2 ring-[#0A2259]/20"
+                            : "border-slate-200 bg-white hover:border-[#0AA8E8]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <h4 className="text-base font-extrabold text-slate-900 truncate">{stop.name}</h4>
-                          <span className="text-sm font-bold bg-white px-2.5 py-1 rounded-lg border border-slate-200 ml-2 shrink-0" style={{ color: "#2B4B9E" }}>
+                          <span className="text-sm font-bold bg-white px-2.5 py-1 rounded-lg border border-slate-200 ml-2 shrink-0" style={{ color: "#0A2259" }}>
                             {stop.distanceMeters}m
                           </span>
                         </div>
@@ -1227,7 +1227,7 @@ export const RouteSearchPage: React.FC = () => {
                         {/* Left Details */}
                         <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-white text-xs font-black px-2.5 py-0.5 rounded-lg shadow-xs bg-[#00B4D8]">
+                            <span className="text-white text-xs font-black px-2.5 py-0.5 rounded-lg shadow-xs bg-[#0AA8E8]">
                               {bus.routeNumber}
                             </span>
                             <span className="text-sm font-extrabold text-white truncate">To {bus.destination}</span>

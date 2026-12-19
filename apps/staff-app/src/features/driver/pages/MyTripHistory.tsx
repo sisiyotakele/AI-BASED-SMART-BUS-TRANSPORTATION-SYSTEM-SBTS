@@ -464,7 +464,7 @@ const MyTripHistory: React.FC = () => {
 
   // ─── Render Header ─────────────────────────────────────────────
   const renderHeader = () => (
-    <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#2B4B9E] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
+    <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#0A2259] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
       <div className="absolute inset-0 rounded-[16px] sm:rounded-[20px] overflow-hidden pointer-events-none">
         <div className="absolute right-[-60px] top-[-90px] w-[200px] h-[200px] lg:w-[260px] lg:h-[260px] rounded-full bg-[rgba(18,178,228,0.28)]" />
       </div>
@@ -517,7 +517,7 @@ const MyTripHistory: React.FC = () => {
         <div className="relative ml-1">
           <div
             onClick={() => setShowProfileMenu(v => !v)}
-            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all ${showProfileMenu ? 'ring-2 ring-white/40' : ''}`}
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all ${showProfileMenu ? 'ring-2 ring-white/40' : ''}`}
           >
             {driverInitials}
           </div>
@@ -529,11 +529,11 @@ const MyTripHistory: React.FC = () => {
                 <p className="text-xs text-gray-500 dark:text-gray-400">Driver Account</p>
               </div>
               <button onClick={goToProfile} className="w-full flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                <svg className="w-4 h-4 text-[#2B4B9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                <svg className="w-4 h-4 text-[#0A2259]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                 View Profile
               </button>
               <button onClick={goToSettings} className="w-full flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                <svg className="w-4 h-4 text-[#2B4B9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <svg className="w-4 h-4 text-[#0A2259]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                 Settings
               </button>
               <div className="h-px bg-gray-100 dark:bg-gray-700 my-2" />
@@ -570,7 +570,7 @@ const MyTripHistory: React.FC = () => {
         {renderHeader()}
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#12B2E4] border-t-transparent"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#0AA8E8] border-t-transparent"></div>
             <p className="mt-3 text-sm text-gray-500">Loading {activeTab}...</p>
           </div>
         </div>
@@ -603,9 +603,9 @@ const MyTripHistory: React.FC = () => {
         icon: activeTab === "trips" ? <FaBus /> : 
               activeTab === "incidents" ? <FaExclamationTriangle /> :
               activeTab === "maintenance" ? <FaWrench /> : <FaUser />,
-        color: 'border-l-[#12B2E4]',
-        bgColor: 'bg-[#12B2E4]/10',
-        textColor: 'text-[#12B2E4]',
+        color: 'border-l-[#0AA8E8]',
+        bgColor: 'bg-[#0AA8E8]/10',
+        textColor: 'text-[#0AA8E8]',
       },
       {
         label: s.label2,
@@ -622,9 +622,9 @@ const MyTripHistory: React.FC = () => {
                `${s.total > 0 ? Math.round((s.completed / s.total) * 100) : 0}${s.unit}`,
         subtext: activeTab === "trips" ? 'Across all trips' : 'Overall performance',
         icon: <FaRoute />,
-        color: 'border-l-[#2B4B9E]',
-        bgColor: 'bg-[#2B4B9E]/10 dark:bg-[#2B4B9E]/20',
-        textColor: 'text-[#2B4B9E] dark:text-[#12B2E4]',
+        color: 'border-l-[#0A2259]',
+        bgColor: 'bg-[#0A2259]/10 dark:bg-[#0A2259]/20',
+        textColor: 'text-[#0A2259] dark:text-[#0AA8E8]',
       },
     ];
 
@@ -678,7 +678,7 @@ const MyTripHistory: React.FC = () => {
           <div className="bg-white rounded-[16px] sm:rounded-[18px] border border-[#E5E9F3] shadow-[0_10px_30px_-18px_rgba(19,35,82,0.25)] overflow-hidden p-4">
             {loadingIncidents ? (
               <div className="flex items-center justify-center py-8">
-                <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#12B2E4] border-t-transparent"></div>
+                <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#0AA8E8] border-t-transparent"></div>
                 <span className="ml-3 text-sm text-gray-500">Loading incidents...</span>
               </div>
             ) : (
@@ -692,7 +692,7 @@ const MyTripHistory: React.FC = () => {
           <div className="bg-white rounded-[16px] sm:rounded-[18px] border border-[#E5E9F3] shadow-[0_10px_30px_-18px_rgba(19,35,82,0.25)] overflow-hidden p-4">
             {loadingMaintenance ? (
               <div className="flex items-center justify-center py-8">
-                <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#12B2E4] border-t-transparent"></div>
+                <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#0AA8E8] border-t-transparent"></div>
                 <span className="ml-3 text-sm text-gray-500">Loading maintenance requests...</span>
               </div>
             ) : (
@@ -706,7 +706,7 @@ const MyTripHistory: React.FC = () => {
           <div className="bg-white rounded-[16px] sm:rounded-[18px] border border-[#E5E9F3] shadow-[0_10px_30px_-18px_rgba(19,35,82,0.25)] overflow-hidden p-4">
             {loadingHandovers ? (
               <div className="flex items-center justify-center py-8">
-                <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#12B2E4] border-t-transparent"></div>
+                <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#0AA8E8] border-t-transparent"></div>
                 <span className="ml-3 text-sm text-gray-500">Loading handovers...</span>
               </div>
             ) : (

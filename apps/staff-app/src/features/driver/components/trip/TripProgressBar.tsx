@@ -12,7 +12,7 @@ export const TripProgressBar: React.FC<TripProgressBarProps> = ({ progress }) =>
   return (
     <div className="bg-gray-100 dark:bg-gray-700 rounded-full h-1.5 sm:h-2 overflow-hidden">
       <div
-        className="h-full bg-gradient-to-r from-[#12B2E4] to-[#2B4B9E] transition-all duration-700 ease-out"
+        className="h-full bg-gradient-to-r from-[#0AA8E8] to-[#0A2259] transition-all duration-700 ease-out"
         style={{ width: `${clampedProgress}%` }}
       />
     </div>

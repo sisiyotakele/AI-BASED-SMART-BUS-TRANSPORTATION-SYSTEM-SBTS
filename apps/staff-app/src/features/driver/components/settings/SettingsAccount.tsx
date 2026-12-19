@@ -21,13 +21,13 @@ export const SettingsAccount: React.FC<SettingsAccountProps> = ({
   onChange,
 }) => {
   return (
-    <SettingsSection title="Account Information" icon={<FaUser className="text-[#12B2E4]" />}>
+    <SettingsSection title="Account Information" icon={<FaUser className="text-[#0AA8E8]" />}>
       <div className="mb-3 sm:mb-4">
         <label className="block mb-1 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">
           Full Name
         </label>
         <input
-          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors duration-300"
+          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors duration-300"
           value={account.name}
           onChange={(e) => onChange('name', e.target.value)}
           placeholder="Enter your full name"
@@ -42,7 +42,7 @@ export const SettingsAccount: React.FC<SettingsAccountProps> = ({
           Phone Number
         </label>
         <input
-          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors duration-300"
+          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors duration-300"
           value={account.phone}
           onChange={(e) => onChange('phone', e.target.value)}
           placeholder="Enter your phone number"
@@ -55,7 +55,7 @@ export const SettingsAccount: React.FC<SettingsAccountProps> = ({
           Email
         </label>
         <input
-          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors duration-300"
+          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors duration-300"
           value={account.email}
           onChange={(e) => onChange('email', e.target.value)}
           placeholder="Enter your email"
@@ -65,11 +65,11 @@ export const SettingsAccount: React.FC<SettingsAccountProps> = ({
 
       <div>
         <label className="flex items-center gap-1.5 mb-1 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">
-          <FaHome className="text-[#12B2E4]" />
+          <FaHome className="text-[#0AA8E8]" />
           Address
         </label>
         <input
-          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors duration-300"
+          className="w-full p-2 sm:p-2.5 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors duration-300"
           value={account.address || ''}
           onChange={(e) => onChange('address', e.target.value)}
           placeholder="Enter your address"

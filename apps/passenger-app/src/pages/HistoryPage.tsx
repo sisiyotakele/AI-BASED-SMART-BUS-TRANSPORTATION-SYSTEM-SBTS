@@ -28,7 +28,7 @@ const DEFAULT_HISTORY_ITEMS: HistoryItem[] = [
     id: "TRP-849195",
     date: "Yesterday, 05:15 PM",
     route: "CMC Michael → Mexico Square",
-    bus: "SBTS-BUS-073 (Sheger City Bus)",
+    bus: "SBTS-BUS-073 (City Express Bus)",
     fare: "20.00 ETB",
     status: "Completed",
   },
@@ -127,7 +127,7 @@ export const HistoryPage: React.FC = () => {
             </div>
             <button
               onClick={() => navigate("/login")}
-              className="px-5 py-2.5 bg-[#2B4B9E] hover:bg-[#1f3879] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#0A2259] hover:bg-[#1f3879] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer inline-flex items-center gap-2"
             >
               Sign In to Track Travel History
             </button>

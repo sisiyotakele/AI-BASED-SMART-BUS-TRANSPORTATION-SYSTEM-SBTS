@@ -14,7 +14,7 @@ export const authService = {
     },
 
     refreshToken: async (refreshToken: string): Promise<AuthResponse> => {
-        const { data } = await api.post<ApiResponse<AuthResponse>>('/auth/refresh-token', { refreshToken });
+        const { data } = await api.post<ApiResponse<AuthResponse>>('/auth/refresh', { refreshToken });
         return data.data!;
     },
 

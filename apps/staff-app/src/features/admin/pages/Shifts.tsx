@@ -214,7 +214,7 @@ export function Shifts() {
             />
 
             {/* Strict Single-Line Non-Scrollable Header with Original Padding */}
-            <div className="bg-[#2B4B9E] dark:bg-navy-900 border border-transparent dark:border-navy-700 rounded-2xl px-6 py-4 text-white shadow-sm">
+            <div className="bg-[#0A2259] dark:bg-navy-900 border border-transparent dark:border-navy-700 rounded-2xl px-6 py-4 text-white shadow-sm">
                 <div className="flex items-center justify-between gap-2 w-full">
 
                     {/* Left: Title & Inline Compact Stats (Full Words, No Abbreviations) */}

@@ -135,7 +135,7 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({ trip, onClose 
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="flex items-center gap-1.5 text-sm font-bold text-[#12B2E4]">
+            <p className="flex items-center gap-1.5 text-sm font-bold text-[#0AA8E8]">
               <FaBus size={11} /> {trip.tripId || trip.id?.slice(0, 8) || 'N/A'}
             </p>
             <div className="flex items-center gap-2 mt-1">
@@ -143,7 +143,7 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({ trip, onClose 
                 {trip.route || 'Unknown Route'}
               </h2>
               {trip.routeCode && (
-                <span className="px-1.5 py-0.5 text-[10px] font-bold text-white bg-[#12B2E4] rounded">
+                <span className="px-1.5 py-0.5 text-[10px] font-bold text-white bg-[#0AA8E8] rounded">
                   {trip.routeCode}
                 </span>
               )}
@@ -196,7 +196,7 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({ trip, onClose 
               onClick={() => setActiveTab(tab.key)}
               className={`pb-2 text-sm font-medium flex items-center gap-1.5 border-b-2 -mb-px transition-colors ${
                 activeTab === tab.key
-                  ? "text-[#12B2E4] border-[#12B2E4]"
+                  ? "text-[#0AA8E8] border-[#0AA8E8]"
                   : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:hover:text-gray-300"
               }`}
             >
@@ -243,7 +243,7 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({ trip, onClose 
           {activeTab === "stops" && (
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-[#12B2E4] text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">1</div>
+                <div className="w-6 h-6 rounded-full bg-[#0AA8E8] text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">1</div>
                 <p className="text-sm font-medium text-gray-900 dark:text-white">
                   {trip.startStop || 'Start'} <span className="text-xs text-gray-500 dark:text-gray-400 font-normal">(Start)</span>
                 </p>
@@ -259,7 +259,7 @@ export const TripDetailModal: React.FC<TripDetailModalProps> = ({ trip, onClose 
               )}
               
               <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-[#12B2E4] text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#0AA8E8] text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">
                   {trip.stops || 1}
                 </div>
                 <p className="text-sm font-medium text-gray-900 dark:text-white">

@@ -14,8 +14,11 @@ export const corsConfig: CorsOptions = {
             return callback(null, true);
         }
 
-        // Allow all origins in development
-        if (env.NODE_ENV === 'development' && allowedOrigins.includes('*')) {
+        // Allow all origins (and any localhost port) in development
+        if (
+            env.NODE_ENV === 'development' &&
+            (allowedOrigins.includes('*') || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))
+        ) {
             return callback(null, true);
         }
 

@@ -287,7 +287,7 @@ export function Pricing() {
 
                     <button
                         onClick={() => setIsModalOpen(true)}
-                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#2B4B9E] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
+                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#0A2259] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
                     >
                         <Plus className="w-4 h-4" />
                         <span>New Price</span>
@@ -296,15 +296,15 @@ export function Pricing() {
             </div>
 
             {/* Price Calculator */}
-            <div className="bg-gradient-to-br from-blue-50 to-[#2B4B9E]/10 dark:from-navy-900/50 dark:to-blue-900/10 rounded-2xl shadow-sm p-6 border border-blue-200/50 dark:border-blue-800/30">
+            <div className="bg-gradient-to-br from-blue-50 to-[#0A2259]/10 dark:from-navy-900/50 dark:to-blue-900/10 rounded-2xl shadow-sm p-6 border border-blue-200/50 dark:border-blue-800/30">
                 <div className="flex items-center space-x-3 mb-5">
-                    <div className="w-10 h-10 bg-gradient-to-br from-[#2B4B9E] to-blue-600 rounded-lg flex items-center justify-center shadow-sm">
+                    <div className="w-10 h-10 bg-gradient-to-br from-[#0A2259] to-blue-600 rounded-lg flex items-center justify-center shadow-sm">
                         <Calculator className="w-5 h-5 text-white" />
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">Price Calculator</h3>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <select value={calcRouteId} onChange={(e) => { setCalcRouteId(e.target.value); setCalcFromStopId(''); setCalcToStopId(''); }} className="px-3 py-2 border border-blue-300/50 dark:border-blue-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2B4B9E] bg-white dark:bg-navy-800 text-slate-800 dark:text-slate-100 text-sm transition-colors cursor-pointer">
+                    <select value={calcRouteId} onChange={(e) => { setCalcRouteId(e.target.value); setCalcFromStopId(''); setCalcToStopId(''); }} className="px-3 py-2 border border-blue-300/50 dark:border-blue-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A2259] bg-white dark:bg-navy-800 text-slate-800 dark:text-slate-100 text-sm transition-colors cursor-pointer">
                         <option value="">Select Route</option>
                         {(routesData as any[]).map((r: any) => (
                             <option key={r.id} value={r.id}>{r.routeName || r.name}</option>
@@ -314,7 +314,7 @@ export function Pricing() {
                     <select
                         value={calcFromStopId}
                         onChange={(e) => setCalcFromStopId(e.target.value)}
-                        className="px-3 py-2 border border-blue-300/50 dark:border-blue-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2B4B9E] bg-white dark:bg-navy-800 text-slate-800 dark:text-slate-100 text-sm cursor-pointer"
+                        className="px-3 py-2 border border-blue-300/50 dark:border-blue-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A2259] bg-white dark:bg-navy-800 text-slate-800 dark:text-slate-100 text-sm cursor-pointer"
                     >
                         <option value="">Select Origin</option>
                         {calcAvailableStops.map((stop: any) => (
@@ -327,7 +327,7 @@ export function Pricing() {
                     <select
                         value={calcToStopId}
                         onChange={(e) => setCalcToStopId(e.target.value)}
-                        className="px-3 py-2 border border-blue-300/50 dark:border-blue-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2B4B9E] bg-white dark:bg-navy-800 text-slate-800 dark:text-slate-100 text-sm cursor-pointer"
+                        className="px-3 py-2 border border-blue-300/50 dark:border-blue-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A2259] bg-white dark:bg-navy-800 text-slate-800 dark:text-slate-100 text-sm cursor-pointer"
                     >
                         <option value="">Select Destination</option>
                         {calcAvailableStops.map((stop: any) => (
@@ -351,9 +351,9 @@ export function Pricing() {
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">Calculated Price ({calcResult.type})</p>
-                                <p className="text-3xl font-black text-[#2B4B9E] dark:text-blue-400">{Number(calcResult.price).toFixed(2)} <span className="text-xl font-bold opacity-75">ETB</span></p>
+                                <p className="text-3xl font-black text-[#0A2259] dark:text-blue-400">{Number(calcResult.price).toFixed(2)} <span className="text-xl font-bold opacity-75">ETB</span></p>
                             </div>
-                            <DollarSign className="w-16 h-16 text-[#2B4B9E] opacity-10 dark:opacity-20" />
+                            <DollarSign className="w-16 h-16 text-[#0A2259] opacity-10 dark:opacity-20" />
                         </div>
                     </div>
                 )}
@@ -363,7 +363,7 @@ export function Pricing() {
             <div className="bg-white dark:bg-navy-900 rounded-2xl shadow-sm border border-slate-200 dark:border-navy-700 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left whitespace-nowrap">
-                        <thead className="bg-[#2B4B9E] text-white">
+                        <thead className="bg-[#0A2259] text-white">
                             <tr className="h-[70px]">
                                 <th className="px-6 text-sm font-medium text-white tracking-wide uppercase">Route</th>
                                 <th className="px-6 text-sm font-medium text-white tracking-wide uppercase">Path</th>

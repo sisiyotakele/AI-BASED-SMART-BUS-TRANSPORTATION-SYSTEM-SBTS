@@ -42,7 +42,7 @@ const Badge: React.FC<{ label?: string; styles: Record<string, string> }> = ({ l
 };
 
 const MiniAvatar: React.FC<{ name?: string }> = ({ name }) => (
-  <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] text-white text-[10.5px] font-semibold flex items-center justify-center shrink-0">
+  <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] text-white text-[10.5px] font-semibold flex items-center justify-center shrink-0">
     {getInitials(name || '?')}
   </span>
 );
@@ -59,7 +59,7 @@ export const HandoverHistoryTable: React.FC<HandoverHistoryTableProps> = ({ hand
     return (
       <div className="flex flex-col items-center justify-center py-14 text-center">
         <div className="w-14 h-14 rounded-full bg-[#EDF0F8] flex items-center justify-center mb-3">
-          <FaExchangeAlt className="text-[#2B4B9E]/50" size={18} />
+          <FaExchangeAlt className="text-[#0A2259]/50" size={18} />
         </div>
         <p className="text-sm font-semibold text-gray-700">No handovers found</p>
         <p className="text-xs text-gray-400 mt-1">Vehicle handovers you're part of will show up here.</p>

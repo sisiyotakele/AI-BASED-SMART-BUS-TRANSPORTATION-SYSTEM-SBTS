@@ -57,10 +57,10 @@ const sampleNotifications: Notification[] = [
 
 // Route configuration for breadcrumbs
 const routeConfig: Record<string, { section: string; title: string; color: string }> = {
-    '/dashboard': { section: '', title: 'Dashboard', color: '#00B4D8' },
-    '/dashboard/trips': { section: 'Operations', title: 'Trip Management', color: '#00B4D8' },
-    '/dashboard/tracking': { section: 'Operations', title: 'Live GPS Tracking', color: '#00B4D8' },
-    '/dashboard/schedules': { section: 'Operations', title: 'Schedules', color: '#00B4D8' },
+    '/dashboard': { section: '', title: 'Dashboard', color: '#0AA8E8' },
+    '/dashboard/trips': { section: 'Operations', title: 'Trip Management', color: '#0AA8E8' },
+    '/dashboard/tracking': { section: 'Operations', title: 'Live GPS Tracking', color: '#0AA8E8' },
+    '/dashboard/schedules': { section: 'Operations', title: 'Schedules', color: '#0AA8E8' },
     '/dashboard/buses': { section: 'Fleet', title: 'Bus Management', color: '#FF9800' },
     '/dashboard/incidents': { section: 'Fleet', title: 'Incidents', color: '#FF9800' },
     '/dashboard/key-handovers': { section: 'Fleet', title: 'Key Handovers', color: '#FF9800' },
@@ -164,7 +164,7 @@ export function Header({ onToggleSidebar, sidebarOpen }: HeaderProps) {
         }
     };
 
-    const currentRoute = routeConfig[location.pathname] || { section: '', title: 'Dashboard', color: '#00B4D8' };
+    const currentRoute = routeConfig[location.pathname] || { section: '', title: 'Dashboard', color: '#0AA8E8' };
 
     const formatDate = (date: Date) => {
         const options: Intl.DateTimeFormatOptions = {
@@ -252,7 +252,7 @@ export function Header({ onToggleSidebar, sidebarOpen }: HeaderProps) {
                             <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden z-50">
                                 <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
                                     <h3 className="text-sm font-bold text-gray-900 dark:text-white">Recent Notifications</h3>
-                                    <span className="text-xs font-semibold bg-[#2B4B9E] text-white px-2 py-0.5 rounded-full">{unreadCount} New</span>
+                                    <span className="text-xs font-semibold bg-[#0A2259] text-white px-2 py-0.5 rounded-full">{unreadCount} New</span>
                                 </div>
                                 <div className="max-h-80 overflow-y-auto">
                                     {notificationsData.filter((n: any) => !n.isRead).length === 0 ? (
@@ -282,7 +282,7 @@ export function Header({ onToggleSidebar, sidebarOpen }: HeaderProps) {
                                 <div className="p-2 border-t border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
                                     <button
                                         onClick={() => { setIsNotificationMenuOpen(false); navigate('/dashboard/notifications'); }}
-                                        className="w-full flex items-center justify-center space-x-1 text-sm text-[#2B4B9E] dark:text-cyan-400 font-bold py-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded transition-colors"
+                                        className="w-full flex items-center justify-center space-x-1 text-sm text-[#0A2259] dark:text-cyan-400 font-bold py-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded transition-colors"
                                     >
                                         <span>View All Notifications</span>
                                         <ChevronRight className="w-4 h-4" />
@@ -336,7 +336,7 @@ export function Header({ onToggleSidebar, sidebarOpen }: HeaderProps) {
                                     <p className="text-sm font-bold text-gray-900 dark:text-white">
                                         {user?.fullName || 'Samson Kassahun'}
                                     </p>
-                                    <p className="text-xs text-gray-500 dark:text-gray-400">{user?.email || 'admin@shegerbus.et'}</p>
+                                    <p className="text-xs text-gray-500 dark:text-gray-400">{user?.email || 'admin@transitplatform.io'}</p>
                                     <p className="text-xs text-gray-400 dark:text-gray-500 capitalize mt-1">
                                         Role: {user?.roles?.[0]?.roleName || 'Staff'}
                                     </p>

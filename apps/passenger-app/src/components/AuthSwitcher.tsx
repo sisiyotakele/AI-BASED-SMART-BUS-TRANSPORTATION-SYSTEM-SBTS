@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { brand } from '@/lib/brand';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 
@@ -12,7 +13,7 @@ export const AuthSwitcher: React.FC = () => {
       <div className="flex lg:hidden items-center gap-3 mb-5 pb-4 border-b border-slate-100">
         <div className="w-9 h-9 rounded-full bg-gray-200" />
         <div>
-          <span className="font-extrabold text-sm text-slate-900 tracking-wide">SHEGER BUS</span>
+          <span className="font-extrabold text-sm text-slate-900 tracking-wide">{brand.shortName}</span>
           <p className="text-[10px] text-slate-400 -mt-0.5">Smart Transit System</p>
         </div>
         <Link to="/" className="ml-auto text-[11px] font-semibold text-slate-500 hover:underline flex items-center gap-1">← Home</Link>

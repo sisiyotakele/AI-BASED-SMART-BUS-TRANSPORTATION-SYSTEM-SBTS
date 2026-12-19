@@ -63,7 +63,7 @@ export function Dashboard() {
     return (
         <div className="space-y-6">
             {/* Page Header */}
-            <div className="bg-gradient-to-r from-[#2B4B9E] to-blue-800 dark:from-navy-900 dark:to-cyan-900/50 rounded-2xl px-6 py-5 shadow-xl relative overflow-hidden border border-blue-700/50 dark:border-cyan-800/30">
+            <div className="bg-gradient-to-r from-[#0A2259] to-blue-800 dark:from-navy-900 dark:to-cyan-900/50 rounded-2xl px-6 py-5 shadow-xl relative overflow-hidden border border-blue-700/50 dark:border-cyan-800/30">
                 <div className="absolute -top-12 -right-12 w-40 h-40 bg-white/10 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
                 <div className="relative z-10">
                     <h2 className="text-white font-bold text-xl">Dashboard Overview</h2>

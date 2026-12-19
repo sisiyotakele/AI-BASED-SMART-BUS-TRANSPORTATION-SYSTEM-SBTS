@@ -480,46 +480,35 @@ export const LiveMapView: React.FC<{ routeName?: string }> = ({ routeName }) => 
       isFullscreen ? "fixed inset-0 z-50 bg-slate-100" : ""
     }`}>
       <div className="relative z-10 h-full w-full min-h-0 flex-1 overflow-hidden select-none">
-        <div className="absolute inset-x-0 bottom-0 z-[30] hidden px-3 pb-3 sm:block sm:px-4 sm:pb-4">
-          {hasActiveRoute ? (
-            <div className="mx-auto max-w-md rounded-[28px] border border-slate-200/80 bg-white/90 p-3.5 shadow-[0_18px_50px_-16px_rgba(15,23,42,0.32)] backdrop-blur-md">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#2B4B9E] px-2 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-white">
-                      {displayBusId || "SBTS-BUS-114"}
-                    </span>
-                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-emerald-700">
-                      {isTripCompleted ? "Arrived" : "On route"}
-                    </span>
-                  </div>
-                  <h3 className="mt-2 text-lg font-black tracking-tight text-slate-900">{displayRouteId}</h3>
-                  <p className="mt-1 text-xs font-semibold text-slate-600">{originLabel} → {destLabel}</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-2xl font-black leading-none text-[#2B4B9E]">{Math.max(1, Math.round((100 - busProgress) / 5))}m</p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">ETA</p>
-                </div>
-              </div>
-
-              <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2">
-                <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">Next stop</p>
-                  <p className="text-sm font-black text-slate-900">{displayStops[displayStops.length - 1]?.name || destLabel}</p>
-                </div>
-                <div className="rounded-xl bg-emerald-100 px-2.5 py-1.5 text-right">
-                  <p className="text-[10px] font-black uppercase tracking-[0.12em] text-emerald-700">Status</p>
-                  <p className="text-xs font-black text-emerald-700">{isTripCompleted ? "Done" : "Moving"}</p>
-                </div>
-              </div>
+        {/* Floating Live Bus Telemetry Card (Bottom Right, Desktop) */}
+        <article
+          aria-label="Live bus telemetry"
+          className="hidden md:flex flex-col gap-2 absolute bottom-6 right-16 z-[300] w-80 bg-white border border-[#D0D5DD] rounded-2xl p-4 shadow-xl"
+        >
+          <header className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#006C49]" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold text-[#0A2259] tabular-nums">
+                {hasActiveRoute ? (selectedRoute?.busId || displayBusId || "ET-408") : "ET-408"}
+              </span>
             </div>
-          ) : (
-            <div className="mx-auto max-w-sm rounded-[26px] border border-slate-200/80 bg-white/85 px-4 py-3 text-center shadow-[0_18px_50px_-16px_rgba(15,23,42,0.25)] backdrop-blur-sm">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Transit</p>
-              <p className="mt-1 text-base font-black text-slate-900">Ready when you are</p>
-            </div>
-          )}
-        </div>
+            <span className="px-2 py-0.5 rounded-full bg-[#E6F7FB] text-[#0A66A6] font-mono text-[11px] font-medium tabular-nums">
+              AI ETA · {routeAiPrediction?.traffic_confidence ? Math.round(routeAiPrediction.traffic_confidence * 100) : (selectedRoute?.confidence ?? 96)}%
+            </span>
+          </header>
+          <div>
+            <h2 className="text-base font-semibold text-[#1B1B1F] leading-snug">
+              {hasActiveRoute ? displayRouteId : "R-14 · Piassa Express"}
+            </h2>
+            <p className="text-xs text-[#444650] mt-0.5">
+              {hasActiveRoute
+                ? isTripCompleted
+                  ? `Arrived at ${destLabel}`
+                  : `Arriving in ${Math.max(1, Math.round((100 - busProgress) / 5))} min · ${routeAiPrediction?.traffic_level || selectedRoute?.trafficLabel || "Light traffic"}`
+                : "Arriving in 4 min · Light traffic"}
+            </p>
+          </div>
+        </article>
 
         <RealGoogleMap
           stops={displayStops}

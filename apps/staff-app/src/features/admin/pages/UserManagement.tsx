@@ -263,7 +263,7 @@ export function UserManagement() {
 
                     <button
                         onClick={handleCreateUser}
-                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#2B4B9E] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
+                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#0A2259] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
                     >
                         <Plus className="w-4 h-4" />
                         <span>Add User</span>
@@ -280,7 +280,7 @@ export function UserManagement() {
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
-                            <thead className="bg-[#2B4B9E] text-white">
+                            <thead className="bg-[#0A2259] text-white">
                                 <tr className="h-[70px]">
                                     <th className="px-6 text-sm font-medium text-white tracking-wide uppercase">User Details</th>
                                     <th className="px-6 text-sm font-medium text-white tracking-wide uppercase">Contact</th>

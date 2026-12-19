@@ -162,7 +162,7 @@ export function Trips() {
                     </button>
                     <button
                         onClick={() => navigate('/dashboard/trips/new')}
-                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#2B4B9E] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
+                        className="flex items-center space-x-1.5 px-4 py-2.5 text-sm bg-[#0A2259] hover:bg-blue-800 text-white rounded-lg transition-all shadow-md hover:shadow-lg font-bold flex-shrink-0 whitespace-nowrap"
                     >
                         <Plus className="w-4 h-4" />
                         <span>Create Trip</span>
@@ -174,7 +174,7 @@ export function Trips() {
             <div className="bg-white dark:bg-navy-900 rounded-2xl shadow-sm border border-slate-200 dark:border-navy-700 overflow-hidden">
                 <div className="overflow-x-auto min-h-[400px]">
                     <table className="w-full text-left whitespace-nowrap">
-                        <thead className="bg-[#2B4B9E] text-white">
+                        <thead className="bg-[#0A2259] text-white">
                             <tr className="h-[70px]">
                                 <th className="px-6 text-sm font-medium text-white tracking-wide uppercase text-left">TRIP ID / ROUTE</th>
                                 <th className="px-6 text-sm font-medium text-white tracking-wide uppercase text-left">ASSET INFO</th>
@@ -200,7 +200,7 @@ export function Trips() {
                                     <td className="px-6 py-5">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded bg-[#EBF5FF] flex items-center justify-center flex-shrink-0 border border-blue-50">
-                                                <Flag className="w-4 h-4 text-[#12B2E4]" />
+                                                <Flag className="w-4 h-4 text-[#0AA8E8]" />
                                             </div>
                                             <div>
                                                 <p className="text-sm font-bold text-gray-900 leading-tight">

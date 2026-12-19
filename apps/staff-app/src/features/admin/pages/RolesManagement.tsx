@@ -131,7 +131,7 @@ export function RolesManagement() {
 
     return (
         <div className="space-y-4">
-            <div className="bg-[#2B4B9E] dark:bg-navy-900 border border-transparent dark:border-navy-700 rounded-2xl px-6 py-4 text-white shadow-sm">
+            <div className="bg-[#0A2259] dark:bg-navy-900 border border-transparent dark:border-navy-700 rounded-2xl px-6 py-4 text-white shadow-sm">
                 <div className="flex items-center justify-between gap-2 w-full">
                     <div className="flex items-center gap-3 shrink-0">
                         <h2 className="text-white font-semibold text-base whitespace-nowrap">Roles & Permissions Management</h2>

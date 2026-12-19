@@ -455,7 +455,7 @@ export const StopFinderView: React.FC = () => {
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-white text-xs font-extrabold px-2 py-0.5 rounded-md" style={{ backgroundColor: "#12B2E4" }}>
+                        <span className="text-white text-xs font-extrabold px-2 py-0.5 rounded-md" style={{ backgroundColor: "#0AA8E8" }}>
                           {bus.routeNumber}
                         </span>
                         <span className="text-sm font-bold text-white truncate">To {bus.destination}</span>
@@ -464,7 +464,7 @@ export const StopFinderView: React.FC = () => {
 
                       {bus.status === "Delayed" && (
                         <p className="text-xs text-sky-200 font-medium flex items-center gap-1">
-                          <AlertTriangle className="w-3.5 h-3.5" style={{ color: "#12B2E4" }} />
+                          <AlertTriangle className="w-3.5 h-3.5" style={{ color: "#0AA8E8" }} />
                           Delayed: {bus.delayReason}
                         </p>
                       )}
@@ -502,7 +502,7 @@ export const StopFinderView: React.FC = () => {
                             className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
                             title="Inspect route details"
                           >
-                            <Info className="w-3.5 h-3.5" style={{ color: "#12B2E4" }} />
+                            <Info className="w-3.5 h-3.5" style={{ color: "#0AA8E8" }} />
                             <span>Details</span>
                           </button>
 

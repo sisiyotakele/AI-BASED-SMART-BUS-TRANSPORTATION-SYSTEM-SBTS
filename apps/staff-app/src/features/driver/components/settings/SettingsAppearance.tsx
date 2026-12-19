@@ -17,7 +17,7 @@ export const SettingsAppearance: React.FC<SettingsAppearanceProps> = ({
   return (
     <SettingsSection 
       title="Appearance" 
-      icon={darkMode ? <FaMoon className="text-[#12B2E4]" /> : <FaSun className="text-[#12B2E4]" />}
+      icon={darkMode ? <FaMoon className="text-[#0AA8E8]" /> : <FaSun className="text-[#0AA8E8]" />}
     >
       <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
         Customize how the app looks and feels
