@@ -3,6 +3,8 @@
 # Stage 1: Build
 FROM node:20-alpine AS builder
 
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
 COPY package*.json ./
@@ -18,7 +20,7 @@ RUN npx prisma generate && npm run build
 # Stage 2: Production
 FROM node:20-alpine AS production
 
-RUN apk add --no-cache dumb-init
+RUN apk add --no-cache dumb-init openssl
 
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001
