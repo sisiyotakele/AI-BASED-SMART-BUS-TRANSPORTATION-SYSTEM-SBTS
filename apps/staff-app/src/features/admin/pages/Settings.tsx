@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { User, Lock, Palette, Save, Copy, Check, Camera, Sun, Moon } from 'lucide-react';
 import { useAuthStore } from '@/store/auth.store';
 import { useTheme } from '@/contexts/ThemeContext';
+import { authService } from '@/services/auth.service';
 import toast from 'react-hot-toast';
 import adminLogo from '../../../assets/admin-logo.jpg';
 
@@ -19,7 +20,7 @@ export function Settings() {
     const [profileData, setProfileData] = useState({
         firstName: user?.fullName?.split(' ')[0] || 'Samson',
         lastName: user?.fullName?.split(' ').slice(1).join(' ') || 'Kassahun',
-        email: user?.email || 'admin@shegerbus.et',
+        email: user?.email || 'admin@transitplatform.io',
         phone: user?.phone || '+251 911 234 567',
     });
 
@@ -63,22 +64,55 @@ export function Settings() {
         fileInputRef.current?.click();
     };
 
-    const handleSave = () => {
-        setIsSaving(true);
-        // Simulate API call
-        setTimeout(() => {
-            setIsSaving(false);
-            if (activeTab === 'security' && passwordData.newPassword !== passwordData.confirmPassword) {
+    const handleSave = async () => {
+        if (activeTab === 'security') {
+            if (!passwordData.currentPassword) {
+                toast.error('Current password is required');
+                return;
+            }
+            if (!passwordData.newPassword || passwordData.newPassword.length < 8) {
+                toast.error('New password must be at least 8 characters');
+                return;
+            }
+            if (
+                !/[A-Z]/.test(passwordData.newPassword) ||
+                !/[a-z]/.test(passwordData.newPassword) ||
+                !/[0-9]/.test(passwordData.newPassword) ||
+                !/[^A-Za-z0-9]/.test(passwordData.newPassword)
+            ) {
+                toast.error('Password must include uppercase, lowercase, number, and special character');
+                return;
+            }
+            if (passwordData.newPassword !== passwordData.confirmPassword) {
                 toast.error('Passwords do not match');
                 return;
             }
-            if (activeTab === 'security' && passwordData.newPassword) {
-                setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
-                toast.success('Password updated successfully!');
+            if (passwordData.currentPassword === passwordData.newPassword) {
+                toast.error('New password must be different from the current password');
                 return;
             }
+
+            setIsSaving(true);
+            try {
+                await authService.changePassword(
+                    passwordData.currentPassword,
+                    passwordData.newPassword
+                );
+                setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+                toast.success('Password updated successfully!');
+            } catch (error: any) {
+                toast.error(error?.response?.data?.message || 'Failed to update password');
+            } finally {
+                setIsSaving(false);
+            }
+            return;
+        }
+
+        setIsSaving(true);
+        setTimeout(() => {
+            setIsSaving(false);
             toast.success('Settings saved successfully!');
-        }, 1000);
+        }, 400);
     };
 
     return (
@@ -99,7 +133,7 @@ export function Settings() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-                
+
                 {/* Left Sidebar */}
                 <div className="md:col-span-4 lg:col-span-3 space-y-6">
                     {/* User Profile Summary */}
@@ -113,10 +147,10 @@ export function Settings() {
                             <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                 <Camera className="w-6 h-6 text-white" />
                             </div>
-                            <input 
-                                type="file" 
-                                ref={fileInputRef} 
-                                className="hidden" 
+                            <input
+                                type="file"
+                                ref={fileInputRef}
+                                className="hidden"
                                 accept="image/*"
                                 onChange={handlePhotoUpload}
                             />
@@ -128,7 +162,7 @@ export function Settings() {
                             <span className="px-3 py-1 text-xs font-semibold text-gray-600 dark:text-gray-300">
                                 User ID : <span className="font-normal opacity-80 pl-1">{user?.id?.slice(0, 15) || 'usr_fjei7n7...'}</span>
                             </span>
-                            <button 
+                            <button
                                 onClick={copyUserId}
                                 className="ml-1 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 border border-gray-200 dark:border-gray-600 rounded-full px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-200 flex items-center transition-colors"
                             >
@@ -144,33 +178,30 @@ export function Settings() {
                     <nav className="space-y-1">
                         <button
                             onClick={() => setActiveTab('profile')}
-                            className={`w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
-                                activeTab === 'profile'
-                                    ? 'text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
-                                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
-                            }`}
+                            className={`w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${activeTab === 'profile'
+                                ? 'text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
+                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+                                }`}
                         >
                             <User className={`w-5 h-5 mr-3 ${activeTab === 'profile' ? 'text-gray-900 dark:text-white' : 'text-gray-400'}`} />
                             Personal Information
                         </button>
                         <button
                             onClick={() => setActiveTab('security')}
-                            className={`w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
-                                activeTab === 'security'
-                                    ? 'text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
-                                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
-                            }`}
+                            className={`w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${activeTab === 'security'
+                                ? 'text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
+                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+                                }`}
                         >
                             <Lock className={`w-5 h-5 mr-3 ${activeTab === 'security' ? 'text-gray-900 dark:text-white' : 'text-gray-400'}`} />
                             Change Password
                         </button>
                         <button
                             onClick={() => setActiveTab('appearance')}
-                            className={`w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
-                                activeTab === 'appearance'
-                                    ? 'text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
-                                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
-                            }`}
+                            className={`w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${activeTab === 'appearance'
+                                ? 'text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
+                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+                                }`}
                         >
                             <Palette className={`w-5 h-5 mr-3 ${activeTab === 'appearance' ? 'text-gray-900 dark:text-white' : 'text-gray-400'}`} />
                             Appearance
@@ -180,7 +211,7 @@ export function Settings() {
 
                 {/* Right Content Area */}
                 <div className="md:col-span-8 lg:col-span-9">
-                    
+
                     {/* Personal Information Tab */}
                     {activeTab === 'profile' && (
                         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm">
@@ -276,7 +307,7 @@ export function Settings() {
                                     </div>
                                     <div className="pt-2">
                                         <p className="text-xs text-gray-500 dark:text-gray-400">
-                                            Minimum 8 characters. Must contain at least one uppercase letter and one number for strong security.
+                                            Minimum 8 characters. Must contain uppercase, lowercase, a number, and a special character.
                                         </p>
                                     </div>
                                 </div>
@@ -295,11 +326,10 @@ export function Settings() {
                                     {/* Light Mode Card */}
                                     <button
                                         onClick={() => handleThemeChange('light')}
-                                        className={`flex flex-col items-center p-4 border-2 rounded-xl transition-all ${
-                                            theme === 'light' 
-                                                ? 'border-cyan-500 bg-cyan-50 dark:bg-transparent shadow-sm' 
-                                                : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
-                                        }`}
+                                        className={`flex flex-col items-center p-4 border-2 rounded-xl transition-all ${theme === 'light'
+                                            ? 'border-cyan-500 bg-cyan-50 dark:bg-transparent shadow-sm'
+                                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                                            }`}
                                     >
                                         <div className="w-full h-24 bg-gray-100 rounded-lg flex items-center justify-center mb-3 border border-gray-200">
                                             <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
@@ -315,11 +345,10 @@ export function Settings() {
                                     {/* Dark Mode Card */}
                                     <button
                                         onClick={() => handleThemeChange('dark')}
-                                        className={`flex flex-col items-center p-4 border-2 rounded-xl transition-all ${
-                                            theme === 'dark' 
-                                                ? 'border-cyan-500 bg-cyan-900/10 dark:bg-transparent shadow-sm' 
-                                                : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
-                                        }`}
+                                        className={`flex flex-col items-center p-4 border-2 rounded-xl transition-all ${theme === 'dark'
+                                            ? 'border-cyan-500 bg-cyan-900/10 dark:bg-transparent shadow-sm'
+                                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                                            }`}
                                     >
                                         <div className="w-full h-24 bg-gray-900 rounded-lg flex items-center justify-center mb-3 border border-gray-700">
                                             <div className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center shadow-sm">

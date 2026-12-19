@@ -8,8 +8,9 @@ import toast from 'react-hot-toast';
 import { authService } from '@/services/auth.service';
 import { useAuthStore } from '@/store/auth.store';
 import { getActivePortal, setPortalHint } from '@/lib/auth-storage';
-import shegerBusImage from '@/assets/sheger.jpeg';
+import heroBusImage from '@/assets/sheger.jpeg';
 import logoImage from '@/assets/logo.png';
+import { brand } from '@/lib/brand';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -104,8 +105,8 @@ export function Login() {
       {/* Left Side - Visual Hero Section */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-slate-900 border-r border-transparent dark:border-navy-800">
         <img
-          src={shegerBusImage}
-          alt="Sheger Bus Fleet"
+          src={heroBusImage}
+          alt="Transit Fleet"
           className="absolute inset-0 w-full h-full object-cover object-center scale-105 transform hover:scale-100 transition-transform duration-1000 ease-out brightness-90"
           onError={(e) => {
             e.currentTarget.src = '/bus.jpeg';
@@ -145,7 +146,7 @@ export function Login() {
               <div className="p-3 bg-white dark:bg-navy-800 rounded-2xl border border-blue-100 dark:border-navy-700 shadow-md">
                 <img
                   src={logoImage}
-                  alt="Sheger Logo"
+                  alt="Platform Logo"
                   className="h-14 w-14 object-contain"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
@@ -154,10 +155,10 @@ export function Login() {
               </div>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              SHEGER BUS
+              {brand.shortName}
             </h3>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto uppercase tracking-wider">
-              Sheger Mass Transport Service Enterprise
+              {brand.tagline}
             </p>
           </div>
 
@@ -173,7 +174,7 @@ export function Login() {
                 <input
                   {...register('email')}
                   type="email"
-                  className={`w-full pl-10 pr-4 py-2.5 bg-white dark:bg-navy-900 border ${errors.email ? 'border-red-400 dark:border-red-500 focus:ring-red-200' : 'border-slate-200 dark:border-navy-700 focus:border-[#2B4B9E] dark:focus:border-cyan-500 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
+                  className={`w-full pl-10 pr-4 py-2.5 bg-white dark:bg-navy-900 border ${errors.email ? 'border-red-400 dark:border-red-500 focus:ring-red-200' : 'border-slate-200 dark:border-navy-700 focus:border-[#0A2259] dark:focus:border-cyan-500 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
                     } rounded-xl text-sm font-medium text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:ring-4 transition-all shadow-sm`}
                   placeholder="admin@sbts.com"
                   disabled={isLoading}
@@ -194,7 +195,7 @@ export function Login() {
                 <input
                   {...register('password')}
                   type={showPassword ? 'text' : 'password'}
-                  className={`w-full pl-10 pr-11 py-2.5 bg-white dark:bg-navy-900 border ${errors.password ? 'border-red-400 dark:border-red-500 focus:ring-red-200' : 'border-slate-200 dark:border-navy-700 focus:border-[#2B4B9E] dark:focus:border-cyan-500 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
+                  className={`w-full pl-10 pr-11 py-2.5 bg-white dark:bg-navy-900 border ${errors.password ? 'border-red-400 dark:border-red-500 focus:ring-red-200' : 'border-slate-200 dark:border-navy-700 focus:border-[#0A2259] dark:focus:border-cyan-500 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
                     } rounded-xl text-sm font-medium text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:ring-4 transition-all shadow-sm`}
                   placeholder="••••••••"
                   disabled={isLoading}
@@ -219,7 +220,7 @@ export function Login() {
                   type="checkbox"
                   checked={keepLoggedIn}
                   onChange={(e) => setKeepLoggedIn(e.target.checked)}
-                  className="w-4 h-4 text-[#2B4B9E] dark:text-cyan-600 border-slate-300 dark:border-navy-700 rounded focus:ring-[#2B4B9E] dark:focus:ring-cyan-500 focus:ring-offset-0 dark:focus:ring-offset-navy-900 cursor-pointer dark:bg-navy-900"
+                  className="w-4 h-4 text-[#0A2259] dark:text-cyan-600 border-slate-300 dark:border-navy-700 rounded focus:ring-[#0A2259] dark:focus:ring-cyan-500 focus:ring-offset-0 dark:focus:ring-offset-navy-900 cursor-pointer dark:bg-navy-900"
                 />
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
                   Keep me signed in
@@ -229,7 +230,7 @@ export function Login() {
               <button
                 type="button"
                 onClick={() => navigate('/forgot-password')}
-                className="text-xs font-semibold text-[#2B4B9E] dark:text-cyan-400 hover:text-[#1e3a80] dark:hover:text-cyan-300 transition-colors"
+                className="text-xs font-semibold text-[#0A2259] dark:text-cyan-400 hover:text-[#1e3a80] dark:hover:text-cyan-300 transition-colors"
               >
                 Forgot password?
               </button>
@@ -239,7 +240,7 @@ export function Login() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-gradient-to-r from-[#12B2E4] to-[#12B2E4] dark:from-cyan-600 dark:to-blue-600 hover:from-[#12B2E4] hover:to-[#12B2E4] dark:hover:from-cyan-500 dark:hover:to-blue-500 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 shadow-lg shadow-[#2B4B9E]/25 dark:shadow-cyan-600/20 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+              className="w-full bg-gradient-to-r from-[#0AA8E8] to-[#0AA8E8] dark:from-cyan-600 dark:to-blue-600 hover:from-[#0AA8E8] hover:to-[#0AA8E8] dark:hover:from-cyan-500 dark:hover:to-blue-500 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 shadow-lg shadow-[#0A2259]/25 dark:shadow-cyan-600/20 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
             >
               {isLoading ? (
                 <>
@@ -261,7 +262,7 @@ export function Login() {
               <button
                 type="button"
                 onClick={fillDemoCredentials}
-                className="inline-flex items-center space-x-1 text-xs font-semibold text-[#2B4B9E] dark:text-cyan-400 hover:text-[#1e3a80] dark:hover:text-cyan-300 bg-white dark:bg-navy-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-navy-700 shadow-xs hover:border-[#2B4B9E]/30 dark:hover:border-cyan-500/50 transition-all"
+                className="inline-flex items-center space-x-1 text-xs font-semibold text-[#0A2259] dark:text-cyan-400 hover:text-[#1e3a80] dark:hover:text-cyan-300 bg-white dark:bg-navy-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-navy-700 shadow-xs hover:border-[#0A2259]/30 dark:hover:border-cyan-500/50 transition-all"
               >
                 {copied ? (
                   <>
@@ -270,7 +271,7 @@ export function Login() {
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3 h-3 text-[#2B4B9E] dark:text-cyan-400" />
+                    <Copy className="w-3 h-3 text-[#0A2259] dark:text-cyan-400" />
                     <span>Auto-fill</span>
                   </>
                 )}

@@ -16,7 +16,7 @@ export const NotificationHeader: React.FC<NotificationHeaderProps> = ({
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-gray-100 dark:border-gray-700">
       <div>
         <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-          <FaBell className="text-[#12B2E4]" />
+          <FaBell className="text-[#0AA8E8]" />
           Notifications
         </h1>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">

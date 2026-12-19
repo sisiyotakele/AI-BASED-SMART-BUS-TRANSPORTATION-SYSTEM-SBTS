@@ -248,7 +248,7 @@ const SettingsPage: React.FC = () => {
     return (
       <div className="min-h-screen p-4 sm:p-6 bg-[#EDF0F8] flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#12B2E4] border-t-transparent"></div>
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#0AA8E8] border-t-transparent"></div>
           <p className="mt-3 text-sm text-gray-500">Loading settings...</p>
         </div>
       </div>
@@ -261,7 +261,7 @@ const SettingsPage: React.FC = () => {
       <div className="w-full max-w-[1180px] mx-auto">
 
         {/* ─── HEADER ────────────────────────────────────────────── */}
-        <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#2B4B9E] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
+        <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#0A2259] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
           {/* Decorative circle */}
           <div className="absolute inset-0 rounded-[16px] sm:rounded-[20px] overflow-hidden pointer-events-none">
             <div className="absolute right-[-60px] top-[-90px] w-[200px] h-[200px] lg:w-[260px] lg:h-[260px] rounded-full bg-[rgba(18,178,228,0.28)]" />
@@ -311,7 +311,7 @@ const SettingsPage: React.FC = () => {
             <div className="relative ml-1">
               <div
                 onClick={() => setShowProfileMenu(v => !v)}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all"
               >
                 {driverInitials}
               </div>
@@ -323,7 +323,7 @@ const SettingsPage: React.FC = () => {
                     <p className="text-xs text-gray-500 dark:text-gray-400">Driver Account</p>
                   </div>
                   <button onClick={goToProfile} className="w-full flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                    <svg className="w-4 h-4 text-[#2B4B9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                    <svg className="w-4 h-4 text-[#0A2259]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                     View Profile
                   </button>
                   <div className="h-px bg-gray-100 dark:bg-gray-700 my-2" />
@@ -386,7 +386,7 @@ const SettingsPage: React.FC = () => {
 
             {/* Save Button at Bottom */}
             <button
-              className="flex items-center justify-center w-full gap-2 py-3 sm:py-3.5 font-semibold text-white rounded-xl bg-gradient-to-r from-[#2B4B9E] to-[#12B2E4] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base transition-all shadow-lg shadow-[#2B4B9E]/20"
+              className="flex items-center justify-center w-full gap-2 py-3 sm:py-3.5 font-semibold text-white rounded-xl bg-gradient-to-r from-[#0A2259] to-[#0AA8E8] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base transition-all shadow-lg shadow-[#0A2259]/20"
               onClick={handleSave}
               disabled={saving}
             >

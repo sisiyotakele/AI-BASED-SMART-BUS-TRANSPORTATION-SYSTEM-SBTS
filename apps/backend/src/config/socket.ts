@@ -12,7 +12,20 @@ export const socketConfig: Partial<ServerOptions> = {
     path: env.SOCKET_PATH,
 
     cors: {
-        origin: env.SOCKET_CORS_ORIGIN.split(',').map(o => o.trim()),
+        origin: (origin, callback) => {
+            const allowedOrigins = env.SOCKET_CORS_ORIGIN.split(',').map(o => o.trim());
+            if (!origin) return callback(null, true);
+            if (
+                env.NODE_ENV === 'development' &&
+                (allowedOrigins.includes('*') || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))
+            ) {
+                return callback(null, true);
+            }
+            if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+                return callback(null, true);
+            }
+            return callback(new Error(`Origin ${origin} not allowed by Socket.IO CORS`));
+        },
         credentials: env.CORS_CREDENTIALS,
         methods: ['GET', 'POST'],
     },

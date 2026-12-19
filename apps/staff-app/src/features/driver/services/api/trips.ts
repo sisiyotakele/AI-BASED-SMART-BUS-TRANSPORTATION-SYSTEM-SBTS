@@ -107,8 +107,8 @@ export const tripsApi = {
         duration: t.duration || '0 min',
         scheduledStart: t.scheduledStart || '',
         scheduledEnd: t.scheduledEnd || '',
-        startStop: routeStopsArr[0]?.stop?.name || t.startStop || undefined,
-        endStop: routeStopsArr[routeStopsArr.length - 1]?.stop?.name || t.endStop || undefined,
+        startStop: routeStopsArr[0]?.stop?.stopName || routeStopsArr[0]?.stop?.name || t.startStop || undefined,
+        endStop: routeStopsArr[routeStopsArr.length - 1]?.stop?.stopName || routeStopsArr[routeStopsArr.length - 1]?.stop?.name || t.endStop || undefined,
         routeCoordinates: routeCoordinates.length ? routeCoordinates : undefined,
         routeStopNames: routeStopNames.length ? routeStopNames : undefined,
       };

@@ -23,7 +23,7 @@ export const SettingsPreferences: React.FC<SettingsPreferencesProps> = ({
 }) => {
   return (
     <>
-      <SettingsSection title="GPS & Location" icon={<FaMapMarkerAlt className="text-[#12B2E4]" />}>
+      <SettingsSection title="GPS & Location" icon={<FaMapMarkerAlt className="text-[#0AA8E8]" />}>
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
           Control your location and GPS preferences
         </p>
@@ -43,7 +43,7 @@ export const SettingsPreferences: React.FC<SettingsPreferencesProps> = ({
         </div>
       </SettingsSection>
 
-      <SettingsSection title="Trip Preferences" icon={<FaBus className="text-[#12B2E4]" />}>
+      <SettingsSection title="Trip Preferences" icon={<FaBus className="text-[#0AA8E8]" />}>
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
           Customize how trips are handled
         </p>
@@ -80,7 +80,7 @@ export const SettingsPreferences: React.FC<SettingsPreferencesProps> = ({
         <div className="flex items-center justify-between py-2.5 sm:py-3 border-t border-gray-200 dark:border-gray-700">
           <div>
             <p className="font-semibold text-gray-800 dark:text-white text-sm sm:text-[14.5px]">
-              <FaRoute className="inline mr-1 text-[#12B2E4]" />
+              <FaRoute className="inline mr-1 text-[#0AA8E8]" />
               Route Optimization
             </p>
             <p className="text-xs sm:text-[13px] text-gray-500 dark:text-gray-400">

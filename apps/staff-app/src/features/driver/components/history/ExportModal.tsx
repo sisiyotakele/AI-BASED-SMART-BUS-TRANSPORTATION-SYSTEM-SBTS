@@ -25,7 +25,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
       <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 animate-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#12B2E4]/10 flex items-center justify-center text-[#12B2E4]">
+            <div className="w-10 h-10 rounded-xl bg-[#0AA8E8]/10 flex items-center justify-center text-[#0AA8E8]">
               <FaFileCsv size={20} />
             </div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-white">Export Trip History</h3>
@@ -45,7 +45,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         <div className="space-y-3">
           <button
             onClick={onExportCSV}
-            className="w-full flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 hover:bg-[#12B2E4]/5 dark:hover:bg-[#12B2E4]/10 rounded-xl transition-colors border border-gray-100 dark:border-gray-600 hover:border-[#12B2E4]"
+            className="w-full flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 hover:bg-[#0AA8E8]/5 dark:hover:bg-[#0AA8E8]/10 rounded-xl transition-colors border border-gray-100 dark:border-gray-600 hover:border-[#0AA8E8]"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
@@ -61,10 +61,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
           <button
             onClick={onExportStyled}
-            className="w-full flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 hover:bg-[#2B4B9E]/5 dark:hover:bg-[#2B4B9E]/10 rounded-xl transition-colors border border-gray-100 dark:border-gray-600 hover:border-[#2B4B9E]"
+            className="w-full flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 hover:bg-[#0A2259]/5 dark:hover:bg-[#0A2259]/10 rounded-xl transition-colors border border-gray-100 dark:border-gray-600 hover:border-[#0A2259]"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#12B2E4]/10 flex items-center justify-center text-[#12B2E4]">
+              <div className="w-10 h-10 rounded-lg bg-[#0AA8E8]/10 flex items-center justify-center text-[#0AA8E8]">
                 <FaFilePdf size={18} />
               </div>
               <div className="text-left">

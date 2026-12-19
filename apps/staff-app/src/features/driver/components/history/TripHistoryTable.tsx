@@ -75,7 +75,7 @@ export const TripHistoryTable: React.FC<TripHistoryTableProps> = ({
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-xs sm:text-sm">
-        <thead className="bg-[#2B4B9E] text-white">
+        <thead className="bg-[#0A2259] text-white">
           <tr>
             <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-semibold uppercase tracking-wider">TRIP ID</th>
             <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-semibold uppercase tracking-wider">DATE</th>
@@ -91,7 +91,7 @@ export const TripHistoryTable: React.FC<TripHistoryTableProps> = ({
             const statusConfig = getStatusConfig(trip.status);
             return (
               <tr key={trip.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                <td className="px-3 sm:px-4 py-2 sm:py-3 font-semibold text-[#12B2E4]">
+                <td className="px-3 sm:px-4 py-2 sm:py-3 font-semibold text-[#0AA8E8]">
                   {trip.tripId || trip.id?.slice(0, 8) || 'N/A'}
                 </td>
                 <td className="px-3 sm:px-4 py-2 sm:py-3">
@@ -106,7 +106,7 @@ export const TripHistoryTable: React.FC<TripHistoryTableProps> = ({
                   <div className="flex items-center gap-2">
                     <span className="font-semibold">{trip.route || 'Unknown Route'}</span>
                     {trip.routeCode && (
-                      <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-white bg-[#12B2E4] rounded">
+                      <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-white bg-[#0AA8E8] rounded">
                         {trip.routeCode}
                       </span>
                     )}
@@ -119,7 +119,7 @@ export const TripHistoryTable: React.FC<TripHistoryTableProps> = ({
                 <td className="px-3 sm:px-4 py-2 sm:py-3 text-gray-600 dark:text-gray-400">
                   {trip.time || 'N/A'}
                 </td>
-                <td className="px-3 sm:px-4 py-2 sm:py-3 font-semibold text-[#12B2E4]">
+                <td className="px-3 sm:px-4 py-2 sm:py-3 font-semibold text-[#0AA8E8]">
                   <FaBus className="inline mr-1" size={11} /> {trip.bus || 'N/A'}
                 </td>
                 <td className="px-3 sm:px-4 py-2 sm:py-3">

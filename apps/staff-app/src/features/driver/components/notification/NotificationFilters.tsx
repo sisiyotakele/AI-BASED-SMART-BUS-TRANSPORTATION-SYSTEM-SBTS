@@ -34,7 +34,7 @@ export const NotificationFilters: React.FC<NotificationFiltersProps> = ({
           onClick={() => onFilterChange(filter.id)}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-colors touch-manipulation ${
             activeFilter === filter.id
-              ? "bg-[#12B2E4] text-white font-medium"
+              ? "bg-[#0AA8E8] text-white font-medium"
               : "bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600"
           }`}
         >

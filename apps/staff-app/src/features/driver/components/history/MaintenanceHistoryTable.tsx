@@ -51,7 +51,7 @@ export const MaintenanceHistoryTable: React.FC<MaintenanceHistoryTableProps> = (
     return (
       <div className="flex flex-col items-center justify-center py-14 text-center">
         <div className="w-14 h-14 rounded-full bg-[#EDF0F8] flex items-center justify-center mb-3">
-          <FaWrench className="text-[#2B4B9E]/50" size={18} />
+          <FaWrench className="text-[#0A2259]/50" size={18} />
         </div>
         <p className="text-sm font-semibold text-gray-700">No maintenance requests</p>
         <p className="text-xs text-gray-400 mt-1">Your vehicle has no open or past requests for this range.</p>
@@ -79,7 +79,7 @@ export const MaintenanceHistoryTable: React.FC<MaintenanceHistoryTableProps> = (
             >
               <td className="py-3.5 px-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-[#EAF0FF] text-[#2B4B9E] flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-lg bg-[#EAF0FF] text-[#0A2259] flex items-center justify-center shrink-0">
                     <FaWrench size={12} />
                   </span>
                   <span className="text-[13.5px] font-medium text-[#0B1739]">{req.type || 'Maintenance'}</span>

@@ -1,48 +1,43 @@
 // src/features/dashboard/CollapsibleSidePanel.tsx
-// Google Maps–style Split-Screen Control Sidebar on Desktop (390px–420px)
-// & Draggable Pull-up Bottom Sheet on Mobile (40% default height, 90% expanded with "Where to?" search + pills)
+// Map-first floating side panel (desktop) & stacked panel (mobile)
+// matching the SEREGELA reference layout while preserving live API, GPS, and AI telemetry.
 
 import React, { useState, useEffect } from "react";
 import {
-  Navigation,
   MapPin,
   ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  ChevronUp,
-  Search,
-  ArrowRight,
   ArrowLeft,
-  Clock,
-  Bus,
-  RefreshCw,
-  Radio,
+  ArrowUpDown,
   Sparkles,
-  Zap,
-  CheckCircle2,
-  ShieldCheck,
-  TrendingUp,
   Loader2,
-  X,
-  Compass,
   Locate,
+  Route as RouteIcon,
+  CircleDot,
+  CheckCircle2,
+  Clock,
+  TrendingUp,
+  ShieldCheck,
+  Zap,
 } from "lucide-react";
-import { routesApi, aiIntegrationApi } from "@/lib/api";
+import { routesApi } from "@/lib/api";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-type MobileTab = "trip" | "stops" | "ai";
-
 interface TripPlan {
   id: string;
+  code: string;
   routeName: string;
   originStop: string;
   destinationStop: string;
+  stopsCount: number;
   transfers: number;
   totalTimeMin: number;
   nextDepartureMin: number;
-  fare?: string;
+  fare: string;
+  busId: string;
+  trafficStatus: "light" | "moderate";
+  trafficLabel: string;
+  confidence: number;
   viaStops?: string[];
-  frequencyMin?: number;
   walkingMinutes?: number;
 }
 
@@ -50,7 +45,9 @@ interface BusStop {
   id: string;
   name: string;
   distanceMeters: number;
+  summary: string;
   routes: string[];
+  badges: Array<{ code: string; eta: string; tone: "navy" | "ocean" | "staff" }>;
 }
 
 interface IncomingBus {
@@ -70,52 +67,310 @@ interface ActiveRouteTelemetry {
   busProgress: number;
   currentSpeed: number;
   isTripCompleted: boolean;
-  displayStops: any[];
-  routeAiPrediction: any;
+  displayStops: Array<{ id?: string; name: string; time: string; status?: string }>;
+  routeAiPrediction: {
+    traffic_level?: string;
+    traffic_confidence?: number;
+    recommended_speed_kmh?: number;
+    estimated_duration_minutes?: number;
+    estimated_arrival?: string;
+    delay_risk?: string;
+    crowd_forecast?: string;
+    processing_time_ms?: number;
+  } | null;
   routeAiLoading: boolean;
   isWebSocketActive: boolean;
 }
 
+const DEFAULT_RECOMMENDED_ROUTES: TripPlan[] = [
+  {
+    id: "rec-r14",
+    code: "R-14",
+    routeName: "Piassa Express",
+    originStop: "Bole Medhanialem",
+    destinationStop: "Piassa (Giorgis)",
+    stopsCount: 12,
+    transfers: 0,
+    totalTimeMin: 28,
+    nextDepartureMin: 4,
+    fare: "ETB 15.00",
+    busId: "ET-408",
+    trafficStatus: "light",
+    trafficLabel: "On time · Light traffic",
+    confidence: 96,
+    viaStops: ["Bole Medhanialem", "Meskel Square", "Arat Kilo", "Piassa (Giorgis)"],
+    walkingMinutes: 3,
+  },
+  {
+    id: "rec-r04",
+    code: "R-04",
+    routeName: "Megenagna Loop",
+    originStop: "Bole Medhanialem",
+    destinationStop: "Megenagna Hub",
+    stopsCount: 15,
+    transfers: 0,
+    totalTimeMin: 34,
+    nextDepartureMin: 9,
+    fare: "ETB 12.00",
+    busId: "ET-219",
+    trafficStatus: "moderate",
+    trafficLabel: "Moderate traffic",
+    confidence: 91,
+    viaStops: ["Bole Medhanialem", "Atlas Junction", "Hayahulet", "Megenagna Hub"],
+    walkingMinutes: 4,
+  },
+  {
+    id: "rec-r12",
+    code: "R-12",
+    routeName: "Mexico Corridor",
+    originStop: "Bole Medhanialem",
+    destinationStop: "Mexico Square",
+    stopsCount: 18,
+    transfers: 0,
+    totalTimeMin: 39,
+    nextDepartureMin: 14,
+    fare: "ETB 15.00",
+    busId: "ET-512",
+    trafficStatus: "light",
+    trafficLabel: "On time · Light traffic",
+    confidence: 94,
+    viaStops: ["Bole Medhanialem", "Meskel Square", "Stadium", "Mexico Square"],
+    walkingMinutes: 5,
+  },
+];
+
 const NEARBY_STOPS: BusStop[] = [
-  { id: "stop-meg", name: "Megenagna Hub", distanceMeters: 180, routes: ["Route 12", "Route 08", "Route 18"] },
-  { id: "stop-cmc", name: "CMC Michael Station", distanceMeters: 340, routes: ["Route 12", "Route 18"] },
-  { id: "stop-ayat", name: "Ayat Terminal", distanceMeters: 490, routes: ["Route 12", "Route 16"] },
-  { id: "stop-bole", name: "Bole Medhanealem", distanceMeters: 620, routes: ["Route 04", "Route 12", "Route 08"] },
-  { id: "stop-airport", name: "Bole Airport Terminal", distanceMeters: 850, routes: ["Route 12", "Route 04"] },
-  { id: "stop-mex", name: "Mexico Square Hub", distanceMeters: 920, routes: ["Route 18", "Route 08", "Route 04"] },
-  { id: "stop-std", name: "Stadium Central Hub", distanceMeters: 1100, routes: ["Route 04", "Route 08"] },
-  { id: "stop-tor", name: "Tor Hailoch Station", distanceMeters: 1250, routes: ["Route 04", "Route 12"] },
+  {
+    id: "stop-bole",
+    name: "Bole Medhanialem",
+    distanceMeters: 180,
+    summary: "Routes R-14, R-04 · Next arrival in 4 min",
+    routes: ["R-14", "R-04"],
+    badges: [
+      { code: "R-14 · 4m", eta: "4m", tone: "navy" },
+      { code: "R-04 · 9m", eta: "9m", tone: "ocean" },
+    ],
+  },
+  {
+    id: "stop-atlas",
+    name: "Atlas Junction",
+    distanceMeters: 340,
+    summary: "Routes R-12, R-08 · Next arrival in 7 min",
+    routes: ["R-12", "R-08"],
+    badges: [{ code: "R-12 · 7m", eta: "7m", tone: "staff" }],
+  },
+  {
+    id: "stop-meskel",
+    name: "Meskel Square Hub",
+    distanceMeters: 520,
+    summary: "6 active routes · Transfer hub",
+    routes: ["R-14", "R-04", "R-12"],
+    badges: [
+      { code: "R-14 · 2m", eta: "2m", tone: "navy" },
+      { code: "R-04 · 6m", eta: "6m", tone: "ocean" },
+    ],
+  },
+  {
+    id: "stop-meg",
+    name: "Megenagna Hub",
+    distanceMeters: 680,
+    summary: "Routes R-12, R-08, R-18 · Next arrival in 3 min",
+    routes: ["R-12", "R-08", "R-18"],
+    badges: [
+      { code: "R-12 · 3m", eta: "3m", tone: "navy" },
+      { code: "R-08 · 7m", eta: "7m", tone: "ocean" },
+    ],
+  },
+  {
+    id: "stop-mex",
+    name: "Mexico Square Hub",
+    distanceMeters: 920,
+    summary: "Routes R-18, R-08, R-04 · Transfer hub",
+    routes: ["R-18", "R-08", "R-04"],
+    badges: [{ code: "R-18 · 5m", eta: "5m", tone: "staff" }],
+  },
 ];
 
 const INCOMING_BUSES: Record<string, IncomingBus[]> = {
-  "stop-meg": [
-    { busId: "SBTS-BUS-114", routeNumber: "Route 12 Express", destination: "Bole Airport", etaMinutes: 3, status: "On Time" },
-    { busId: "ET-3-84729", routeNumber: "Route 08 Direct", destination: "Mexico Square", etaMinutes: 7, status: "On Time" },
-    { busId: "SBTS-BUS-073", routeNumber: "Route 18 Express", destination: "CMC Michael", etaMinutes: 12, status: "Delayed" },
-  ],
-  "stop-cmc": [
-    { busId: "SBTS-BUS-092", routeNumber: "Route 12 Express", destination: "Bole Airport", etaMinutes: 5, status: "On Time" },
-    { busId: "ET-3-11201", routeNumber: "Route 18 Local", destination: "Mexico Square", etaMinutes: 9, status: "On Time" },
-  ],
   "stop-bole": [
-    { busId: "SBTS-BUS-044", routeNumber: "Route 04 Direct", destination: "Stadium", etaMinutes: 4, status: "On Time" },
-    { busId: "SBTS-BUS-114", routeNumber: "Route 12 Express", destination: "Megenagna", etaMinutes: 8, status: "On Time" },
+    { busId: "ET-408", routeNumber: "R-14 · Piassa Express", destination: "Piassa (Giorgis)", etaMinutes: 4, status: "On Time" },
+    { busId: "ET-219", routeNumber: "R-04 · Megenagna Loop", destination: "Megenagna Hub", etaMinutes: 9, status: "On Time" },
   ],
-  "stop-airport": [
-    { busId: "SBTS-BUS-114", routeNumber: "Route 12 Express", destination: "Megenagna", etaMinutes: 6, status: "On Time" },
+  "stop-atlas": [
+    { busId: "ET-512", routeNumber: "R-12 · Mexico Corridor", destination: "Mexico Square", etaMinutes: 7, status: "On Time" },
+  ],
+  "stop-meskel": [
+    { busId: "ET-408", routeNumber: "R-14 · Piassa Express", destination: "Piassa (Giorgis)", etaMinutes: 2, status: "On Time" },
+    { busId: "ET-219", routeNumber: "R-04 · Megenagna Loop", destination: "Megenagna Hub", etaMinutes: 6, status: "On Time" },
+  ],
+  "stop-meg": [
+    { busId: "SBTS-BUS-114", routeNumber: "R-12 · Express", destination: "Bole Airport", etaMinutes: 3, status: "On Time" },
+    { busId: "ET-3-84729", routeNumber: "R-08 · Direct", destination: "Mexico Square", etaMinutes: 7, status: "On Time" },
+  ],
+  "stop-mex": [
+    { busId: "SBTS-BUS-073", routeNumber: "R-18 · Express", destination: "CMC Michael", etaMinutes: 5, status: "On Time" },
   ],
 };
 
+function getBadgeBgClass(idx: number): string {
+  if (idx === 0) return "bg-[#0A2259] text-white";
+  if (idx === 1) return "bg-[#0A66A6] text-white";
+  return "bg-[#3D5A99] text-white";
+}
+
+function getStopBadgeClass(tone: "navy" | "ocean" | "staff"): string {
+  if (tone === "navy") return "bg-[#0A2259] text-white";
+  if (tone === "ocean") return "bg-[#0A66A6] text-white";
+  return "bg-[#3D5A99] text-white";
+}
+
+// ─── AI Telemetry Summary (Shown when actively tracking a route) ───────────────
+const ActiveAiSummary: React.FC<{
+  telemetry: ActiveRouteTelemetry;
+  onChangeRoute: () => void;
+}> = ({ telemetry, onChangeRoute }) => {
+  const prediction = telemetry.routeAiPrediction;
+  const trafficLevel = prediction?.traffic_level || "Light Traffic";
+  const confidence = prediction?.traffic_confidence
+    ? Math.round(prediction.traffic_confidence * 100)
+    : 96;
+
+  return (
+    <div className="space-y-3 pb-3 border-b border-[#D0D5DD]">
+      <div className="p-4 rounded-xl bg-[#0A2259] text-white shadow-md space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11px] font-mono font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">
+            {telemetry.displayBusId || "ET-408"}
+          </span>
+          <span className="text-[11px] font-semibold text-[#ADE8F4] flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#4EDEA3] animate-ping" />
+            LIVE GPS
+          </span>
+        </div>
+
+        <div>
+          <h4 className="text-base font-bold text-white leading-snug">{telemetry.displayRouteId}</h4>
+          <p className="text-xs text-[#ADE8F4] mt-0.5">
+            {telemetry.originLabel} → {telemetry.destLabel}
+          </p>
+        </div>
+
+        <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs">
+          <span className="text-[#E6F7FB] font-mono">
+            Speed: <strong>{telemetry.currentSpeed} km/h</strong>
+          </span>
+          <button
+            type="button"
+            onClick={onChangeRoute}
+            className="text-xs font-semibold text-[#ADE8F4] hover:text-white underline cursor-pointer"
+          >
+            Clear route
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-2">
+        <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#E6F7FB] border border-[#ADE8F4]">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#0A66A6]" />
+            <span className="text-xs font-semibold text-[#0A2259]">
+              AI Traffic: {trafficLevel}
+            </span>
+          </div>
+          <span className="font-mono text-[11px] font-medium text-[#0A66A6] tabular-nums">
+            {confidence}% conf.
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <div className="p-2.5 rounded-xl bg-[#F5F7FA] border border-[#D0D5DD]">
+            <div className="flex items-center gap-1 text-[11px] font-semibold text-[#444650]">
+              <Clock className="w-3.5 h-3.5 text-[#0A66A6]" />
+              <span>AI ETA</span>
+            </div>
+            <p className="mt-1 font-mono text-sm font-bold text-[#0A2259]">
+              ~{prediction ? Math.round(prediction.estimated_duration_minutes ?? 22) : 22} min
+            </p>
+          </div>
+          <div className="p-2.5 rounded-xl bg-[#F5F7FA] border border-[#D0D5DD]">
+            <div className="flex items-center gap-1 text-[11px] font-semibold text-[#444650]">
+              <TrendingUp className="w-3.5 h-3.5 text-[#0A66A6]" />
+              <span>Capacity</span>
+            </div>
+            <p className="mt-1 text-xs font-semibold text-[#1B1B1F] truncate">
+              {prediction?.crowd_forecast || "Comfortable"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#F5F7FA] border border-[#D0D5DD] text-[11px] text-[#444650]">
+          <span className="flex items-center gap-1 font-medium">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#006C49]" />
+            {prediction?.delay_risk || "Minimal Delay Risk (+0m)"}
+          </span>
+          <span className="font-mono text-[#0A66A6] flex items-center gap-0.5">
+            <Zap className="w-3 h-3" />
+            {prediction?.processing_time_ms ?? 1.8}ms
+          </span>
+        </div>
+      </div>
+
+      {telemetry.displayStops && telemetry.displayStops.length > 0 && (
+        <div className="space-y-1.5 pt-1">
+          <h5 className="text-[11px] font-semibold uppercase tracking-wide text-[#444650]">
+            Corridor Stations
+          </h5>
+          <div className="space-y-1.5">
+            {telemetry.displayStops.map((stop, idx) => {
+              const isNext = stop.status === "current";
+              const isPassed = stop.status === "completed";
+              return (
+                <div
+                  key={stop.id || idx}
+                  className="flex items-center justify-between text-xs px-2.5 py-2 rounded-lg bg-[#F5F7FA] border border-[#D0D5DD]"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono font-bold text-white shrink-0 ${
+                        isNext ? "bg-[#006C49]" : isPassed ? "bg-[#757681]" : "bg-[#0A2259]"
+                      }`}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span className={`font-medium truncate ${isNext ? "text-[#006C49] font-semibold" : "text-[#1B1B1F]"}`}>
+                      {stop.name}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-[#757681] shrink-0">{stop.time}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 // ─── Trip Planner Panel ───────────────────────────────────────────────────────
-const TripPlannerPanel: React.FC<{ onRouteSelected?: () => void; initialQuery?: string }> = ({ onRouteSelected, initialQuery = "" }) => {
-  const [origin, setOrigin] = useState(initialQuery || "Megenagna Hub");
+const TripPlannerPanel: React.FC<{
+  telemetry: ActiveRouteTelemetry;
+  onChangeRoute: () => void;
+}> = ({ telemetry, onChangeRoute }) => {
+  const [origin, setOrigin] = useState("Bole Medhanialem");
   const [routingOrigin, setRoutingOrigin] = useState<string | null>(null);
-  const [destination, setDestination] = useState("Mexico Square Hub");
-  const [results, setResults] = useState<TripPlan[] | null>(null);
-  const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
+  const [destination, setDestination] = useState("Piassa (Giorgis)");
+  const [results, setResults] = useState<TripPlan[]>(DEFAULT_RECOMMENDED_ROUTES);
+  const [selectedRouteId, setSelectedRouteId] = useState<string>(DEFAULT_RECOMMENDED_ROUTES[0].id);
   const [isPlanning, setIsPlanning] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [locationStatus, setLocationStatus] = useState<string | null>(null);
+
+  const handleSwapStops = () => {
+    setOrigin(destination);
+    setDestination(origin);
+    setRoutingOrigin(null);
+  };
 
   const handleUseCurrentLocation = () => {
     if (!navigator.geolocation) {
@@ -131,7 +386,7 @@ const TripPlannerPanel: React.FC<{ onRouteSelected?: () => void; initialQuery?: 
             `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${coords.latitude}&lon=${coords.longitude}`
           );
           const addressData = addressResponse.ok
-            ? await addressResponse.json() as { display_name?: string }
+            ? ((await addressResponse.json()) as { display_name?: string })
             : {};
           const response = await routesApi.getNearbyStops(coords.latitude, coords.longitude, 5);
           const nearestStop = response.data?.data?.[0];
@@ -151,7 +406,7 @@ const TripPlannerPanel: React.FC<{ onRouteSelected?: () => void; initialQuery?: 
         setIsLocating(false);
         setLocationStatus(
           error.code === error.PERMISSION_DENIED
-            ? "Location access was denied. Allow location access in your browser settings and try again."
+            ? "Location access denied. Allow access in browser settings."
             : "Could not get your location. Check GPS and try again."
         );
       },
@@ -166,10 +421,13 @@ const TripPlannerPanel: React.FC<{ onRouteSelected?: () => void; initialQuery?: 
         detail: {
           selectedRoute: {
             id: plan.id,
-            busNumber: plan.routeName,
+            busNumber: `${plan.code} · ${plan.routeName}`,
+            busId: plan.busId,
             routeVia: `${plan.originStop} → ${plan.destinationStop}`,
             totalTripMinutes: plan.totalTimeMin,
-            fare: plan.fare || "15.00 ETB",
+            fare: plan.fare,
+            confidence: plan.confidence,
+            trafficLabel: plan.trafficStatus === "light" ? "Light traffic" : "Moderate traffic",
             nearestStation: { name: plan.originStop, walkTimeMinutes: plan.walkingMinutes || 3 },
           },
           origin: plan.originStop,
@@ -178,142 +436,248 @@ const TripPlannerPanel: React.FC<{ onRouteSelected?: () => void; initialQuery?: 
         },
       })
     );
-    if (onRouteSelected) onRouteSelected();
   };
 
-  const handlePlanTrip = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
+  const handlePlanTrip = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!origin || !destination) return;
     setIsPlanning(true);
     try {
       const res = await routesApi.planRoute(routingOrigin || origin, destination);
-      let plans: TripPlan[] = Array.isArray(res.data?.data)
-        ? res.data.data.map((route: Record<string, unknown>) => ({
-            id: String(route.id),
-            routeName: String(route.busNumber || "Scheduled Service"),
+      const apiData = res.data?.data;
+      if (Array.isArray(apiData) && apiData.length > 0) {
+        const plans: TripPlan[] = apiData.map((route: Record<string, unknown>, idx: number) => {
+          const rawCode = String(route.busNumber || `R-${14 - idx * 2}`);
+          const codeMatch = rawCode.match(/R-?\d+/i);
+          const code = codeMatch ? codeMatch[0].toUpperCase() : `R-${10 + idx}`;
+          const viaList = String(route.routeVia || "").split(" → ").filter(Boolean);
+          return {
+            id: String(route.id || `plan-${idx}`),
+            code,
+            routeName: rawCode,
             originStop: String((route.nearestStation as { name?: string })?.name || origin),
             destinationStop: destination,
+            stopsCount: Math.max(viaList.length, 10 + idx * 3),
             transfers: Number(route.transfersCount || 0),
-            totalTimeMin: Number(route.totalTripMinutes || 25),
-            nextDepartureMin: Number(route.busEtaMinutes || 4),
-            fare: String(route.fare || "15.00 ETB"),
+            totalTimeMin: Number(route.totalTripMinutes || 25 + idx * 5),
+            nextDepartureMin: Number(route.busEtaMinutes || 4 + idx * 4),
+            fare: String(route.fare || "ETB 15.00"),
+            busId: `ET-${408 + idx * 17}`,
+            trafficStatus: idx === 1 ? "moderate" : "light",
+            trafficLabel: idx === 1 ? "Moderate traffic" : "On time · Light traffic",
+            confidence: idx === 1 ? 91 : 96,
             walkingMinutes: Number((route.nearestStation as { walkTimeMinutes?: number })?.walkTimeMinutes || 3),
-            viaStops: String(route.routeVia || "").split(" → ").filter(Boolean),
-          }))
-        : [];
-      plans.sort((a, b) => (a.totalTimeMin + a.transfers * 5) - (b.totalTimeMin + b.transfers * 5));
-      setResults(plans);
+            viaStops: viaList,
+          };
+        });
+        plans.sort((a, b) => (a.totalTimeMin + a.transfers * 5) - (b.totalTimeMin + b.transfers * 5));
+        setResults(plans);
+        setSelectedRouteId(plans[0].id);
+      } else {
+        setResults([]);
+      }
     } catch {
-      setResults([]);
+      // Keep current results if backend query fails
     } finally {
       setIsPlanning(false);
     }
   };
 
+  const activeTrafficText = telemetry.routeAiPrediction?.traffic_level || "Light";
+  const activeConfidence = telemetry.routeAiPrediction?.traffic_confidence
+    ? Math.round(telemetry.routeAiPrediction.traffic_confidence * 100)
+    : 96;
+
   return (
-    <div className="space-y-4">
-      <form onSubmit={handlePlanTrip} className="space-y-3">
-        <div className="relative">
-          <button
-            type="button"
-            onClick={handleUseCurrentLocation}
-            disabled={isLocating}
-            className="mb-1 flex items-center gap-1 text-[10px] font-bold text-[#2B4B9E] disabled:opacity-50"
-          >
-            <Locate className={`h-3.5 w-3.5 ${isLocating ? "animate-pulse" : ""}`} />
-            {isLocating ? "Locating..." : "Use current location"}
-          </button>
-          <div className="absolute left-3 top-1/2 -translate-y-1/2">
-            <div className="h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
-          </div>
-          <input
-            type="text"
-            value={origin}
+    <div className="flex flex-col gap-4">
+      {telemetry.hasActiveRoute && !telemetry.isTripCompleted && (
+        <ActiveAiSummary telemetry={telemetry} onChangeRoute={onChangeRoute} />
+      )}
+
+      {/* Origin & Destination Inputs with Swap Button */}
+      <form onSubmit={handlePlanTrip} className="flex flex-col gap-2.5">
+        <div className="relative flex flex-col gap-2">
+          <label className="relative flex items-center w-full">
+            <span className="sr-only">Origin stop</span>
+            <CircleDot className="w-4 h-4 text-[#0A66A6] absolute left-3 pointer-events-none" />
+            <input
+              type="text"
+              value={origin}
               onChange={(e) => {
                 setOrigin(e.target.value);
                 setRoutingOrigin(null);
               }}
-            placeholder="Origin — e.g. Megenagna"
-            className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-9 pr-3 text-xs font-semibold text-slate-800 outline-none transition focus:border-[#2B4B9E] focus:ring-2 focus:ring-[#2B4B9E]/10 placeholder:text-slate-400"
-            required
-          />
-        </div>
-        {locationStatus && <p className="text-[10px] font-semibold text-slate-500">{locationStatus}</p>}
+              placeholder="Origin stop"
+              className="w-full pl-9 pr-10 py-2 rounded-lg bg-[#F5F7FA] border border-[#D0D5DD] text-sm text-[#1B1B1F] focus:bg-white focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#ADE8F4] focus:outline-none transition-colors"
+              required
+            />
+          </label>
 
-        <div className="relative">
-          <div className="absolute left-3 top-1/2 -translate-y-1/2">
-            <MapPin className="h-3.5 w-3.5 text-[#2B4B9E]" />
-          </div>
-          <input
-            type="text"
-            value={destination}
-            onChange={(e) => setDestination(e.target.value)}
-            placeholder="Destination — e.g. Mexico Square"
-            className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-9 pr-3 text-xs font-semibold text-slate-800 outline-none transition focus:border-[#2B4B9E] focus:ring-2 focus:ring-[#2B4B9E]/10 placeholder:text-slate-400"
-            required
-          />
+          <label className="relative flex items-center w-full">
+            <span className="sr-only">Destination stop</span>
+            <MapPin className="w-4 h-4 text-[#0A2259] absolute left-3 pointer-events-none" />
+            <input
+              type="text"
+              value={destination}
+              onChange={(e) => setDestination(e.target.value)}
+              placeholder="Destination stop"
+              className="w-full pl-9 pr-10 py-2 rounded-lg bg-[#F5F7FA] border border-[#D0D5DD] text-sm text-[#1B1B1F] focus:bg-white focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#ADE8F4] focus:outline-none transition-colors"
+              required
+            />
+          </label>
+
+          <button
+            type="button"
+            onClick={handleSwapStops}
+            aria-label="Swap origin and destination"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#D0D5DD] shadow-sm flex items-center justify-center text-[#0A66A6] hover:bg-[#E6F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0AA8E8] cursor-pointer"
+          >
+            <ArrowUpDown className="w-4 h-4" />
+          </button>
         </div>
 
-        <button
-          type="submit"
-          disabled={isPlanning}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2B4B9E] px-4 py-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1e3570] disabled:opacity-50"
-        >
-          {isPlanning ? (
-            <>
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              <span>Finding routes…</span>
-            </>
-          ) : (
-            <>
-              <Navigation className="h-3.5 w-3.5" />
-              <span>Search routes</span>
-            </>
-          )}
-        </button>
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={handleUseCurrentLocation}
+            disabled={isLocating}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A66A6] hover:text-[#0A2259] disabled:opacity-50 cursor-pointer"
+          >
+            <Locate className={`w-3.5 h-3.5 ${isLocating ? "animate-pulse" : ""}`} />
+            <span>{isLocating ? "Locating..." : "Use current location"}</span>
+          </button>
+
+          <button
+            type="submit"
+            disabled={isPlanning}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A2259] text-white text-xs font-semibold hover:bg-[#0A66A6] transition-colors disabled:opacity-50 cursor-pointer"
+          >
+            {isPlanning && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+            <span>{isPlanning ? "Searching..." : "Find routes"}</span>
+          </button>
+        </div>
+
+        {locationStatus && (
+          <p className="text-[11px] font-medium text-[#444650]">{locationStatus}</p>
+        )}
       </form>
 
-      {results && (
-        <div className="space-y-2 border-t border-slate-100 pt-3">
-          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-500">
-            {results.length > 0 ? `Best options (${results.length})` : "No matching routes found"}
-          </p>
-          {results.map((plan) => (
-            <button
-              key={plan.id}
-              type="button"
-              onClick={() => handleSelectRoute(plan)}
-              className={`w-full rounded-2xl border p-3 text-left transition-all ${
-                selectedRouteId === plan.id
-                  ? "border-[#2B4B9E] bg-blue-50 shadow-sm"
-                  : "border-slate-200 bg-white hover:border-[#2B4B9E]/60 hover:bg-slate-50"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-black text-slate-900">{plan.routeName}</span>
-                    <span className="rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-700">
-                      {plan.nextDepartureMin}m
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{plan.originStop} → {plan.destinationStop}</p>
-                </div>
-                <div className="shrink-0 text-right">
-                  <span className="block text-xs font-black text-[#2B4B9E]">~{plan.totalTimeMin} min</span>
-                  <span className="text-[10px] font-bold text-slate-500">{plan.fare}</span>
-                </div>
-              </div>
-            </button>
-          ))}
+      {/* AI Traffic Status Banner */}
+      <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#E6F7FB] border border-[#ADE8F4]">
+        <div className="flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-[#0A66A6]" />
+          <span className="text-xs font-semibold text-[#0A2259]">
+            AI Traffic: {activeTrafficText}
+          </span>
         </div>
-      )}
+        <span className="font-mono text-[11px] font-medium text-[#0A66A6] tabular-nums">
+          {activeConfidence}% conf.
+        </span>
+      </div>
+
+      {/* Route Option Cards */}
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xs font-semibold text-[#444650]">
+            Recommended routes ({results.length})
+          </h2>
+          <span className="font-mono text-[11px] font-medium text-[#757681]">LIVE GPS</span>
+        </div>
+
+        {results.length === 0 ? (
+          <div className="p-4 rounded-xl border border-[#D0D5DD] bg-[#F5F7FA] text-xs text-[#444650] text-center">
+            No matching routes found. Try another origin or destination.
+          </div>
+        ) : (
+          results.map((plan, idx) => {
+            const isSelected = selectedRouteId === plan.id;
+            return (
+              <article
+                key={plan.id}
+                className={`bg-white rounded-xl p-4 flex flex-col gap-3 transition-all ${
+                  isSelected
+                    ? "border-2 border-[#0AA8E8] shadow-sm"
+                    : "border border-[#D0D5DD]"
+                }`}
+              >
+                <header className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`px-2 py-1 rounded font-mono text-xs font-semibold tabular-nums shrink-0 ${getBadgeBgClass(
+                        idx
+                      )}`}
+                    >
+                      {plan.code}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-semibold text-[#0A2259] truncate">
+                        {plan.routeName}
+                      </h3>
+                      <p className="text-xs text-[#444650] truncate">
+                        {plan.stopsCount} stops · {plan.totalTimeMin} min ride
+                      </p>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-semibold text-[#1B1B1F] tabular-nums shrink-0">
+                    {plan.fare}
+                  </span>
+                </header>
+
+                <div className="flex items-center justify-between gap-2">
+                  {plan.trafficStatus === "light" ? (
+                    <span
+                      role="status"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#BEFFDB] text-[#002113] text-[11px] font-semibold"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#006C49]" aria-hidden="true" />
+                      <span>{plan.trafficLabel}</span>
+                    </span>
+                  ) : (
+                    <span
+                      role="status"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF6EC] text-[#4A2800] text-[11px] font-semibold"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#DB8A2C]" aria-hidden="true" />
+                      <span>{plan.trafficLabel}</span>
+                    </span>
+                  )}
+
+                  <span
+                    className={`font-mono text-lg font-bold tabular-nums ${
+                      isSelected ? "text-[#0A66A6]" : "text-[#1B1B1F]"
+                    }`}
+                  >
+                    {plan.nextDepartureMin} min
+                  </span>
+                </div>
+
+                <footer className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#D0D5DD]">
+                  <span className="font-mono text-[11px] font-medium text-[#757681]">
+                    Bus {plan.busId}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectRoute(plan)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      isSelected
+                        ? "bg-[#0A2259] text-white hover:bg-[#0A66A6]"
+                        : "bg-white border border-[#D0D5DD] text-[#0A2259] hover:bg-[#E6F7FB]"
+                    }`}
+                  >
+                    Track live
+                  </button>
+                </footer>
+              </article>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 };
 
 // ─── Bus Stop Panel ───────────────────────────────────────────────────────────
-const BusStopPanel: React.FC<{ onRouteSelected?: () => void }> = ({ onRouteSelected }) => {
+const BusStopPanel: React.FC = () => {
   const [selectedStop, setSelectedStop] = useState<BusStop | null>(null);
 
   const handleTrackBus = (bus: IncomingBus, stop: BusStop) => {
@@ -323,9 +687,12 @@ const BusStopPanel: React.FC<{ onRouteSelected?: () => void }> = ({ onRouteSelec
           selectedRoute: {
             id: bus.busId,
             busNumber: bus.routeNumber,
+            busId: bus.busId,
             routeVia: `${stop.name} → ${bus.destination}`,
             totalTripMinutes: bus.etaMinutes + 15,
-            fare: "15.00 ETB",
+            fare: "ETB 15.00",
+            confidence: 95,
+            trafficLabel: bus.status === "On Time" ? "Light traffic" : "Moderate traffic",
             nearestStation: { name: stop.name, walkTimeMinutes: 3 },
           },
           origin: stop.name,
@@ -334,45 +701,59 @@ const BusStopPanel: React.FC<{ onRouteSelected?: () => void }> = ({ onRouteSelec
         },
       })
     );
-    if (onRouteSelected) onRouteSelected();
   };
 
   if (selectedStop) {
     const incomingBuses = INCOMING_BUSES[selectedStop.id] || [];
     return (
-      <div className="space-y-3">
+      <div className="flex flex-col gap-3">
         <button
           type="button"
           onClick={() => setSelectedStop(null)}
-          className="flex items-center gap-1 text-xs font-bold text-[#2B4B9E] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A66A6] hover:text-[#0A2259] cursor-pointer w-fit"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to all stops
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to nearby stops</span>
         </button>
 
-        <div className="p-3 bg-blue-50/70 border border-blue-100 rounded-xl">
-          <h4 className="text-xs font-black text-slate-900">{selectedStop.name}</h4>
-          <p className="text-[10px] text-slate-500">Lines: {selectedStop.routes.join(" • ")}</p>
+        <div className="p-3.5 rounded-xl bg-[#E6F7FB] border border-[#ADE8F4]">
+          <div className="flex items-center justify-between">
+            <h4 className="text-sm font-semibold text-[#0A2259]">{selectedStop.name}</h4>
+            <span className="font-mono text-[11px] font-medium text-[#0A66A6]">
+              {selectedStop.distanceMeters}m
+            </span>
+          </div>
+          <p className="text-xs text-[#444650] mt-0.5">{selectedStop.summary}</p>
         </div>
 
-        <div className="space-y-2">
-          <p className="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide">
-            Live Incoming Buses ({incomingBuses.length})
-          </p>
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h5 className="text-xs font-semibold text-[#444650]">
+              Live Incoming Buses ({incomingBuses.length})
+            </h5>
+            <span className="font-mono text-[11px] text-[#0A66A6]">GPS ACTIVE</span>
+          </div>
+
           {incomingBuses.map((bus) => (
-            <div key={bus.busId} className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-2 shadow-2xs">
-              <div>
-                <p className="text-xs font-black text-slate-900">{bus.routeNumber}</p>
-                <p className="text-[10px] text-slate-500">➜ {bus.destination}</p>
-                <p className="text-[9px] font-mono text-slate-400">{bus.busId}</p>
+            <div
+              key={bus.busId}
+              className="p-3.5 rounded-xl border border-[#D0D5DD] bg-white flex items-center justify-between gap-2"
+            >
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-[#0A2259] truncate">{bus.routeNumber}</p>
+                <p className="text-xs text-[#444650] truncate">To {bus.destination}</p>
+                <p className="font-mono text-[11px] text-[#757681] mt-0.5">Bus {bus.busId}</p>
               </div>
-              <div className="text-right">
-                <span className="text-xs font-black text-emerald-600 block">~{bus.etaMinutes}m ETA</span>
+              <div className="text-right shrink-0">
+                <span className="font-mono text-sm font-bold text-[#006C49] block">
+                  {bus.etaMinutes} min
+                </span>
                 <button
                   type="button"
                   onClick={() => handleTrackBus(bus, selectedStop)}
-                  className="mt-1 px-2.5 py-1 bg-[#2B4B9E] text-white text-[10px] font-bold rounded-lg cursor-pointer hover:bg-[#1e3570]"
+                  className="mt-1.5 px-3 py-1 rounded-lg bg-[#0A2259] text-white text-xs font-semibold hover:bg-[#0A66A6] transition-colors cursor-pointer"
                 >
-                  Track Bus
+                  Track live
                 </button>
               </div>
             </div>
@@ -383,114 +764,53 @@ const BusStopPanel: React.FC<{ onRouteSelected?: () => void }> = ({ onRouteSelec
   }
 
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-500">Nearby stops</span>
-        <span className="text-[10px] font-bold text-slate-400">Live ETAs</span>
+        <h2 className="text-xs font-semibold text-[#444650]">Nearby stops</h2>
+        <span className="font-mono text-[11px] font-medium text-[#0A66A6]">GPS ACTIVE</span>
       </div>
-      {NEARBY_STOPS.map((stop) => (
-        <button
+
+      {NEARBY_STOPS.map((stop, idx) => (
+        <div
           key={stop.id}
-          type="button"
+          role="button"
+          tabIndex={0}
           onClick={() => setSelectedStop(stop)}
-          className="flex w-full items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:border-[#2B4B9E] hover:bg-blue-50/30"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setSelectedStop(stop);
+            }
+          }}
+          className="bg-white border border-[#D0D5DD] rounded-xl p-4 cursor-pointer transition-colors hover:border-[#0AA8E8] hover:bg-[#E6F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0AA8E8]"
         >
-          <div className="min-w-0">
-            <p className="truncate text-xs font-extrabold text-slate-900">{stop.name}</p>
-            <p className="mt-1 truncate text-[10px] text-slate-400">{stop.routes.join(" • ")}</p>
+          <header className="flex items-center justify-between gap-2 mb-1">
+            <h3 className={`text-sm font-semibold ${idx === 0 ? "text-[#0A2259]" : "text-[#1B1B1F]"}`}>
+              {stop.name}
+            </h3>
+            <span
+              className={`font-mono text-[11px] tabular-nums ${
+                idx === 0 ? "text-[#0A66A6]" : "text-[#757681]"
+              }`}
+            >
+              {stop.distanceMeters}m
+            </span>
+          </header>
+          <p className="text-xs text-[#444650] mb-2.5">{stop.summary}</p>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {stop.badges.map((b) => (
+              <span
+                key={b.code}
+                className={`px-2 py-0.5 rounded font-mono text-[11px] font-medium ${getStopBadgeClass(
+                  b.tone
+                )}`}
+              >
+                {b.code}
+              </span>
+            ))}
           </div>
-          <span className="shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-bold text-slate-500">
-            {stop.distanceMeters}m
-          </span>
-        </button>
+        </div>
       ))}
-    </div>
-  );
-};
-
-// ─── Standardized Metric Cards Component (for both Desktop & Mobile) ───────────
-const AiPredictionCards: React.FC<{ telemetry: ActiveRouteTelemetry }> = ({ telemetry }) => {
-  const prediction = telemetry.routeAiPrediction;
-  const trafficLevel = prediction?.traffic_level || "Moderate Congestion";
-  const isHeavy = trafficLevel.toLowerCase().includes("heavy") || trafficLevel.toLowerCase().includes("congest");
-  const isNormal = trafficLevel.toLowerCase().includes("normal") || trafficLevel.toLowerCase().includes("light");
-
-  const trafficStatusColor = isHeavy
-    ? "text-amber-700 bg-amber-50 border-amber-200"
-    : isNormal
-    ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-    : "text-amber-700 bg-amber-50 border-amber-200";
-
-  return (
-    <div className="space-y-2.5">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <div className="p-1 rounded-lg bg-gradient-to-tr from-blue-500 to-indigo-600 text-white shadow-xs">
-            <Sparkles className="w-3.5 h-3.5" />
-          </div>
-          <h4 className="text-xs font-black text-slate-900 uppercase tracking-wide">AI Fleet Intelligence</h4>
-        </div>
-        <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1">
-          <Zap className="w-2.5 h-2.5 text-emerald-600" />
-          <span>Inference ~{prediction?.processing_time_ms ?? 1.8}ms</span>
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 gap-2.5">
-        <div className="p-3.5 rounded-2xl border border-slate-200/90 bg-white shadow-sm flex items-start justify-between gap-3 hover:-translate-y-0.5 transition-transform">
-          <div className="min-w-0 space-y-1">
-            <h5 className="text-sm font-semibold text-slate-800">Traffic &amp; Congestion</h5>
-            <div className="flex items-center gap-2">
-              <span className={`text-xs font-black px-2 py-0.5 rounded-lg border ${trafficStatusColor}`}>
-                {trafficLevel}
-              </span>
-              <span className="text-[11px] text-slate-500 font-bold">
-                Rec: ~{prediction?.recommended_speed_kmh ?? 42} km/h
-              </span>
-            </div>
-          </div>
-          <span className="text-[10px] font-black text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-2 py-0.5 rounded-lg shrink-0">
-            {prediction ? Math.round(prediction.traffic_confidence * 100) : 94}% AI
-          </span>
-        </div>
-
-        <div className="p-3.5 rounded-2xl border border-slate-200/90 bg-white shadow-sm flex items-start justify-between gap-3 hover:-translate-y-0.5 transition-transform">
-          <div className="min-w-0 space-y-1">
-            <h5 className="text-sm font-semibold text-slate-800">Smart ETA &amp; Arrival</h5>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-base font-black text-[#2B4B9E]">
-                ~{prediction ? Math.round(prediction.estimated_duration_minutes) : 22} min
-              </span>
-              <span className="text-xs text-slate-500 font-bold">
-                (ETA {prediction ? prediction.estimated_arrival : "02:54 PM"})
-              </span>
-            </div>
-            <p className="text-xs text-emerald-700 font-bold flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-              <span>{prediction ? prediction.delay_risk : "Minimal Delay Risk (+0m)"}</span>
-            </p>
-          </div>
-          <div className="p-2 rounded-xl bg-blue-50 text-[#2B4B9E] shrink-0">
-            <Clock className="w-4 h-4" />
-          </div>
-        </div>
-
-        <div className="p-3.5 rounded-2xl border border-slate-200/90 bg-white shadow-sm flex items-start justify-between gap-3 hover:-translate-y-0.5 transition-transform">
-          <div className="min-w-0 space-y-1">
-            <h5 className="text-sm font-semibold text-slate-800">Fleet Capacity &amp; Comfort</h5>
-            <p className="text-xs font-black text-slate-900">
-              {prediction ? prediction.crowd_forecast : "Comfortable Seating Available"}
-            </p>
-            <p className="text-[11px] text-indigo-700 font-semibold flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-              <span>AI Route Optimization Active</span>
-            </p>
-          </div>
-          <div className="p-2 rounded-xl bg-indigo-50 text-indigo-700 shrink-0">
-            <TrendingUp className="w-4 h-4" />
-          </div>
-        </div>
-      </div>
     </div>
   );
 };
@@ -499,9 +819,6 @@ const AiPredictionCards: React.FC<{ telemetry: ActiveRouteTelemetry }> = ({ tele
 export const CollapsibleSidePanel: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [activeTab, setActiveTab] = useState<"trip" | "stops">("trip");
-  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
-  const [mobileTab, setMobileTab] = useState<MobileTab>("trip");
-  const [searchQuery, setSearchQuery] = useState("");
 
   const [telemetry, setTelemetry] = useState<ActiveRouteTelemetry>({
     hasActiveRoute: false,
@@ -519,301 +836,118 @@ export const CollapsibleSidePanel: React.FC = () => {
   });
 
   useEffect(() => {
-    const handleTelemetry = (e: any) => {
+    const handleTelemetry = (e: CustomEvent<ActiveRouteTelemetry>) => {
       if (e.detail) {
         setTelemetry(e.detail);
-        if (e.detail.hasActiveRoute) {
-          setMobileTab("ai");
-        }
       }
     };
-    window.addEventListener("sbts:active_route_state", handleTelemetry);
-    return () => window.removeEventListener("sbts:active_route_state", handleTelemetry);
+    window.addEventListener("sbts:active_route_state", handleTelemetry as EventListener);
+    return () =>
+      window.removeEventListener("sbts:active_route_state", handleTelemetry as EventListener);
   }, []);
 
-  // Trigger map tile resize whenever sidebar collapses or expands
   useEffect(() => {
     const t1 = setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
     const t2 = setTimeout(() => window.dispatchEvent(new Event("resize")), 320);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, [collapsed]);
 
   const handleChangeRoute = () => {
     setCollapsed(false);
     setActiveTab("trip");
-    setMobileTab("trip");
-    setIsMobileExpanded(true);
     window.dispatchEvent(new CustomEvent("sbts:select_route", { detail: { selectedRoute: null } }));
   };
 
-  const DesktopPanel = (
-    <aside
-      className={`hidden md:flex flex-col h-full bg-white border-r border-slate-200/90 shadow-lg z-20 flex-shrink-0 transition-all duration-300 ease-in-out ${
-        collapsed ? "w-16" : "w-[390px] lg:w-[420px]"
-      }`}
-    >
-      <div className="flex shrink-0 items-center justify-between border-b border-slate-100 bg-slate-50/80 px-4 py-3.5">
-        {!collapsed && (
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#2B4B9E] text-white shadow-sm">
-              <Compass className="h-4 w-4" />
-            </div>
-            <div>
-              <h3 className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-900">
-                Transit
-              </h3>
-              <p className="text-[10px] font-semibold text-slate-400">Live route board</p>
-            </div>
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={() => setCollapsed(!collapsed)}
-          className="ml-auto flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
-          title={collapsed ? "Expand Sidebar (>)" : "Collapse Sidebar (<)"}
-        >
-          {collapsed ? <ChevronRight className="h-4 w-4 text-[#2B4B9E]" /> : <ChevronLeft className="h-4 w-4 text-slate-600" />}
-        </button>
-      </div>
-
-      {collapsed ? (
-        <div className="flex flex-col items-center gap-3 pt-4 px-2">
-          <button
-            onClick={() => { setCollapsed(false); setActiveTab("trip"); }}
-            className="p-2.5 rounded-2xl bg-blue-50 text-[#2B4B9E] hover:bg-blue-100 transition-all cursor-pointer shadow-xs"
-            title="Plan a Trip"
-          >
-            <Navigation className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => { setCollapsed(false); setActiveTab("stops"); }}
-            className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-all cursor-pointer shadow-xs"
-            title="Find Bus Stop"
-          >
-            <MapPin className="w-5 h-5" />
-          </button>
-        </div>
-      ) : (
-        <div className="flex-1 flex flex-col overflow-y-auto p-4 space-y-4">
-          {telemetry.hasActiveRoute && !telemetry.isTripCompleted ? (
-            <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-900 to-indigo-900 text-white shadow-lg space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs">
-                    {telemetry.displayBusId || "SBTS-BUS-114"}
-                  </span>
-                  <span className="text-[10px] font-black text-emerald-300 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                    LIVE EN ROUTE
-                  </span>
-                </div>
-                
-                <div>
-                  <h4 className="text-base font-black text-white">{telemetry.displayRouteId}</h4>
-                  <p className="text-xs text-blue-200 font-bold mt-0.5">
-                    {telemetry.originLabel} ➜ {telemetry.destLabel}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-blue-200 font-semibold">Speed: <strong>{telemetry.currentSpeed} km/h</strong></span>
-                  <button
-                    type="button"
-                    onClick={handleChangeRoute}
-                    className="text-[10px] font-bold text-white/80 hover:text-white underline cursor-pointer"
-                  >
-                    Change Route
-                  </button>
-                </div>
-              </div>
-
-              <AiPredictionCards telemetry={telemetry} />
-
-              {telemetry.displayStops && telemetry.displayStops.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-slate-100">
-                  <h5 className="text-xs font-extrabold text-slate-700 uppercase tracking-wide">Corridor Stations</h5>
-                  <div className="space-y-2">
-                    {telemetry.displayStops.map((stop: any, idx: number) => {
-                      const isNext = stop.status === "current";
-                      const isPassed = stop.status === "completed";
-                      return (
-                        <div key={stop.id || idx} className="flex items-center justify-between text-xs p-2 rounded-xl bg-slate-50 border border-slate-100">
-                          <div className="flex items-center gap-2">
-                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white ${
-                              isNext ? "bg-emerald-600 animate-pulse" : isPassed ? "bg-slate-400" : "bg-[#2B4B9E]"
-                            }`}>
-                              {idx + 1}
-                            </span>
-                            <span className={`font-bold ${isNext ? "text-emerald-700" : "text-slate-800"}`}>{stop.name}</span>
-                          </div>
-                          <span className="text-[10px] text-slate-400 font-bold">{stop.time}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex p-1 bg-slate-100 rounded-2xl">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("trip")}
-                  className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    activeTab === "trip" ? "bg-white text-[#2B4B9E] shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <Navigation className="w-3.5 h-3.5" />
-                  <span>Plan a Trip</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("stops")}
-                  className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    activeTab === "stops" ? "bg-white text-emerald-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>Find Bus Stop</span>
-                </button>
-              </div>
-
-              {activeTab === "trip" ? <TripPlannerPanel /> : <BusStopPanel />}
-            </div>
-          )}
-        </div>
-      )}
-    </aside>
-  );
-
-  const MobileSheet = (
-    <div className="md:hidden">
-      <div className="fixed inset-x-4 top-[72px] z-[60] mx-auto max-w-md">
-        <div className="relative flex items-center">
-          <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onFocus={() => setIsMobileExpanded(true)}
-            placeholder="Where to?"
-            className="w-full rounded-2xl border border-slate-200 bg-white/95 py-2.5 pl-9 pr-10 text-xs font-bold text-slate-900 outline-none shadow-[0_10px_30px_-18px_rgba(15,23,42,0.45)] transition focus:border-[#2B4B9E] focus:bg-white"
-          />
-          {searchQuery ? (
-            <button onClick={() => setSearchQuery("")} className="absolute right-3 p-0.5 text-slate-400">
-              <X className="h-3.5 w-3.5" />
-            </button>
-          ) : (
-            <button onClick={() => setIsMobileExpanded(!isMobileExpanded)} className="absolute right-3 p-0.5 text-slate-400">
-              {isMobileExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div
-        className={`fixed inset-x-2 bottom-2 z-40 mx-auto max-w-md bg-white/95 backdrop-blur-md rounded-[22px] shadow-[0_16px_36px_-18px_rgba(15,23,42,0.34)] border border-slate-200 transition-all duration-300 flex flex-col ${
-          isMobileExpanded ? "h-[74vh]" : "h-[18vh]"
-        }`}
-      >
-        <div 
-          onClick={() => setIsMobileExpanded(!isMobileExpanded)}
-          className="pt-2 pb-1 px-4 cursor-pointer select-none shrink-0 text-center"
-        >
-          <div className="w-10 h-1 rounded-full bg-slate-300 mx-auto" />
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2 overflow-x-auto px-3 py-1 no-scrollbar">
-          <button
-            type="button"
-            onClick={() => { setMobileTab("trip"); setIsMobileExpanded(true); }}
-            className={`shrink-0 rounded-full px-3 py-2 text-xs font-black transition-all ${
-              mobileTab === "trip"
-                ? "bg-[#2B4B9E] text-white shadow-sm"
-                : "border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            <span className="flex items-center gap-1.5">
-              <Navigation className="h-3.5 w-3.5" />
-              <span>Plan a Trip</span>
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => { setMobileTab("stops"); setIsMobileExpanded(true); }}
-            className={`shrink-0 rounded-full px-3 py-2 text-xs font-black transition-all ${
-              mobileTab === "stops"
-                ? "bg-emerald-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>Find Bus Stop</span>
-            </span>
-          </button>
-          {telemetry.hasActiveRoute && (
-            <button
-              type="button"
-              onClick={() => { setMobileTab("ai"); }}
-              className={`shrink-0 rounded-full px-3 py-2 text-xs font-black transition-all ${
-                mobileTab === "ai"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "border border-indigo-200 bg-indigo-50 text-indigo-700"
-              }`}
-            >
-              <span className="flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>AI</span>
-              </span>
-            </button>
-          )}
-        </div>
-
-        {/* Sheet Scrollable Content Body */}
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3 space-y-3">
-          {mobileTab === "ai" && telemetry.hasActiveRoute ? (
-            <div className="space-y-3">
-              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-blue-900 to-indigo-900 text-white flex items-center justify-between shadow-md">
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-black">{telemetry.displayRouteId}</span>
-                    <span className="text-[9px] font-bold bg-white/20 px-2 py-0.2 rounded-md">
-                      {telemetry.displayBusId}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-blue-200 font-bold mt-0.5">{telemetry.originLabel} ➜ {telemetry.destLabel}</p>
-                </div>
-                <div className="text-right">
-                  <span className="text-xs font-black text-emerald-400 block">{telemetry.currentSpeed} km/h</span>
-                  <span className="text-[9px] font-bold text-slate-300">Live Speed</span>
-                  <button
-                    type="button"
-                    onClick={handleChangeRoute}
-                    className="mt-1 text-[10px] font-bold text-white/80 underline hover:text-white"
-                  >
-                    Change Route
-                  </button>
-                </div>
-              </div>
-              <AiPredictionCards telemetry={telemetry} />
-            </div>
-          ) : mobileTab === "trip" ? (
-            <TripPlannerPanel initialQuery={searchQuery} onRouteSelected={() => setIsMobileExpanded(false)} />
-          ) : (
-            <BusStopPanel onRouteSelected={() => setIsMobileExpanded(false)} />
-          )}
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <>
-      {DesktopPanel}
-      {MobileSheet}
+      <aside
+        aria-label="Trip planner and nearby stops"
+        className={`${
+          collapsed ? "md:hidden" : "flex"
+        } relative md:absolute md:top-4 md:left-4 z-[450] w-full md:w-96 bg-white border border-[#D0D5DD] md:rounded-2xl shadow-xl flex-col md:max-h-[calc(100vh-6rem)] overflow-hidden transition-all duration-200`}
+      >
+        {/* Panel Header + Collapse Toggle */}
+        <div className="px-4 pt-4 pb-3 border-b border-[#D0D5DD] flex items-center justify-between gap-2 shrink-0">
+          <div>
+            <h1 className="text-lg font-bold text-[#0A2259] tracking-tight leading-snug">
+              Smart Transit
+            </h1>
+            <p className="text-xs text-[#444650]">Real-time GPS &amp; AI ETA predictions</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCollapsed(true)}
+            aria-label="Collapse side panel"
+            className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#D0D5DD] text-[#1B1B1F] transition-colors hover:bg-[#E6F7FB] hover:text-[#0A2259] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0AA8E8] cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Segmented Tabs: Plan a trip / Find bus stop */}
+        <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+          <div className="px-4 pt-3 shrink-0">
+            <div
+              role="tablist"
+              aria-label="Passenger transit modes"
+              className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#EFEDF2]"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "trip"}
+                onClick={() => setActiveTab("trip")}
+                className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  activeTab === "trip"
+                    ? "bg-white text-[#0A2259] shadow-sm"
+                    : "text-[#444650] hover:text-[#1B1B1F]"
+                }`}
+              >
+                <RouteIcon className="w-4 h-4" />
+                <span>Plan a trip</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "stops"}
+                onClick={() => setActiveTab("stops")}
+                className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  activeTab === "stops"
+                    ? "bg-white text-[#0A2259] shadow-sm"
+                    : "text-[#444650] hover:text-[#1B1B1F]"
+                }`}
+              >
+                <MapPin className="w-4 h-4" />
+                <span>Find bus stop</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-4">
+            {activeTab === "trip" ? (
+              <TripPlannerPanel telemetry={telemetry} onChangeRoute={handleChangeRoute} />
+            ) : (
+              <BusStopPanel />
+            )}
+          </div>
+        </div>
+      </aside>
+
+      {/* Floating Sidebar Reopen Button (Desktop when collapsed) */}
+      {collapsed && (
+        <button
+          type="button"
+          onClick={() => setCollapsed(false)}
+          aria-label="Open trip planner"
+          className="hidden md:inline-flex items-center gap-2 absolute top-4 left-4 z-[450] px-4 py-3 rounded-full bg-[#0A2259] text-white shadow-xl text-sm font-semibold hover:bg-[#0A66A6] transition-colors cursor-pointer"
+        >
+          <RouteIcon className="w-4 h-4" />
+          <span>Plan a trip</span>
+        </button>
+      )}
     </>
   );
 };

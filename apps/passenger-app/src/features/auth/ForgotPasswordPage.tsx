@@ -4,7 +4,8 @@ import "@/styles/auth.css";
 import { api } from "@/lib/api";
 import { Link } from "react-router-dom";
 import busImg from "../../assets/bus.jpg";
-import shegerLogo from "../../assets/sheger-logo.jpg";
+import brandLogo from "../../assets/seregela-logo.png";
+import { brand } from "@/lib/brand";
 
 export const ForgotPasswordPage = () => {
   const [email, setEmail] = useState("");
@@ -45,18 +46,18 @@ export const ForgotPasswordPage = () => {
         <div className="relative z-10 flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-white p-0.5 border border-sky-400/40 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
             <img 
-              src={shegerLogo} 
-              alt="Sheger Bus Logo" 
+              src={brandLogo} 
+              alt={brand.name} 
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <span className="font-extrabold text-lg tracking-wider text-white">SHEGER BUS</span>
+          <span className="font-extrabold text-lg tracking-wider text-white">{brand.shortName}</span>
         </div>
 
         <div className="max-w-xl z-10 my-auto">
           <h1 className="text-3xl xl:text-4xl font-extrabold text-white mb-3">Reset Password</h1>
           <p className="text-slate-200 text-base xl:text-lg font-medium">
-            Don't worry! We will help you regain access to your Sheger Bus account in just a few steps.
+            Don't worry! We will help you regain access to your {brand.name} account in just a few steps.
           </p>
         </div>
 

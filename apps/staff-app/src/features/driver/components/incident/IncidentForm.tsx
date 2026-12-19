@@ -42,7 +42,7 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({
           <select
             value={type}
             onChange={(e) => setType(e.target.value)}
-            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
             disabled={loading || disabled}
           >
             <option value="">Select incident type</option>
@@ -71,7 +71,7 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={4}
-          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm text-gray-800 dark:text-white focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow resize-none disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={loading || disabled}
         />
       </div>
@@ -100,7 +100,7 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({
         <button
           onClick={onSubmit}
           disabled={loading || disabled}
-          className="w-full py-3.5 bg-[#12B2E4] hover:bg-[#0e9ed4] disabled:bg-gray-400 dark:disabled:bg-gray-600 text-white font-semibold rounded-xl transition-all shadow-md shadow-[#12B2E4]/20 hover:shadow-lg flex items-center justify-center gap-2 touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3.5 bg-[#0AA8E8] hover:bg-[#0e9ed4] disabled:bg-gray-400 dark:disabled:bg-gray-600 text-white font-semibold rounded-xl transition-all shadow-md shadow-[#0AA8E8]/20 hover:shadow-lg flex items-center justify-center gap-2 touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <>

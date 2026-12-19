@@ -48,7 +48,7 @@ export const IncidentFilters: React.FC<IncidentFiltersProps> = ({
           <select
             value={filterType}
             onChange={(e) => onFilterTypeChange(e.target.value)}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
           >
             {types.map((type) => (
               <option key={type}>{type}</option>
@@ -59,7 +59,7 @@ export const IncidentFilters: React.FC<IncidentFiltersProps> = ({
         <select
           value={filterStatus}
           onChange={(e) => onFilterStatusChange(e.target.value)}
-          className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#12B2E4]"
+          className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0AA8E8]"
         >
           {statuses.map((status) => (
             <option key={status}>{status}</option>

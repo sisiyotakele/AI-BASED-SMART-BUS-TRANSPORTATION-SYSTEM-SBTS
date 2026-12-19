@@ -25,6 +25,7 @@ import {
     ChevronRight,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { brand } from '@/lib/brand';
 import logoImage from '../../../assets/logo.png';
 
 interface NavItem {
@@ -194,8 +195,8 @@ export function Sidebar() {
             {/* Logo */}
             <div className="h-16 px-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex-shrink-0 flex items-center">
                 <img src={logoImage} alt="SBTS Logo" className="h-12 w-auto block object-contain" />
-                <span className="ml-3 text-lg font-bold text-[#12B2E4]">
-                    SHEGER BUS
+                <span className="ml-3 text-lg font-bold text-[#0AA8E8]">
+                    {brand.shortName}
                 </span>
             </div>
 
@@ -234,8 +235,8 @@ export function Sidebar() {
                                                 <div className={cn(
                                                     'flex items-center space-x-3 px-4 py-2.5 rounded-xl text-base font-medium transition-all duration-300 flex-1 ml-1 border',
                                                     isActive
-                                                        ? 'bg-[#2B4B9E] text-white border-transparent shadow-lg shadow-[#2B4B9E]/20 dark:shadow-cyan-900/20'
-                                                        : 'bg-transparent border-transparent text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-navy-800/40 hover:text-[#2B4B9E] dark:hover:text-white hover:border-gray-200 dark:hover:border-navy-700/50 group-hover:translate-x-1'
+                                                        ? 'bg-[#0A2259] text-white border-transparent shadow-lg shadow-[#0A2259]/20 dark:shadow-cyan-900/20'
+                                                        : 'bg-transparent border-transparent text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-navy-800/40 hover:text-[#0A2259] dark:hover:text-white hover:border-gray-200 dark:hover:border-navy-700/50 group-hover:translate-x-1'
                                                 )}>
                                                     <item.icon className={cn(
                                                         "w-5 h-5 flex-shrink-0 transition-transform duration-300",

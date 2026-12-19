@@ -418,7 +418,7 @@ export function AuditLogs() {
             <div className="overflow-x-auto">
                 <table className="w-full whitespace-nowrap">
                     <thead className="bg-gray-50 border-b border-gray-200">
-                        <tr className="bg-[#2B4B9E] h-[70px]">
+                        <tr className="bg-[#0A2259] h-[70px]">
                             <th className="px-6 text-left text-xs font-medium text-white uppercase tracking-wider rounded-tl-xl">Timestamp</th>
                             <th className="px-6 text-left text-xs font-medium text-white uppercase tracking-wider">User</th>
                             <th className="px-6 text-left text-xs font-medium text-white uppercase tracking-wider">Action</th>

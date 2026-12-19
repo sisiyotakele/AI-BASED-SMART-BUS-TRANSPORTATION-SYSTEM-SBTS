@@ -125,7 +125,7 @@ export const TripPlannerCard: React.FC<TripPlannerCardProps> = ({ onRouteSelecte
               fromStation: "Transfer Stop B (Stadium)",
               toStation: "Transfer Stop C (Mexico Square)",
               busNumber: "Bus 2 (Bus 04 Rapid)",
-              busType: "Sheger Express",
+              busType: "Transit Express",
               departureEtaMinutes: 3,
               durationMinutes: 10,
               fare: "8.00 ETB",
@@ -168,7 +168,7 @@ export const TripPlannerCard: React.FC<TripPlannerCardProps> = ({ onRouteSelecte
               fromStation: startLoc,
               toStation: "Transfer Stop B (Bole Atlas)",
               busNumber: "Bus 1 (Bus 34 Line)",
-              busType: "Sheger Express",
+              busType: "Transit Express",
               departureEtaMinutes: 7,
               durationMinutes: 18,
               fare: "12.00 ETB",
@@ -292,7 +292,7 @@ export const TripPlannerCard: React.FC<TripPlannerCardProps> = ({ onRouteSelecte
               type="submit"
               disabled={isSearching || !destination}
               className="w-full md:w-auto text-white text-sm sm:text-base font-extrabold px-8 py-3 rounded-xl transition-all shadow-xs flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 hover:opacity-90"
-              style={{ backgroundColor: "#2B4B9E" }}
+              style={{ backgroundColor: "#0A2259" }}
             >
               {isSearching ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

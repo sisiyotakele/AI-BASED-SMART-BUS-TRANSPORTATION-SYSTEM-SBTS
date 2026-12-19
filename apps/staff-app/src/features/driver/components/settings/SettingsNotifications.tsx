@@ -45,7 +45,7 @@ export const SettingsNotifications: React.FC<SettingsNotificationsProps> = ({
   ];
 
   return (
-    <SettingsSection title="Notification Preferences" icon={<FaBell className="text-[#12B2E4]" />}>
+    <SettingsSection title="Notification Preferences" icon={<FaBell className="text-[#0AA8E8]" />}>
       <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
         Choose which notifications you want to receive
       </p>

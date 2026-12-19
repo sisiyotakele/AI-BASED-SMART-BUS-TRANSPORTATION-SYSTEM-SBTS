@@ -102,7 +102,7 @@ export function ChangePassword() {
         <div className="bg-white/80 dark:bg-slate-800/60 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/60 rounded-2xl shadow-xl dark:shadow-2xl p-8 space-y-7 transition-colors duration-300">
           {/* Header */}
           <div className="flex flex-col items-center space-y-3 text-center">
-            <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#12B2E4] to-blue-600 dark:from-blue-600 dark:to-cyan-500 shadow-lg shadow-blue-500/20 dark:shadow-blue-500/30">
+            <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0AA8E8] to-blue-600 dark:from-blue-600 dark:to-cyan-500 shadow-lg shadow-blue-500/20 dark:shadow-blue-500/30">
               <ShieldCheck className="w-8 h-8 text-white" />
             </div>
             <div>
@@ -141,7 +141,7 @@ export function ChangePassword() {
                   className={`w-full pl-10 pr-11 py-2.5 bg-white dark:bg-slate-900/70 border rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all ${
                     errors.currentPassword
                       ? 'border-red-400 dark:border-red-500/70 focus:ring-red-200 dark:focus:ring-red-500/30'
-                      : 'border-slate-200 dark:border-slate-600/60 focus:border-[#12B2E4] dark:focus:border-cyan-500/70 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
+                      : 'border-slate-200 dark:border-slate-600/60 focus:border-[#0AA8E8] dark:focus:border-cyan-500/70 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
                   }`}
                 />
                 <button
@@ -173,7 +173,7 @@ export function ChangePassword() {
                   className={`w-full pl-10 pr-11 py-2.5 bg-white dark:bg-slate-900/70 border rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all ${
                     errors.newPassword
                       ? 'border-red-400 dark:border-red-500/70 focus:ring-red-200 dark:focus:ring-red-500/30'
-                      : 'border-slate-200 dark:border-slate-600/60 focus:border-[#12B2E4] dark:focus:border-cyan-500/70 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
+                      : 'border-slate-200 dark:border-slate-600/60 focus:border-[#0AA8E8] dark:focus:border-cyan-500/70 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
                   }`}
                 />
                 <button
@@ -256,7 +256,7 @@ export function ChangePassword() {
                   className={`w-full pl-10 pr-11 py-2.5 bg-white dark:bg-slate-900/70 border rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all ${
                     errors.confirmPassword
                       ? 'border-red-400 dark:border-red-500/70 focus:ring-red-200 dark:focus:ring-red-500/30'
-                      : 'border-slate-200 dark:border-slate-600/60 focus:border-[#12B2E4] dark:focus:border-cyan-500/70 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
+                      : 'border-slate-200 dark:border-slate-600/60 focus:border-[#0AA8E8] dark:focus:border-cyan-500/70 focus:ring-blue-100 dark:focus:ring-cyan-500/20'
                   }`}
                 />
                 <button
@@ -277,7 +277,7 @@ export function ChangePassword() {
               type="submit"
               id="change-password-submit"
               disabled={isLoading}
-              className="w-full py-3 px-4 bg-gradient-to-r from-[#12B2E4] to-[#12B2E4] dark:from-cyan-600 dark:to-blue-600 hover:opacity-90 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-[#12B2E4]/20 dark:shadow-cyan-600/25 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+              className="w-full py-3 px-4 bg-gradient-to-r from-[#0AA8E8] to-[#0AA8E8] dark:from-cyan-600 dark:to-blue-600 hover:opacity-90 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-[#0AA8E8]/20 dark:shadow-cyan-600/25 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
             >
               {isLoading ? (
                 <>
@@ -301,7 +301,7 @@ export function ChangePassword() {
               className="h-6 w-6 object-contain opacity-70"
               onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
-            <span className="text-xs text-slate-500 dark:text-slate-400 transition-colors">Sheger Bus Transit System</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 transition-colors">Transit Platform Management System</span>
           </div>
         </div>
       </div>

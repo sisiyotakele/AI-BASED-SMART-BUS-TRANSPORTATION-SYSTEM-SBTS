@@ -12,12 +12,14 @@ import {
   Info,
   User,
   Globe,
-  Search
+  Search,
+  ChevronDown
 } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import ProfileModal from "../features/profile/ProfileModal"; 
 import { useAuth } from "../features/auth/AuthContext";
-import shegerlogo from "../assets/sheger-logo.jpg";
+import brandLogo from "../assets/seregela-logo.png";
+import { brand } from "@/lib/brand";
 import { notificationsApi, tripsApi, BackendTrip } from "@/lib/api";
 import { normalizeNotificationFromBackend, normalizeTripHistoryItem } from "@/lib/liveData";
 import { getStoredProximityAlerts, ProximityAlert } from "@/lib/proximityAlerts";
@@ -44,6 +46,22 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
   const [headerNotifications, setHeaderNotifications] = useState<HeaderNotification[]>([]);
   const [headerHistory, setHeaderHistory] = useState<HeaderTripHistory[]>([]);
   const [headerSearchQuery, setHeaderSearchQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "/" &&
+        document.activeElement?.tagName !== "INPUT" &&
+        document.activeElement?.tagName !== "TEXTAREA"
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const handleHeaderSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,7 +95,7 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
   // Derive user profile from AuthContext (GET /auth/me) or Guest fallback
   const userProfile = {
     name: user?.fullName || (isGuest ? "Guest Commuter" : "Passenger"),
-    email: user?.email || (isGuest ? "guest@shegerbus.et" : "passenger@shegerbus.et"),
+    email: user?.email || (isGuest ? "guest@transitplatform.io" : "passenger@transitplatform.io"),
     phone: user?.phone || (isGuest ? "N/A (Guest Session)" : "+251..."),
     avatar: "",
     passengerId: user?.id ? `PAS-${user.id.slice(0, 6)}` : (isGuest ? "GUEST-PASSER" : "PAS-9821")
@@ -217,98 +235,73 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
   };
 
   return (
-    <div className={`font-sans text-slate-800 selection:bg-indigo-500 selection:text-white ${mapMode ? "h-screen overflow-hidden flex flex-col" : "min-h-screen flex flex-col bg-[#F8FAFC]"}`}>
+    <div className={`font-sans text-[#1B1B1F] selection:bg-[#0A2259] selection:text-white ${mapMode ? "h-screen overflow-hidden flex flex-col bg-[#F5F7FA]" : "min-h-screen flex flex-col bg-[#F5F7FA]"}`}>
       
       {/* HEADER BAR */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-8 py-3.5 flex items-center justify-between gap-2 shadow-2xs">
+      <header className="sticky top-0 z-[600] h-16 bg-white border-b border-[#D0D5DD] px-4 lg:px-6 flex items-center justify-between gap-4 shadow-sm">
         
-        {/* LEFT SIDE: Sheger Bus Brand -> Links to Landing Page */}
-        <Link to="/" className="flex items-center gap-2 shrink-0 group" title="Return to Landing Page">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-50 p-0.5 border border-slate-200 shadow-xs flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+        {/* LEFT SIDE: Existing Brand Logo + Title */}
+        <Link to="/" className="flex items-center gap-3 shrink-0 group" title="Return to Landing Page">
+          <div className="w-10 h-10 rounded-xl bg-white p-0.5 border border-[#D0D5DD] shadow-sm flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
             <img 
-              src={shegerlogo}
-              alt="Sheger Bus Logo" 
-              className="w-full h-full object-cover rounded-lg" 
+              src={brandLogo}
+              alt={brand.name} 
+              className="w-full h-full object-contain rounded-lg" 
             />
           </div>
-          <div>
-            <h1 className="font-extrabold text-sm sm:text-base leading-none tracking-tight text-slate-900 group-hover:text-sky-600 transition-colors">
-              Sheger Bus
-            </h1>
-            <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-0.5">
-              Transit System
-            </p>
+          <div className="flex flex-col">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-base sm:text-lg leading-none tracking-tight text-[#0A2259] group-hover:text-[#0A66A6] transition-colors">
+                {brand.name}
+              </span>
+              <span className="px-1.5 py-0.5 rounded bg-[#E6F7FB] text-[#0A66A6] font-mono text-[11px] font-medium leading-none">
+                SBTS
+              </span>
+            </div>
+            <span className="hidden sm:block text-xs text-[#444650] leading-tight mt-0.5">
+              Smart Bus Transit
+            </span>
           </div>
         </Link>
 
-        {/* ── CENTER: DESKTOP HEADER SEARCH BAR (with Button & Enter) ── */}
+        {/* ── CENTER: DESKTOP GLOBAL SEARCH BAR ── */}
         <form 
           onSubmit={handleHeaderSearch}
-          className="hidden md:flex items-center flex-1 max-w-md mx-4 relative"
+          className="hidden md:block flex-1 max-w-xl"
         >
-          <div className="relative w-full flex items-center">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+          <label className="relative flex items-center w-full">
+            <span className="sr-only">Search routes, stops, or destinations</span>
+            <Search className="w-4 h-4 text-[#0A66A6] absolute left-3.5 pointer-events-none" />
             <input
-              type="text"
+              ref={searchInputRef}
+              type="search"
               value={headerSearchQuery}
               onChange={(e) => setHeaderSearchQuery(e.target.value)}
-              placeholder="Search bus stops, routes, destinations… (Press Enter)"
-              className="w-full pl-9 pr-20 py-2 bg-slate-100/90 hover:bg-slate-100 focus:bg-white rounded-2xl text-xs font-semibold text-slate-900 border border-slate-200/80 focus:border-[#2B4B9E] focus:ring-2 focus:ring-[#2B4B9E]/10 outline-none transition-all placeholder:text-slate-400 shadow-2xs"
+              placeholder="Search routes, stops, or destinations..."
+              className="w-full pl-10 pr-14 py-2 rounded-full bg-[#F5F7FA] border border-[#D0D5DD] text-sm text-[#1B1B1F] placeholder:text-[#757681] focus:bg-white focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#ADE8F4] focus:outline-none transition-all"
             />
-            <button
-              type="submit"
-              className="absolute right-1.5 px-2.5 py-1 bg-[#2B4B9E] hover:bg-[#1e3570] text-white text-[11px] font-extrabold rounded-xl shadow-xs transition-all cursor-pointer flex items-center gap-1 active:scale-95"
-            >
-              <span>Search</span>
-              <span className="text-[9px] opacity-70">⏎</span>
-            </button>
-          </div>
+            <span className="absolute right-3 px-1.5 py-0.5 rounded bg-white border border-[#D0D5DD] font-mono text-[11px] text-[#757681] pointer-events-none">
+              /
+            </span>
+          </label>
         </form>
 
-        {/* RIGHT SIDE: Desktop Nav (Home, Trip, Explore) + History + Notifications + Profile */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {/* RIGHT SIDE: Trip History, Notifications, Profile */}
+        <nav aria-label="Passenger utilities" className="flex items-center gap-2 shrink-0">
           
-          {/* DESKTOP NAVIGATION LINKS: Home, Explore */}
-          <div className="hidden md:flex items-center gap-2">
-            <Link 
-              to="/dashboard" 
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${
-                location.pathname === "/dashboard"
-                  ? "bg-[#2B4B9E] text-white border-[#2B4B9E]"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200/80"
-              }`}
-            >
-              <Home className="w-4 h-4" />
-              <span>Home</span>
-            </Link>
-
-            {/* Trip button removed — trip planning is now in the collapsible sidebar on /dashboard */}
-
-            <Link 
-              to="/" 
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${
-                location.pathname === "/"
-                  ? "bg-[#2B4B9E] text-white border-[#2B4B9E]"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200/80"
-              }`}
-            >
-              <Globe className="w-4 h-4 text-sky-500" />
-              <span>Explore</span>
-            </Link>
-          </div>
-
-          {/* HISTORY POPOUT */}
-          {!isGuest && <div className="relative" ref={historyRef}>
+          {/* TRIP HISTORY POPOUT */}
+          <div className="relative" ref={historyRef}>
             <button
               type="button"
               onClick={() => {
                 setIsHistoryOpen(!isHistoryOpen);
                 setIsNotificationsOpen(false);
               }}
-              className="p-2 sm:p-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl border border-slate-200/80 transition-colors cursor-pointer flex items-center justify-center"
-              title="Trip History"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#D0D5DD] text-[#1B1B1F] text-xs font-semibold transition-colors hover:bg-[#E6F7FB] hover:text-[#0A2259] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0AA8E8] cursor-pointer"
+              title="Trip history"
             >
-              <History className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+              <History className="w-4 h-4 text-[#0A66A6]" />
+              <span>Trip history</span>
             </button>
 
             {isHistoryOpen && (
@@ -377,7 +370,7 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
                 </div>
               </div>
             )}
-          </div>}
+          </div>
 
           {/* NOTIFICATIONS POPOUT */}
           <div className="relative" ref={notificationsRef}>
@@ -387,17 +380,20 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
                 setIsNotificationsOpen(!isNotificationsOpen);
                 setIsHistoryOpen(false);
               }}
-              className="p-2 sm:p-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl border border-slate-200/80 transition-colors cursor-pointer flex items-center justify-center relative"
+              aria-label={`Notifications, ${unreadCount} unread alerts`}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#D0D5DD] text-[#1B1B1F] transition-colors hover:bg-[#E6F7FB] hover:text-[#0A2259] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0AA8E8] cursor-pointer relative"
               title="Notifications"
             >
-              <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
-                </span>
-              )}
+              <Bell className="w-5 h-5" />
             </button>
+            {unreadCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-[#BA1A1A] text-white font-mono text-[11px] font-medium tabular-nums pointer-events-none"
+              >
+                {unreadCount}
+              </span>
+            )}
 
             {isNotificationsOpen && (
               <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50 text-slate-800 text-sm animate-in fade-in duration-150">
@@ -450,7 +446,7 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
                             {item.isProximity ? (
                               <MapPin className="w-3.5 h-3.5 text-emerald-600" />
                             ) : item.type === "warning" ? (
-                              <AlertTriangle className="w-3.5 h-3.5" style={{ color: "#12B2E4" }} />
+                              <AlertTriangle className="w-3.5 h-3.5" style={{ color: "#0AA8E8" }} />
                             ) : item.type === "alert" ? (
                               <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
                             ) : item.type === "info" ? (
@@ -476,7 +472,7 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
                   <Link
                     to="/notifications"
                     onClick={() => setIsNotificationsOpen(false)}
-                    className="block w-full py-2 px-3 bg-[#2B4B9E] hover:opacity-95 text-center text-xs font-extrabold text-white rounded-xl transition-all shadow-xs"
+                    className="block w-full py-2 px-3 bg-[#0A2259] hover:opacity-95 text-center text-xs font-extrabold text-white rounded-xl transition-all shadow-xs"
                   >
                     View All Notifications & Alerts →
                   </Link>
@@ -485,24 +481,25 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
             )}
           </div>
 
-          {/* PROFILE MINI BADGE — desktop only; on mobile it is in bottom tabs */}
-          <div
+          {/* PROFILE PILL */}
+          <button
+            type="button"
             onClick={() => setIsProfileOpen(true)}
-            className="hidden md:flex items-center gap-2 p-1.5 px-2 sm:px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 cursor-pointer transition-all hover:border-[#2B4B9E]/50 shrink-0"
+            className="hidden md:inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[#F5F7FA] border border-[#D0D5DD] hover:bg-[#E6F7FB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0AA8E8] cursor-pointer shrink-0"
           >
-            <div className="w-7 h-7 rounded-full text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden" style={{ backgroundColor: "#2B4B9E" }}>
+            <span className="w-8 h-8 rounded-full bg-[#0A2259] text-white flex items-center justify-center font-semibold text-xs shrink-0 overflow-hidden">
               {userProfile.avatar ? (
                 <img src={userProfile.avatar} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
-                <span>{userProfile.name.split(" ").map((n) => n[0]).join("")}</span>
+                <span>{userProfile.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}</span>
               )}
-            </div>
-            <div className="hidden sm:flex flex-col text-left">
-              <span className="text-xs font-bold leading-tight text-slate-900">{userProfile.name}</span>
-              <span className="text-[10px] font-bold" style={{ color: "#2B4B9E" }}>{isGuest ? "Guest Mode" : "Passenger"}</span>
-            </div>
-          </div>
-        </div>
+            </span>
+            <span className="hidden sm:inline font-semibold text-xs text-[#1B1B1F]">
+              {userProfile.name}
+            </span>
+            <ChevronDown className="w-4 h-4 text-[#757681] hidden sm:inline" />
+          </button>
+        </nav>
       </header>
 
       {/* MAIN CONTENT AREA */}
@@ -522,7 +519,7 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
               ? "font-semibold"
               : "text-slate-500 hover:text-slate-800"
           }`}
-          style={location.pathname === "/dashboard" ? { color: "#2B4B9E" } : undefined}
+          style={location.pathname === "/dashboard" ? { color: "#0A2259" } : undefined}
         >
           <Home className="w-5 h-5" />
           <span className="truncate">Home</span>
@@ -537,7 +534,7 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
               ? "font-semibold"
               : "text-slate-500 hover:text-slate-800"
           }`}
-          style={location.pathname === "/" ? { color: "#2B4B9E" } : undefined}
+          style={location.pathname === "/" ? { color: "#0A2259" } : undefined}
         >
           <Globe className="w-5 h-5 text-sky-500" />
           <span className="truncate">Explore</span>
@@ -551,9 +548,9 @@ export const PassengerLayout: React.FC<LayoutProps> = ({ children, mapMode }) =>
               ? "font-semibold"
               : "text-slate-500 hover:text-slate-800"
           }`}
-          style={isProfileOpen ? { color: "#2B4B9E" } : undefined}
+          style={isProfileOpen ? { color: "#0A2259" } : undefined}
         >
-          <User className="w-5 h-5" style={{ color: "#2B4B9E" }} />
+          <User className="w-5 h-5" style={{ color: "#0A2259" }} />
           <span className="truncate">Profile</span>
         </button>
       </nav>

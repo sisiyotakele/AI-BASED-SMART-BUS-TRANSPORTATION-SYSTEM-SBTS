@@ -1,14 +1,11 @@
 import { Router } from 'express';
 import { validateParams } from '@/common/validate';
-import { authenticate } from '@/common/middleware/auth.middleware';
-import { requirePermission } from '@/modules/rbac';
 import { busIdParamSchema } from './tracking.validation';
 import { getBusLocation, getAllBusLocations } from './tracking.controller';
 
 const router = Router();
 
-// Apply authentication to all routes
-router.use(authenticate);
+// Public read-only live tracking so both authenticated passengers and Guest Mode see real buses
 
 /**
  * @swagger
@@ -57,7 +54,7 @@ router.use(authenticate);
  *       500:
  *         description: Internal server error
  */
-router.get('/', requirePermission('view_tracking'), getAllBusLocations);
+router.get('/', getAllBusLocations);
 
 /**
  * @swagger
@@ -116,6 +113,6 @@ router.get('/', requirePermission('view_tracking'), getAllBusLocations);
  *       500:
  *         description: Internal server error
  */
-router.get('/:busId', requirePermission('view_tracking'), validateParams(busIdParamSchema), getBusLocation);
+router.get('/:busId', validateParams(busIdParamSchema), getBusLocation);
 
 export { router as trackingRoutes };

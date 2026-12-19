@@ -87,7 +87,7 @@ const HistoryPanel: React.FC = () => {
         </div>
         <button
           onClick={() => navigate("/login")}
-          className="px-5 py-2.5 bg-[#2B4B9E] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer hover:opacity-90 transition-all"
+          className="px-5 py-2.5 bg-[#0A2259] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer hover:opacity-90 transition-all"
         >
           Sign In to Track History
         </button>
@@ -166,9 +166,9 @@ const HomePanel: React.FC = () => {
     <div className="space-y-4">
       {/* Guest mode banner */}
       {isGuest && (
-        <div className="w-full bg-gradient-to-r from-blue-50 via-indigo-50/70 to-slate-50 border border-[#2B4B9E]/30 rounded-2xl p-4 shadow-xs flex flex-col gap-3">
+        <div className="w-full bg-gradient-to-r from-blue-50 via-indigo-50/70 to-slate-50 border border-[#0A2259]/30 rounded-2xl p-4 shadow-xs flex flex-col gap-3">
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-xl text-white shrink-0" style={{ backgroundColor: "#2B4B9E" }}>
+            <div className="p-2 rounded-xl text-white shrink-0" style={{ backgroundColor: "#0A2259" }}>
               <ShieldAlert className="w-4 h-4" />
             </div>
             <div>
@@ -187,7 +187,7 @@ const HomePanel: React.FC = () => {
             <button
               onClick={() => navigate("/login")}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-white text-xs font-extrabold rounded-xl shadow-xs transition-all cursor-pointer hover:opacity-90"
-              style={{ backgroundColor: "#2B4B9E" }}
+              style={{ backgroundColor: "#0A2259" }}
             >
               <LogIn className="w-3.5 h-3.5" />
               Log In
@@ -195,7 +195,7 @@ const HomePanel: React.FC = () => {
             <button
               onClick={() => navigate("/register")}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white hover:bg-slate-50 text-xs font-extrabold rounded-xl border transition-all cursor-pointer"
-              style={{ color: "#2B4B9E", borderColor: "#2B4B9E" }}
+              style={{ color: "#0A2259", borderColor: "#0A2259" }}
             >
               <UserPlus className="w-3.5 h-3.5" />
               Sign Up
@@ -207,8 +207,8 @@ const HomePanel: React.FC = () => {
       {/* Live stats */}
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-2.5 shadow-xs">
-          <div className="p-2 rounded-xl shrink-0" style={{ backgroundColor: "#2B4B9E15" }}>
-            <Bus className="w-4 h-4" style={{ color: "#2B4B9E" }} />
+          <div className="p-2 rounded-xl shrink-0" style={{ backgroundColor: "#0A225915" }}>
+            <Bus className="w-4 h-4" style={{ color: "#0A2259" }} />
           </div>
           <div>
             <p className="text-base font-black text-slate-900 leading-none">14</p>
@@ -216,8 +216,8 @@ const HomePanel: React.FC = () => {
           </div>
         </div>
         <div className="bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-2.5 shadow-xs">
-          <div className="p-2 rounded-xl shrink-0" style={{ backgroundColor: "#2B4B9E15" }}>
-            <MapPin className="w-4 h-4" style={{ color: "#2B4B9E" }} />
+          <div className="p-2 rounded-xl shrink-0" style={{ backgroundColor: "#0A225915" }}>
+            <MapPin className="w-4 h-4" style={{ color: "#0A2259" }} />
           </div>
           <div>
             <p className="text-base font-black text-slate-900 leading-none">13</p>
@@ -290,7 +290,7 @@ export const MapSidePanel: React.FC<MapSidePanelProps> = ({ defaultTab = "home" 
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === tab.id
-                ? "bg-[#2B4B9E] text-white shadow-sm"
+                ? "bg-[#0A2259] text-white shadow-sm"
                 : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
             }`}
           >
@@ -345,7 +345,7 @@ export const MapSidePanel: React.FC<MapSidePanelProps> = ({ defaultTab = "home" 
             onClick={() => handleTabClick(tab.id)}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
               activeTab === tab.id
-                ? "bg-[#2B4B9E] text-white shadow-sm"
+                ? "bg-[#0A2259] text-white shadow-sm"
                 : "text-slate-500 bg-slate-50 hover:bg-slate-100"
             }`}
           >

@@ -363,7 +363,7 @@ export function Reports() {
 
                     <button
                         onClick={() => handleGenerateReport('pdf')}
-                        className="flex items-center space-x-1.5 px-4 py-2 text-sm bg-[#2B4B9E] hover:bg-blue-800 text-white rounded-lg transition-colors font-medium mr-1"
+                        className="flex items-center space-x-1.5 px-4 py-2 text-sm bg-[#0A2259] hover:bg-blue-800 text-white rounded-lg transition-colors font-medium mr-1"
                     >
                         <FileText className="w-4 h-4" />
                         <span>New Report</span>
@@ -535,7 +535,7 @@ export function Reports() {
                 <div className="overflow-x-auto">
                     <table className="w-full whitespace-nowrap">
                         <thead className="bg-slate-50 dark:bg-navy-800/50">
-                            <tr className="bg-[#2B4B9E] h-[70px]">
+                            <tr className="bg-[#0A2259] h-[70px]">
                                 <th className="px-6 text-left text-xs font-medium text-white uppercase tracking-wider rounded-tl-xl">Report Name</th>
                                 <th className="px-6 text-left text-xs font-medium text-white uppercase tracking-wider">Type</th>
                                 <th className="px-6 text-left text-xs font-medium text-white uppercase tracking-wider">Date Range</th>

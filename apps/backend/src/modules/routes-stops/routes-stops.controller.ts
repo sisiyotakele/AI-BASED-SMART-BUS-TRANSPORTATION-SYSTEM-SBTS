@@ -102,3 +102,15 @@ export const deactivateRouteVersion = asyncHandler(async (req: AuthenticatedRequ
   await service.toggleRouteVersionStatus(req.params.versionId, false, req.user?.userId);
   successResponse(res, null, 'Route version deactivated');
 });
+
+export const planRoutes = asyncHandler(async (req: Request, res: Response) => {
+  const { origin, destination } = req.body || {};
+  const result = await service.planRoutes(String(origin || ''), String(destination || ''));
+  successResponse(res, result, 'Route plan calculated');
+});
+
+export const planRoutesByAddress = asyncHandler(async (req: Request, res: Response) => {
+  const { origin, destination } = req.body || {};
+  const routes = await service.planRoutes(String(origin || ''), String(destination || ''));
+  successResponse(res, { routes }, 'Address route plan calculated');
+});

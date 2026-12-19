@@ -90,7 +90,7 @@ export const IncidentModal: React.FC<IncidentModalProps> = ({
                 value={incident.status}
                 onChange={handleStatusChange}
                 disabled={loading}
-                className="w-full px-3 py-2 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-[#12B2E4] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-3 py-2 text-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-[#0AA8E8] focus:border-transparent outline-none transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {STATUS_OPTIONS.map((status) => (
                   <option key={status} value={status}>

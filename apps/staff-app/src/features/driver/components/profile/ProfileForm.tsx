@@ -44,7 +44,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
   return (
     <div className="p-6 mb-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm">
       <h2 className="flex items-center gap-2 mb-4 text-base font-bold text-gray-800 dark:text-white">
-        <FaUser className="text-[#2B4B9E]" />
+        <FaUser className="text-[#0A2259]" />
         Personal Information
       </h2>
 
@@ -58,7 +58,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
               type="text"
               value={formData.fullName || ''}
               onChange={onChange}
-              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors bg-white dark:bg-gray-700"
+              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors bg-white dark:bg-gray-700"
               placeholder="Enter your full name"
               autoFocus
             />
@@ -80,7 +80,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
         {/* Phone */}
         <div>
           <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400">
-            <FaPhoneAlt className="w-3 h-3 text-[#12B2E4]" />
+            <FaPhoneAlt className="w-3 h-3 text-[#0AA8E8]" />
             Phone Number
           </label>
           {editing ? (
@@ -89,7 +89,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
               type="tel"
               value={formData.phone || ''}
               onChange={onChange}
-              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors bg-white dark:bg-gray-700"
+              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors bg-white dark:bg-gray-700"
               placeholder="Enter your phone number"
             />
           ) : (
@@ -102,7 +102,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
         {/* Email */}
         <div>
           <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400">
-            <FaEnvelope className="w-3 h-3 text-[#12B2E4]" />
+            <FaEnvelope className="w-3 h-3 text-[#0AA8E8]" />
             Email
           </label>
           {editing ? (
@@ -111,7 +111,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
               type="email"
               value={formData.email || ''}
               onChange={onChange}
-              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors bg-white dark:bg-gray-700"
+              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors bg-white dark:bg-gray-700"
               placeholder="Enter your email"
             />
           ) : (
@@ -124,7 +124,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
         {/* Address */}
         <div className="md:col-span-2">
           <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400">
-            <FaHome className="w-3 h-3 text-[#12B2E4]" />
+            <FaHome className="w-3 h-3 text-[#0AA8E8]" />
             Address
           </label>
           {editing ? (
@@ -133,7 +133,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
               type="text"
               value={formData.address || ''}
               onChange={onChange}
-              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#12B2E4] focus:ring-2 focus:ring-[#12B2E4]/30 transition-colors bg-white dark:bg-gray-700"
+              className="w-full p-2.5 mt-1 text-sm border border-blue-400 dark:border-blue-500 dark:bg-gray-700 dark:text-white rounded-lg outline-none focus:border-[#0AA8E8] focus:ring-2 focus:ring-[#0AA8E8]/30 transition-colors bg-white dark:bg-gray-700"
               placeholder="Enter your address"
             />
           ) : (

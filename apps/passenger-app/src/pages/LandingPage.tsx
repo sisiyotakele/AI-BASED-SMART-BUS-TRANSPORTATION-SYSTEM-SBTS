@@ -15,9 +15,10 @@ import {
   CheckCircle2,
   Navigation
 } from "lucide-react";
-import shegerlogo from "../assets/sheger-logo.jpg";
+import brandLogo from "../assets/seregela-logo.png";
 import busImg from "../assets/bus.jpg";
 import { useAuth } from "../features/auth/AuthContext";
+import { brand } from "@/lib/brand";
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -31,10 +32,10 @@ export const LandingPage: React.FC = () => {
         {/* Brand */}
         <Link to="/" className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-slate-50 p-0.5 border border-slate-200 shadow-xs flex items-center justify-center overflow-hidden">
-            <img src={shegerlogo} alt="Sheger Bus Logo" className="w-full h-full object-cover rounded-lg" />
+            <img src={brandLogo} alt={brand.name} className="w-full h-full object-cover rounded-lg" />
           </div>
           <div>
-            <h1 className="font-extrabold text-slate-900 text-lg leading-tight tracking-tight">Sheger Bus</h1>
+            <h1 className="font-extrabold text-slate-900 text-lg leading-tight tracking-tight">{brand.name}</h1>
             <p className="text-[11px] text-slate-400 font-semibold -mt-0.5">Smart Transit System</p>
           </div>
         </Link>
@@ -83,7 +84,7 @@ export const LandingPage: React.FC = () => {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.15] tracking-tight">
                 Ride Smarter with <br className="hidden sm:inline" />
                 <span className="bg-gradient-to-r from-[#1B2A4A] via-sky-600 to-[#1B2A4A] bg-clip-text text-transparent">
-                  Real-Time Sheger Bus
+                  Real-Time Smart Bus
                 </span>
               </h1>
 
@@ -118,7 +119,7 @@ export const LandingPage: React.FC = () => {
               <div className="pt-6 border-t border-slate-200/60 grid grid-cols-3 gap-4 text-center lg:text-left max-w-md mx-auto lg:mx-0">
                 <div>
                   <h4 className="text-2xl font-black text-[#1B2A4A]">120+</h4>
-                  <p className="text-xs text-slate-500 font-medium">Active Sheger Buses</p>
+                  <p className="text-xs text-slate-500 font-medium">Active Fleet Buses</p>
                 </div>
                 <div>
                   <h4 className="text-2xl font-black text-sky-600">98%</h4>
@@ -178,7 +179,7 @@ export const LandingPage: React.FC = () => {
 
                 {/* Simulated AI Traffic Warning Card */}
                 <div className="p-4 bg-sky-50/80 rounded-2xl border border-sky-200/70 flex items-start gap-3">
-                  <Sparkles className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "#12B2E4" }} />
+                  <Sparkles className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "#0AA8E8" }} />
                   <div>
                     <h5 className="font-bold text-slate-900 text-xs">AI Congestion Alert</h5>
                     <p className="text-xs text-slate-600 mt-0.5">
@@ -187,19 +188,19 @@ export const LandingPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Sheger Bus Image Card — replaces Digital Boarding Pass */}
+                {/* Fleet Image Card */}
                 <div className="relative overflow-hidden rounded-2xl h-32 shadow-md">
                   <img
                     src={busImg}
-                    alt="Sheger Bus Fleet"
+                    alt="Transit Bus Fleet"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#2B4B9E]/80 to-[#2B4B9E]/30" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#0A2259]/80 to-[#0A2259]/30" />
                   <div className="absolute inset-0 flex items-end p-3">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-sky-300 tracking-wider block">Sheger Bus Fleet</span>
+                      <span className="text-[10px] uppercase font-bold text-sky-300 tracking-wider block">Transit Bus Fleet</span>
                       <p className="font-extrabold text-sm text-white">120+ Active Buses</p>
-                      <p className="text-xs text-slate-200">Serving Addis Ababa daily</p>
+                      <p className="text-xs text-slate-200">Serving routes daily</p>
                     </div>
                   </div>
                 </div>
@@ -218,7 +219,7 @@ export const LandingPage: React.FC = () => {
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <h2 className="text-3xl font-extrabold text-slate-900">Everything You Need For A Seamless Commute</h2>
               <p className="text-slate-500 text-sm">
-                Built specifically for Sheger Bus commuters in Addis Ababa, bringing real-time precision and cash-free ease to every journey.
+                Built for modern urban bus commuters, bringing real-time precision and cash-free ease to every journey.
               </p>
             </div>
 
@@ -280,7 +281,7 @@ export const LandingPage: React.FC = () => {
             <div className="space-y-3 text-center md:text-left max-w-xl">
               <h2 className="text-3xl font-extrabold tracking-tight">Ready to transform your daily bus commute?</h2>
               <p className="text-slate-300 text-sm">
-                Join thousands of passengers moving faster across Addis Ababa with Sheger Smart Bus.
+                Join thousands of passengers moving faster across the city with {brand.name}.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
@@ -306,10 +307,10 @@ export const LandingPage: React.FC = () => {
       <footer className="bg-white border-t border-slate-200/80 px-4 sm:px-8 py-8 text-center text-xs text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <img src={shegerlogo} alt="Logo" className="w-6 h-6 rounded-md object-cover" />
-            <span className="font-bold text-slate-700 text-sm">Sheger Bus Transit System</span>
+            <img src={brandLogo} alt="Logo" className="w-6 h-6 rounded-md object-cover" />
+            <span className="font-bold text-slate-700 text-sm">{brand.name}</span>
           </div>
-          <p>© 2026 Sheger Bus Transportation System (SBTS). All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
         </div>
       </footer>
 

@@ -5,7 +5,7 @@ import compression from 'compression';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 
-import { config } from '@/config';
+import { config, corsConfig } from '@/config';
 import { sentryRequestHandler, sentryTracingHandler, sentryErrorHandler } from '@/config/sentry';
 import { swaggerOptions } from '@/common/swagger';
 import { errorResponse } from '@/common/response';
@@ -62,9 +62,10 @@ app.use(sentryTracingHandler);
 
 app.use(requestIdMiddleware);
 app.use(responseTimeMiddleware);
+app.use(cors(corsConfig));
+app.options('*', cors(corsConfig));
 app.use(helmet());
 app.use(compression());
-app.use(cors({ origin: config.cors.origin, credentials: true }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 

@@ -8,8 +8,8 @@ interface IncidentHistoryTableProps {
 }
 
 const STATUS_CONFIG: Record<IncidentReport['status'], { color: string; bg: string; icon: string }> = {
-  "Reported": { color: "text-[#12B2E4]", bg: "bg-[#12B2E4]/10", icon: "🕐" },
-  "In Progress": { color: "text-[#2B4B9E]", bg: "bg-[#2B4B9E]/10", icon: "🔧" },
+  "Reported": { color: "text-[#0AA8E8]", bg: "bg-[#0AA8E8]/10", icon: "🕐" },
+  "In Progress": { color: "text-[#0A2259]", bg: "bg-[#0A2259]/10", icon: "🔧" },
   "Resolved": { color: "text-green-600", bg: "bg-green-100", icon: "✅" },
 };
 
@@ -25,7 +25,7 @@ export const IncidentHistoryTable: React.FC<IncidentHistoryTableProps> = ({ inci
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-xs sm:text-sm">
-        <thead className="bg-[#2B4B9E] text-white">
+        <thead className="bg-[#0A2259] text-white">
           <tr>
             <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-semibold uppercase tracking-wider">#</th>
             <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Type</th>

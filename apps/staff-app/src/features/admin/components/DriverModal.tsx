@@ -167,7 +167,7 @@ export function DriverModal({ isOpen, onClose, onSubmit, driver, terminals }: Dr
                             </label>
                             <input
                                 type="email"
-                                placeholder="driver@sheger.et"
+                                placeholder="driver@transitplatform.io"
                                 value={formData.email}
                                 onChange={(e) => handleChange('email', e.target.value)}
                                 className={`w-full px-3 py-1.5 bg-white dark:bg-navy-900 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 border ${errors.email ? 'border-red-500 dark:border-red-500' : 'border-gray-300 dark:border-navy-600'}`}

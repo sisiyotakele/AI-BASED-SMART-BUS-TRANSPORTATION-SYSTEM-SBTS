@@ -348,7 +348,7 @@ const IncidentPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#12B2E4] border-t-transparent"></div>
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#0AA8E8] border-t-transparent"></div>
           <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">Loading incidents...</p>
         </div>
       </div>

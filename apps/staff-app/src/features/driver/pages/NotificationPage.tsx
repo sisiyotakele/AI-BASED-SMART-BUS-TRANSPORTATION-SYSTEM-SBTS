@@ -65,7 +65,7 @@ const notificationsApi = {
 const getNotificationIcon = (type: Notification['type']) => {
   switch (type) {
     case 'trip':
-      return <FaBus className="text-[#12B2E4]" />;
+      return <FaBus className="text-[#0AA8E8]" />;
     case 'incident':
       return <FaExclamationTriangle className="text-rose-500" />;
     case 'maintenance':
@@ -226,7 +226,7 @@ const NotificationsPage: React.FC = () => {
         <div className="w-full max-w-[1180px] mx-auto">
           <div className="flex items-center justify-center h-[60vh]">
             <div className="text-center">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#12B2E4] border-t-transparent"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#0AA8E8] border-t-transparent"></div>
               <p className="mt-3 text-sm text-gray-500">Loading notifications...</p>
             </div>
           </div>
@@ -241,7 +241,7 @@ const NotificationsPage: React.FC = () => {
       <div className="w-full max-w-[1180px] mx-auto">
 
         {/* ─── HEADER ────────────────────────────────────────────── */}
-        <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#2B4B9E] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
+        <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#0A2259] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
           <div className="absolute inset-0 rounded-[16px] sm:rounded-[20px] overflow-hidden pointer-events-none">
             <div className="absolute right-[-60px] top-[-90px] w-[200px] h-[200px] lg:w-[260px] lg:h-[260px] rounded-full bg-[rgba(18,178,228,0.28)]" />
           </div>
@@ -289,7 +289,7 @@ const NotificationsPage: React.FC = () => {
             <div className="relative ml-1">
               <div
                 onClick={() => setShowProfileMenu(v => !v)}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all"
               >
                 {driverInitials}
               </div>
@@ -301,11 +301,11 @@ const NotificationsPage: React.FC = () => {
                     <p className="text-xs text-gray-500 dark:text-gray-400">Driver Account</p>
                   </div>
                   <button onClick={goToProfile} className="w-full flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                    <FaUser size={14} className="text-[#2B4B9E]" />
+                    <FaUser size={14} className="text-[#0A2259]" />
                     View Profile
                   </button>
                   <button onClick={goToSettings} className="w-full flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                    <svg className="w-4 h-4 text-[#2B4B9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <svg className="w-4 h-4 text-[#0A2259]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                     Settings
                   </button>
                   <div className="h-px bg-gray-100 dark:bg-gray-700 my-2" />
@@ -346,7 +346,7 @@ const NotificationsPage: React.FC = () => {
                   onClick={() => setActiveFilter(tab.id)}
                   className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-[12px] font-medium transition-all ${
                     activeFilter === tab.id
-                      ? 'bg-[#2B4B9E] text-white shadow-md'
+                      ? 'bg-[#0A2259] text-white shadow-md'
                       : 'bg-white text-gray-600 hover:bg-gray-50 border border-[#E5E9F3]'
                   }`}
                 >
@@ -379,7 +379,7 @@ const NotificationsPage: React.FC = () => {
                 {activeFilter !== 'all' && (
                   <button
                     onClick={() => setActiveFilter('all')}
-                    className="mt-3 text-[#12B2E4] text-sm font-medium hover:underline"
+                    className="mt-3 text-[#0AA8E8] text-sm font-medium hover:underline"
                   >
                     View all notifications
                   </button>
@@ -392,12 +392,12 @@ const NotificationsPage: React.FC = () => {
                     key={notification.id}
                     onClick={() => handleNotificationClick(notification)}
                     className={`flex items-start gap-3 sm:gap-4 p-3 sm:p-4 cursor-pointer transition-all hover:bg-gray-50 ${
-                      !notification.read ? 'bg-[#F7F9FD] border-l-4 border-l-[#12B2E4]' : ''
+                      !notification.read ? 'bg-[#F7F9FD] border-l-4 border-l-[#0AA8E8]' : ''
                     }`}
                   >
                     {/* Icon */}
                     <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
-                      !notification.read ? 'bg-[#12B2E4]/10' : 'bg-gray-100'
+                      !notification.read ? 'bg-[#0AA8E8]/10' : 'bg-gray-100'
                     }`}>
                       {getNotificationIcon(notification.type)}
                     </div>
@@ -417,7 +417,7 @@ const NotificationsPage: React.FC = () => {
                         </div>
                         <div className="flex items-center gap-1.5 flex-shrink-0">
                           {!notification.read && (
-                            <span className="w-2 h-2 rounded-full bg-[#12B2E4]" />
+                            <span className="w-2 h-2 rounded-full bg-[#0AA8E8]" />
                           )}
                           <button
                             onClick={(e) => {

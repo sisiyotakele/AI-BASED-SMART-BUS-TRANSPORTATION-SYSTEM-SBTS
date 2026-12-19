@@ -7,7 +7,7 @@ import { NotificationItem } from './NotificationItem';
 
 interface NotificationListProps {
   notifications: Notification[];
-  onMarkAsRead: (id: number) => void;
+  onMarkAsRead: (id: string) => void;
 }
 
 export const NotificationList: React.FC<NotificationListProps> = ({

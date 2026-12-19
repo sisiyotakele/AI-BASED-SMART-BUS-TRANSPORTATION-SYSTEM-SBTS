@@ -155,7 +155,7 @@ export function TripDetails() {
                             </div>
 
                             <div className="flex items-center gap-2">
-                                <Flag className="w-4 h-4 text-[#12B2E4] fill-[#12B2E4]" />
+                                <Flag className="w-4 h-4 text-[#0AA8E8] fill-[#0AA8E8]" />
                                 <span className="font-bold text-slate-800 text-[15px]">{endStopName}</span>
                                 <span className="text-xs text-gray-400 ml-1 mt-0.5">stop #{String(totalStops).padStart(2, '0')}</span>
                             </div>
@@ -173,7 +173,7 @@ export function TripDetails() {
                         {/* Driver */}
                         <div className="flex items-center space-x-3">
                             <div className="w-10 h-10 rounded bg-[#EBF5FF] flex items-center justify-center shrink-0 border border-blue-100">
-                                <User className="w-5 h-5 text-[#12B2E4]" />
+                                <User className="w-5 h-5 text-[#0AA8E8]" />
                             </div>
                             <div>
                                 <p className="text-[14px] font-bold text-gray-900 leading-tight">{trip.driver?.fullName || 'Unassigned'}</p>

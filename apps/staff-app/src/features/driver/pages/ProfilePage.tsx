@@ -228,7 +228,7 @@ const ProfilePage: React.FC = () => {
       <div className="w-full max-w-[1180px] mx-auto">
 
         {/* ─── HEADER ────────────────────────────────────────────── */}
-        <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#2B4B9E] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
+        <header className="shrink-0 bg-gradient-to-r from-[#0B1739] via-[#12204A] to-[#0A2259] rounded-[16px] sm:rounded-[20px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-7 flex flex-wrap items-center justify-between text-white relative">
           {/* Decorative circle */}
           <div className="absolute inset-0 rounded-[16px] sm:rounded-[20px] overflow-hidden pointer-events-none">
             <div className="absolute right-[-60px] top-[-90px] w-[200px] h-[200px] lg:w-[260px] lg:h-[260px] rounded-full bg-[rgba(18,178,228,0.28)]" />
@@ -249,7 +249,7 @@ const ProfilePage: React.FC = () => {
             {/* Profile Info */}
             <div className="flex items-center gap-3 sm:gap-4 flex-1">
               {/* Avatar */}
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-bold text-xl sm:text-2xl border-2 border-white/30 shadow-lg flex-shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-bold text-xl sm:text-2xl border-2 border-white/30 shadow-lg flex-shrink-0">
                 {driverInitials}
               </div>
 
@@ -319,7 +319,7 @@ const ProfilePage: React.FC = () => {
             <div className="relative ml-1">
               <div
                 onClick={() => setShowProfileMenu(v => !v)}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-[#12B2E4] to-[#2B4B9E] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-[#0AA8E8] to-[#0A2259] flex items-center justify-center font-['Space_Grotesk',sans-serif] font-semibold text-sm border-2 border-white/30 cursor-pointer transition-all"
               >
                 {driverInitials}
               </div>
@@ -331,7 +331,7 @@ const ProfilePage: React.FC = () => {
                     <p className="text-xs text-gray-500 dark:text-gray-400">Driver Account</p>
                   </div>
                   <button onClick={goToSettings} className="w-full flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                    <svg className="w-4 h-4 text-[#2B4B9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <svg className="w-4 h-4 text-[#0A2259]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                     Settings
                   </button>
                   <div className="h-px bg-gray-100 dark:bg-gray-700 my-2" />
@@ -372,7 +372,7 @@ const ProfilePage: React.FC = () => {
             <div className="bg-white rounded-[16px] sm:rounded-[18px] border border-[#E5E9F3] shadow-[0_10px_30px_-18px_rgba(19,35,82,0.25)] overflow-hidden">
               <div className="px-4 sm:px-6 py-4 border-b border-[#E5E9F3]">
                 <h3 className="text-[15px] font-semibold text-gray-800 flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-[#2B4B9E]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-[#0A2259]">
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                     <path d="M8 4v4" />
                     <path d="M16 4v4" />
